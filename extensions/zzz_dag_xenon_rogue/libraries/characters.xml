@@ -1,64 +1,206 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- libraries/characters.xml  (v0.6.8)
-     Crew of our race nezxenon: service crew, marines, pilots, station managers.
-     Form copied from two working mods:
-     - droid mod (z_kosh_droid_habitat): one character per job that carries every experience
-       tag (regular, rookie, veteran, elite) plus recruitable;
-     - Reemergence (otas): the job tags per role, faction list with faction.player, owner.
-     faction="[faction.player]": only the player faction can have them. No NPC faction is listed,
-     so NPC Xenon and every other faction stay as they are.
-     NOT KNOWN: how the game picks among the races that list the player. These characters may
-     turn up among the player's crew in every start, not only in ours. Vanilla characters.xml
-     is not readable from here.
-     Skill numbers (scale 0 to 15) are my picks: steady mid-range machines, no morale swings.
+     Crew of our race nezxenon: pilots, service crew, marines, station managers.
+
+     This is a copy of the 15 crew entries the vanilla 8.00 characters.xml gives the Argon race for
+     the player (file uploaded by Robert on 2026-12-07): same job tags, same experience tiers
+     (rookie, regular, veteran, elite), same skill ranges (scale 0 to 15). Each entry notes its
+     vanilla source. Changed: id, group, race, the faction list and the owner.
+     Not copied: traders, ship traders, passengers, prisoners, casual platform NPCs, shady guys.
+
+     faction="[faction.player]": in vanilla this list is where a character may be asked for;
+     every vanilla crew race ends its list with faction.player. Ours lists nothing else, so NPC
+     factions never get Xenon crew.
+     Consequence, the same for every crew race: nothing in this file is per start. Wherever the
+     game asks for crew for the player, these entries are in the pool next to Argon, Teladi and
+     the rest, in our starts and in every other start. How the game picks inside that pool
+     (weights, the workforce on the building station) is engine behaviour I cannot read.
+     <owner exact="player"/>: vanilla owner lists name NPC factions only, never the player. This
+     value is my pick and the first thing to suspect if these characters never appear.
+
      The droid mod's own three crew characters (service_droid, marine_droid, fighter_droid, race
-     droid, names like D-1234-5678) also list faction.player and are left alone in this version
-     on purpose: they are the control group for the first test. If droids show up for hire and
-     ours do not, the fault is in this file, not in how the game picks crew. Once ours work, a
-     later version removes theirs so the player's crew are Xenon only. -->
+     droid, names like D-1234-5678) also list faction.player and are left alone in this version.
+     Their owner list names two factions that do not exist outside Star Wars Interworlds, so they
+     are a weak control group at best. A later version removes them. -->
 <diff>
   <add sel="/characters">
-    <character id="service_nez_xenon" group="nezxenon.service">
-      <category tags="[crew, service, regular, rookie, veteran, elite, recruitable]" faction="[faction.player]" race="nezxenon" />
+    <!-- vanilla: trader_argon_random -->
+    <character id="trader_nez_xenon_random" group="nezxenon.pilot">
+      <category tags="[crew, pilot, aipilot, traderpilot, masstraffic]" faction="[faction.player]" race="nezxenon" />
       <skills>
-        <skill type="engineering" min="6" max="9" />
-        <skill type="morale" exact="10" />
+        <skill type="piloting" min="7" max="14" />
+        <skill type="morale" max="12" />
+        <skill type="engineering" max="2" />
+        <skill type="management" max="1" />
+        <skill type="boarding" exact="0" />
+      </skills>
+      <owner exact="player" />
+    </character>
+    <!-- vanilla: fighter_argon_random -->
+    <character id="fighter_nez_xenon_random" group="nezxenon.pilot">
+      <category tags="[crew, officer, pilot, aipilot, fighterpilot, commander, masstraffic, watchdog, regular]" faction="[faction.player]" race="nezxenon" />
+      <skills>
+        <skill type="piloting" min="7" max="14" />
+        <skill type="morale" max="12" />
+        <skill type="engineering" max="2" />
+        <skill type="management" exact="0" />
+        <skill type="boarding" exact="0" />
+      </skills>
+      <owner exact="player" />
+    </character>
+    <!-- vanilla: manager_argon_random -->
+    <character id="manager_nez_xenon_random" group="nezxenon.manager">
+      <category tags="[crew, officer, manager]" faction="[faction.player]" race="nezxenon" />
+      <skills>
+        <skill type="management" min="4" max="11" />
+        <skill type="morale" max="12" />
         <skill type="piloting" min="2" max="4" />
+        <skill type="engineering" exact="0" />
+        <skill type="boarding" exact="0" />
+      </skills>
+      <owner exact="player" />
+    </character>
+    <!-- vanilla: service_argon_random -->
+    <character id="service_nez_xenon_random" group="nezxenon.service">
+      <category tags="[crew, service, regular, recruitable]" faction="[faction.player]" race="nezxenon" />
+      <skills>
+        <skill type="engineering" min="2" max="4" />
+        <skill type="morale" min="2" max="4" />
+        <skill type="piloting" min="1" max="3" />
         <skill type="management" max="1" />
         <skill type="boarding" max="1" />
       </skills>
       <owner exact="player" />
     </character>
-    <character id="marine_nez_xenon" group="nezxenon.marine">
-      <category tags="[crew, marine, regular, rookie, veteran, elite, recruitable]" faction="[faction.player]" race="nezxenon" />
+    <!-- vanilla: marine_argon_random -->
+    <character id="marine_nez_xenon_random" group="nezxenon.marine">
+      <category tags="[crew, marine, regular, recruitable]" faction="[faction.player]" race="nezxenon" />
       <skills>
-        <skill type="boarding" min="6" max="9" />
-        <skill type="morale" exact="10" />
+        <skill type="boarding" min="2" max="4" />
+        <skill type="morale" min="2" max="4" />
+        <skill type="engineering" max="1" />
+        <skill type="piloting" min="1" max="3" />
+        <skill type="management" max="1" />
+      </skills>
+      <owner exact="player" />
+    </character>
+    <!-- vanilla: fighter_argon_regular_random -->
+    <character id="fighter_nez_xenon_regular_random" group="nezxenon.pilot">
+      <category tags="[crew, officer, pilot, aipilot, fighterpilot, commander, masstraffic, watchdog, regular, recruitable]" faction="[faction.player]" race="nezxenon" />
+      <skills>
+        <skill type="piloting" min="7" max="8" />
+        <skill type="morale" min="2" max="8" />
+        <skill type="engineering" exact="0" />
+        <skill type="management" exact="0" />
+        <skill type="boarding" exact="0" />
+      </skills>
+      <owner exact="player" />
+    </character>
+    <!-- vanilla: manager_argon_regular_random -->
+    <character id="manager_nez_xenon_regular_random" group="nezxenon.manager">
+      <category tags="[crew, officer, manager, regular, recruitable]" faction="[faction.player]" race="nezxenon" />
+      <skills>
+        <skill type="management" min="5" max="7" />
+        <skill type="morale" min="2" max="7" />
+        <skill type="piloting" min="1" max="6" />
+        <skill type="engineering" exact="0" />
+        <skill type="boarding" exact="0" />
+      </skills>
+      <owner exact="player" />
+    </character>
+    <!-- vanilla: service_argon_random_rookie -->
+    <character id="service_nez_xenon_random_rookie" group="nezxenon.service">
+      <category tags="[crew, service, rookie, recruitable]" faction="[faction.player]" race="nezxenon" />
+      <skills>
         <skill type="engineering" min="1" max="2" />
-        <skill type="piloting" exact="0" />
+        <skill type="morale" min="1" max="4" />
+        <skill type="piloting" max="2" />
+        <skill type="management" exact="0" />
+        <skill type="boarding" exact="0" />
+      </skills>
+      <owner exact="player" />
+    </character>
+    <!-- vanilla: marine_argon_random_rookie -->
+    <character id="marine_nez_xenon_random_rookie" group="nezxenon.marine">
+      <category tags="[crew, marine, rookie, recruitable]" faction="[faction.player]" race="nezxenon" />
+      <skills>
+        <skill type="boarding" min="1" max="2" />
+        <skill type="morale" min="1" max="3" />
+        <skill type="engineering" exact="0" />
+        <skill type="piloting" max="2" />
         <skill type="management" exact="0" />
       </skills>
       <owner exact="player" />
     </character>
-    <character id="pilot_nez_xenon" group="nezxenon.pilot">
-      <category tags="[crew, officer, pilot, aipilot, fighterpilot, traderpilot, commander, regular, rookie, veteran, elite, recruitable]" faction="[faction.player]" race="nezxenon" />
+    <!-- vanilla: fighter_argon_random_rookie -->
+    <character id="fighter_nez_xenon_random_rookie" group="nezxenon.pilot">
+      <category tags="[crew, officer, pilot, aipilot, fighterpilot, commander, masstraffic, watchdog, rookie, recruitable]" faction="[faction.player]" race="nezxenon" />
       <skills>
-        <skill type="piloting" min="6" max="9" />
-        <skill type="morale" exact="10" />
-        <skill type="engineering" min="2" max="4" />
+        <skill type="piloting" min="4" max="6" />
+        <skill type="morale" min="3" max="6" />
+        <skill type="engineering" exact="0" />
         <skill type="management" exact="0" />
+        <skill type="boarding" exact="0" />
+      </skills>
+      <owner exact="player" />
+    </character>
+    <!-- vanilla: service_argon_random_veteran -->
+    <character id="service_nez_xenon_random_veteran" group="nezxenon.service">
+      <category tags="[crew, service, veteran, recruitable]" faction="[faction.player]" race="nezxenon" />
+      <skills>
+        <skill type="engineering" min="6" max="9" />
+        <skill type="morale" min="6" max="9" />
+        <skill type="piloting" min="2" max="5" />
+        <skill type="management" exact="1" />
+        <skill type="boarding" min="1" max="2" />
+      </skills>
+      <owner exact="player" />
+    </character>
+    <!-- vanilla: marine_argon_random_veteran -->
+    <character id="marine_nez_xenon_random_veteran" group="nezxenon.marine">
+      <category tags="[crew, marine, veteran, recruitable]" faction="[faction.player]" race="nezxenon" />
+      <skills>
+        <skill type="boarding" min="6" max="9" />
+        <skill type="morale" min="6" max="9" />
+        <skill type="engineering" min="1" max="2" />
+        <skill type="piloting" min="3" max="6" />
+        <skill type="management" max="1" />
+      </skills>
+      <owner exact="player" />
+    </character>
+    <!-- vanilla: service_argon_random_elite -->
+    <character id="service_nez_xenon_random_elite" group="nezxenon.service">
+      <category tags="[crew, service, elite]" faction="[faction.player]" race="nezxenon" />
+      <skills>
+        <skill type="engineering" min="10" max="12" />
+        <skill type="morale" min="10" max="12" />
+        <skill type="piloting" min="3" max="6" />
+        <skill type="management" min="1" max="2" />
         <skill type="boarding" min="1" max="3" />
       </skills>
       <owner exact="player" />
     </character>
-    <character id="manager_nez_xenon" group="nezxenon.manager">
-      <category tags="[crew, officer, manager, regular, recruitable]" faction="[faction.player]" race="nezxenon" />
+    <!-- vanilla: marine_argon_random_elite -->
+    <character id="marine_nez_xenon_random_elite" group="nezxenon.marine">
+      <category tags="[crew, marine, elite]" faction="[faction.player]" race="nezxenon" />
       <skills>
-        <skill type="management" min="6" max="9" />
-        <skill type="morale" exact="10" />
-        <skill type="piloting" max="3" />
-        <skill type="engineering" min="2" max="4" />
-        <skill type="boarding" exact="0" />
+        <skill type="boarding" min="10" max="12" />
+        <skill type="morale" min="10" max="12" />
+        <skill type="engineering" min="2" max="3" />
+        <skill type="piloting" min="4" max="6" />
+        <skill type="management" min="1" max="3" />
+      </skills>
+      <owner exact="player" />
+    </character>
+    <!-- vanilla: fighter_argon_random_elite -->
+    <character id="fighter_nez_xenon_random_elite" group="nezxenon.pilot">
+      <category tags="[elitepilot]" faction="[faction.player]" race="nezxenon" />
+      <skills>
+        <skill type="piloting" exact="12" />
+        <skill type="morale" exact="12" />
+        <skill type="engineering" min="3" max="6" />
+        <skill type="management" exact="0" />
+        <skill type="boarding" min="3" max="9" />
       </skills>
       <owner exact="player" />
     </character>

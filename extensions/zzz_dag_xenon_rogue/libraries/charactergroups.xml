@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- libraries/charactergroups.xml  (v0.6.8)
      Character groups for our race nezxenon. Each group picks the body macro for one job.
-     Same form as the droid mod (z_kosh_droid_habitat) and Reemergence's otas groups. -->
+     Same form as the vanilla 8.00 charactergroups.xml (<character name="argon.pilot"><select
+     macro=".." weight=".."/>), the droid mod and Reemergence's otas groups. The trader pilot
+     entry uses the pilot group; there is no separate trader body. -->
 <diff>
   <add sel="/characters">
     <character name="nezxenon.service">

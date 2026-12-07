@@ -262,6 +262,12 @@ How that matches what Robert saw at the CPU ship: pushing at the hull is step 2,
 What ties it to Star Wars Interworlds: the factions `hoersh` and `commerceguild`, the icon `race_imperial`, `makerrace="imperial"`. The models themselves do not depend on that mod.
 For us: the structure is exactly what our `nezxenon` race lacks (we have the race and a player macro, no crew characters, which is why crew cannot be hired). The models are K.O.S.H.'s work: use them through an optional dependency on the droid mod or with the author's permission, not by copying them into this repo.
 
+## In-game results on v0.6.7 (2026-12-07, Robert, partial)
+- SE-T (M class, no XS dock, no XS storage): "seems to be working fine". Repair drones and cargo drones move both ways between it and the CPU ship and between it and the H-EB. The two stripped connections stay out.
+- It cannot take builder drones or defence drones. Cause not verified. My guess: builder drones are tied to builder-type ships, defence drones to the XS launch dock.
+- The H-EB has no M dock, so the SE-T cannot dock there. Transfers ran by the H-EB's cargo drones one way and by dropping the cargo in space for pickup the other way (the vanilla fallbacks in `order.trade.wareexchange.ship`).
+- Not reported yet: M, B, P blueprints, Overhaul ships, SE-T at the M yard.
+
 ## Droid mod next to Reemergence, without Star Wars Interworlds (read 2026-12-07)
 Robert's question: does enabling `z_kosh_droid_habitat` break anything in a Reemergence game? Static read of its 13 data files against Reemergence 1.88-hf8, the VRO files we have, Research, the Overhaul VRO patch, Xenon Start and this mod. Not yet run in game.
 - Dependencies: its `content.xml` lists none, so it loads without Star Wars Interworlds. `save="0"`.
@@ -278,18 +284,30 @@ Robert's question: does enabling `z_kosh_droid_habitat` break anything in a Reem
 First cut of Xenon people: crew, workforce, housing. Everything follows a form read from a working mod (the droid mod or Reemergence); the values marked "my picks" are not from anywhere.
 - `content.xml`: optional dependency `z_kosh_droid_habitat`. Our crew use its robot meshes, textures and materials in place. Without it our crew have no body.
 - `libraries/races.xml`: race `nezxenon` gets `tags="workforce"` and its own names page 9905003 (designations like NEZ-4821, structure copied from the droid mod's names page).
-- `libraries/character_macros.xml`: three `class="npc"` macros (service, pilot, marine), copied from the droid mod's shape, race `nezxenon`, faction `player`, no voice page (silent).
+- `libraries/character_macros.xml`: three `class="npc"` macros (service, pilot, marine), copied from the droid mod's shape, race `nezxenon`, no voice page (silent).
 - `libraries/charactergroups.xml` (new): groups `nezxenon.service`, `.marine`, `.pilot`, `.manager`.
-- `libraries/characters.xml` (new): four crew characters with `faction="[faction.player]" race="nezxenon"`. Job tags follow Reemergence's otas crew, experience tags follow the droid mod. Skills are my picks.
+- `libraries/characters.xml` (new): 15 crew characters with `faction="[faction.player]" race="nezxenon"`, copied from the vanilla Argon crew entries (trader pilot, fighter pilots, managers, service crew and marines in the tiers rookie, regular, veteran, elite). Only `<owner exact="player"/>` is my pick.
 - Housing: `hab_nez_xen_s/m/l_01_macro` (Protectyon Habitat Node S, M, L), habitation macros on the base game components `hab_arg_s/m/l_01`, the same way Reemergence builds its scaleplate habitats; hull and capacity are Reemergence's numbers (250, 500, 1000). Wares `module_nez_xen_hab_s/m/l_01`, with the recipes this mod already gives the Argon habitats on the Xenon method. No module icons yet (cosmetic).
 - Upkeep: guarded `xenon` recipes on `workunit_busy` (60 energy cells, 8 ore, 8 silicon per 200 workers per 600 s) and `workunit_idle` (40, 5, 5), the way Reemergence feeds its yaki and scaleplate workforce. Amounts are my picks.
 - Unrestricted start only: blueprints for the three Habitat Nodes. The story start gets nothing new.
+- Amended the same day after Robert uploaded the vanilla 8.00 `characters.xml`, `character_macros.xml`, `charactergroups.xml` and `character_components.xml` (see the next section): the crew characters are now a copy of the 15 vanilla Argon crew entries (tiers and skill ranges included), and the npc macros lost their `faction` attribute.
 - Not known, to be answered by the first test:
-  - How the game picks crew among the races that list the player. Our crew may be offered in every start, and other races may still be offered in ours. The vanilla `characters.xml` would settle it (ask Robert for it).
-  - Whether `<owner exact="player"/>` and `faction="player"` on the npc macros are right. The droid mod's own crew stay untouched as the control group: droids for hire but no NEZ units means our characters are wrong, neither means the crew pool works differently.
-  - Whether a habitat with a race that has no voice page and no faces causes UI errors.
+  - How the game picks inside the pool of crew entries that list the player, and whether a player shipyard draws its crew from its own workforce. If it does, the Habitat Node decides who crews the ships and the start station (no habitat in its plan) offers nobody.
+  - Whether `<owner exact="player"/>` is accepted. No vanilla entry names the player there.
+  - Whether a race with no voice page and no faces causes UI errors.
 - Not done: the player's own body (still the Argon marine), a voice, module icons, removing the droid mod's own crew, Xenon managers and ship traders as real station NPCs, anything in the story start.
 - Test: unrestricted start with the droid mod enabled. (1) The log, for errors naming `nezxenon`, `nez_xen` or `kombre`. (2) Order a ship at the start station and open the crew step: are NEZ units or droids listed? (3) Build a Habitat Node S on the station: does it place, and does the workforce line show the race and ask for energy cells, ore and silicon? (4) Look at a crew member on a ship or the station: robot body or invisible?
+
+## What the vanilla character files say (8.00, read 2026-12-07)
+Files uploaded by Robert: `libraries/characters.xml` (139 entries), `character_macros.xml` (285 macros), `charactergroups.xml` (135 groups), `character_components.xml`.
+- A crew entry: `<character id=".." group="argon.service"><category tags="[crew, service, regular, recruitable]" faction="[argon, antigone, scaleplate, hatikvah, alliance, buccaneers, faction.player]" race="argon"/><skills>..</skills><owner list="[argon, antigone]"/></character>`. Optional children: `<page exact="10101"/>` (voice page) and `<stock ref="'default_trader'"/>` (traders).
+- The category faction list is where a character may be asked for. Every vanilla crew race ends that list with `faction.player`. Single values are written bare (`faction="argon"`).
+- Owner lists name NPC factions only. No vanilla entry names the player there.
+- Nothing in the file is per gamestart. So crew for the player comes from every race that lists `faction.player`, in every start; a library file cannot make Rogue crews Xenon only or keep Xenon crew out of other starts. That needs either engine behaviour we have not seen (for example crew drawn from the building station's workforce) or a script scoped to our starts.
+- Tiers are separate entries: rookie (main skill 1 to 2), regular (2 to 4), veteran (6 to 9), elite (10 to 12, not `recruitable`), elite pilot tagged `[elitepilot]` only. The droid mod instead puts all four tier tags on one entry with skill 12.
+- Vanilla npc macros: `<identification name="@random" race="argon" female="false"/>`, no faction. Only the 16 `class="player"` macros carry `faction="player"`. 5 macros carry a voice `page`.
+- Vanilla Xenon "people": one entry `xenon_generic` on `character_xenon_generic_01_macro`, which is `class="computer"` on the component `character_computer_01`, `owner="xenon"`, `commable="false"`. No body. The group `xenon.generic` is commented out.
+- Components available as skeletons: `character_argon_male_01`, `character_argon_female_01`, `character_teladi_01`, `character_split_male_01`, `character_split_female_01`, `character_paranid_01`, `character_boron_01`, the `character_player_*` set, `character_computer_01`, `character_khaak`.
 
 ## Does this mod change anything in a non-Rogue start with Research loaded?
 Checked 2026-12-07 against Research's `wares.xml`, `characters.xml` and MD.
@@ -304,5 +322,5 @@ Checked 2026-12-07 against Research's `wares.xml`, `characters.xml` and MD.
 - Guarded ware patches are `silent="true"` since v0.6.2, so they no longer log "No matching node" when Research got there first.
 - v0.6.7 wares: every new line is guarded. New `xenon` recipes go only on wares without one and copy the ware's own default amounts where a mod defines them; default recipes are untouched. The `noplayerblueprint` drop is guarded on 20 ship wares and 5 equipment wares; in the mod files I read, 11 of those ships (VRO, Reemergence, Overhaul) and all 5 parts carry the tag, the 8 base game ships I could not read. Those ships also list the player as an owner. No start other than ours grants those blueprints, so nothing becomes buildable elsewhere. The Overhaul blueprints are granted by a cue scoped to the unrestricted start.
 - v0.6.7 SE-T: only our own macro, ware and index entries change.
-- v0.6.8 Xenon people, global parts: the race `nezxenon` now carries `tags="workforce"`, and four crew characters of that race list the player faction. Not known whether the game then offers Xenon crew to the player in other starts (Reemergence's otas crew list the player the same way). No NPC faction is listed, so NPC crews and NPC stations are unchanged. The `workunit_busy` and `workunit_idle` recipes are added on the `xenon` method only, which only a workforce race defaulting to that method uses; the vanilla xenon race has no workforce. The three Habitat Node wares are owned by the player and their blueprints are granted only in the unrestricted start. Nothing here patches a Research file.
+- v0.6.8 Xenon people, global parts: the race `nezxenon` now carries `tags="workforce"`, and 15 crew characters of that race list the player faction. By the vanilla file that puts them in the player's crew pool in every start, the same way every vanilla race and Reemergence's otas crew are in it. How often they are picked is not known. No NPC faction is listed, so NPC crews and NPC stations are unchanged. The `workunit_busy` and `workunit_idle` recipes are added on the `xenon` method only, which only a workforce race defaulting to that method uses; the vanilla xenon race has no workforce. The three Habitat Node wares are owned by the player and their blueprints are granted only in the unrestricted start. Nothing here patches a Research file.
 - v0.6.8 and the droid mod: the dependency is optional and we patch none of its files. What the droid mod itself changes in every start is listed in the section on it above.
