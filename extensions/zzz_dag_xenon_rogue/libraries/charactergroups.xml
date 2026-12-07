@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- libraries/charactergroups.xml  (v0.6.8)
+     Character groups for our race nezxenon. Each group picks the body macro for one job.
+     Same form as the droid mod (z_kosh_droid_habitat) and Reemergence's otas groups. -->
+<diff>
+  <add sel="/characters">
+    <character name="nezxenon.service">
+      <select macro="character_nez_xen_service_macro" />
+    </character>
+    <character name="nezxenon.marine">
+      <select macro="character_nez_xen_marine_macro" />
+    </character>
+    <character name="nezxenon.pilot">
+      <select macro="character_nez_xen_pilot_macro" />
+    </character>
+    <character name="nezxenon.manager">
+      <select macro="character_nez_xen_service_macro" />
+    </character>
+  </add>
+</diff>

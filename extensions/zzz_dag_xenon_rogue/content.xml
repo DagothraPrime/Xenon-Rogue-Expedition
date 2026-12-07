@@ -3,7 +3,7 @@
          name="Rogue Xenon Expedition"
          description="A playable rogue Xenon start: expedition fleet, Xenon ships and Xenon build paths."
          author="DagothraPrime"
-         version="67"
+         version="68"
          date="2026-12-07"
          save="1"
          enabled="1">
@@ -23,4 +23,9 @@
   <dependency id="xenonshipsresearch" optional="true" name="Xenon Ships Research"/>
   <dependency id="lc4hunter_xenon_overhaul" optional="true" name="Xenon Fleet Overhaul"/>
   <dependency id="lc4hunter_xenon_overhaul_vro" optional="true" name="Xenon Fleet Overhaul VRO"/>
+  <!-- Optional, v0.6.8: Droid Habitat by K.O.S.H. (made for Star Wars Interworlds). Our Xenon crew
+       characters use its robot meshes, textures and materials in place (libraries/character_macros.xml);
+       nothing of it is copied into this mod. Id read from its content.xml on 2026-12-07.
+       Without it the mod still loads, but Xenon crew have no body. -->
+  <dependency id="z_kosh_droid_habitat" optional="true" name="Droid Habitat"/>
 </content>

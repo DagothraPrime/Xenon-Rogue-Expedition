@@ -3,12 +3,18 @@
      Our own race for the rogue Xenon player, used by both gamestarts. It is a copy of the shape
      Reemergence uses for its yaki race (Argon-sized body, Argon spacesuit), so the player has
      walking data. Confirmed in game on v0.6.3: Xenon build method preselected, player can walk.
-     Nothing in the game uses this race unless a player character macro names it; only our two
-     starts do. The vanilla xenon race is not touched.
-     No "workforce" tag on purpose: that would put this race in every station's workforce UI. -->
+     The vanilla xenon race is not touched.
+     v0.6.8: the race becomes a people race.
+     - tags="workforce", as on Reemergence's otas, yaki and scaleplate races and on the droid mod's
+       droid race. Needed for housing (assets/structures/habitat/macros/hab_nez_xen_*). Side effect
+       in every start: the race can show up in station workforce lists. Until v0.6.7 the tag was
+       left off for exactly that reason.
+     - names="9905003": our own names page (t/0001-L044.xml), unit designations like NEZ-4821,
+       instead of the Argon names page 20301.
+     Crew characters: libraries/characters.xml, charactergroups.xml, character_macros.xml. -->
 <diff>
   <add sel="/races">
-    <race id="nezxenon" name="{9905001,700}" description="{9905001,701}" shortname="{9905001,702}" names="20301">
+    <race id="nezxenon" name="{9905001,700}" description="{9905001,701}" shortname="{9905001,702}" names="9905003" tags="workforce">
       <character height="1.78">
         <speed slowwalk="0.8" walk="1.15" run="2.6" acceleration="4" />
         <eventmonitor adjusty="0.1" adjustz="-0.25" facecutscenekey="ShowNPCFaceArgon" />

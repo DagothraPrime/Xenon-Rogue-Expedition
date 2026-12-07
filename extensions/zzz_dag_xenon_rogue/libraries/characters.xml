@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- libraries/characters.xml  (v0.6.8)
+     Crew of our race nezxenon: service crew, marines, pilots, station managers.
+     Form copied from two working mods:
+     - droid mod (z_kosh_droid_habitat): one character per job that carries every experience
+       tag (regular, rookie, veteran, elite) plus recruitable;
+     - Reemergence (otas): the job tags per role, faction list with faction.player, owner.
+     faction="[faction.player]": only the player faction can have them. No NPC faction is listed,
+     so NPC Xenon and every other faction stay as they are.
+     NOT KNOWN: how the game picks among the races that list the player. These characters may
+     turn up among the player's crew in every start, not only in ours. Vanilla characters.xml
+     is not readable from here.
+     Skill numbers (scale 0 to 15) are my picks: steady mid-range machines, no morale swings.
+     The droid mod's own three crew characters (service_droid, marine_droid, fighter_droid, race
+     droid, names like D-1234-5678) also list faction.player and are left alone in this version
+     on purpose: they are the control group for the first test. If droids show up for hire and
+     ours do not, the fault is in this file, not in how the game picks crew. Once ours work, a
+     later version removes theirs so the player's crew are Xenon only. -->
+<diff>
+  <add sel="/characters">
+    <character id="service_nez_xenon" group="nezxenon.service">
+      <category tags="[crew, service, regular, rookie, veteran, elite, recruitable]" faction="[faction.player]" race="nezxenon" />
+      <skills>
+        <skill type="engineering" min="6" max="9" />
+        <skill type="morale" exact="10" />
+        <skill type="piloting" min="2" max="4" />
+        <skill type="management" max="1" />
+        <skill type="boarding" max="1" />
+      </skills>
+      <owner exact="player" />
+    </character>
+    <character id="marine_nez_xenon" group="nezxenon.marine">
+      <category tags="[crew, marine, regular, rookie, veteran, elite, recruitable]" faction="[faction.player]" race="nezxenon" />
+      <skills>
+        <skill type="boarding" min="6" max="9" />
+        <skill type="morale" exact="10" />
+        <skill type="engineering" min="1" max="2" />
+        <skill type="piloting" exact="0" />
+        <skill type="management" exact="0" />
+      </skills>
+      <owner exact="player" />
+    </character>
+    <character id="pilot_nez_xenon" group="nezxenon.pilot">
+      <category tags="[crew, officer, pilot, aipilot, fighterpilot, traderpilot, commander, regular, rookie, veteran, elite, recruitable]" faction="[faction.player]" race="nezxenon" />
+      <skills>
+        <skill type="piloting" min="6" max="9" />
+        <skill type="morale" exact="10" />
+        <skill type="engineering" min="2" max="4" />
+        <skill type="management" exact="0" />
+        <skill type="boarding" min="1" max="3" />
+      </skills>
+      <owner exact="player" />
+    </character>
+    <character id="manager_nez_xenon" group="nezxenon.manager">
+      <category tags="[crew, officer, manager, regular, recruitable]" faction="[faction.player]" race="nezxenon" />
+      <skills>
+        <skill type="management" min="6" max="9" />
+        <skill type="morale" exact="10" />
+        <skill type="piloting" max="3" />
+        <skill type="engineering" min="2" max="4" />
+        <skill type="boarding" exact="0" />
+      </skills>
+      <owner exact="player" />
+    </character>
+  </add>
+</diff>

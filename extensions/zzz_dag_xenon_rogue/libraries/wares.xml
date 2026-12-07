@@ -772,4 +772,98 @@
   <add sel="/wares/ware[@id='ship_xen_xl_carrier_01_b'][not(production[@method='xenon'])]" silent="true"><production time="1094" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="6049"/><ware ware="ore" amount="5070"/><ware ware="silicon" amount="5090"/></primary></production>
   </add>
   <remove sel="/wares/ware[@id='ship_xen_xl_carrier_01_b']/production[@method='xenon']/@tags" silent="true"/>
+
+  <!-- ======================================================================================
+       v0.6.8: Xenon people.
+       1. Housing: three module wares for the Protectyon Habitat Nodes. Form: Reemergence's
+          module_sca_hab_* wares. Recipes are the ones this file already gives the Argon
+          habitats on the Xenon method.
+       2. Upkeep: what a workforce of a race eats is the recipe of workunit_busy and
+          workunit_idle on that race's build method (Reemergence does this for yaki and
+          scaleplate: time 600, amount 200). Our race nezxenon defaults to the xenon method,
+          so the two wares get a xenon recipe: energy cells and raw ore and silicon instead of
+          food and medicine. Amounts are my picks. Guarded like everything else here.
+          No effect on other races: only workforce whose race defaults to the xenon method
+          uses these, and the vanilla xenon race is not a workforce race.
+       ====================================================================================== -->
+  <add sel="/wares">
+    <ware id="module_nez_xen_hab_s_01" name="{9905001,510}" description="{9905001,511}" transport="container" volume="1" tags="module">
+      <price min="850000" average="1000000" max="1150000"/>
+      <production time="387" amount="1" method="default" name="{20206,101}">
+        <primary>
+          <ware ware="energycells" amount="420"/>
+          <ware ware="ore" amount="960"/>
+          <ware ware="silicon" amount="540"/>
+        </primary>
+      </production>
+      <production time="387" amount="1" method="xenon" name="{20206,601}">
+        <primary>
+          <ware ware="energycells" amount="420"/>
+          <ware ware="ore" amount="960"/>
+          <ware ware="silicon" amount="540"/>
+        </primary>
+      </production>
+      <component ref="hab_nez_xen_s_01_macro"/>
+      <restriction licence="station_gen_basic"/>
+      <owner faction="player"/>
+    </ware>
+    <ware id="module_nez_xen_hab_m_01" name="{9905001,520}" description="{9905001,521}" transport="container" volume="1" tags="module">
+      <price min="1530000" average="1800000" max="2070000"/>
+      <production time="774" amount="1" method="default" name="{20206,101}">
+        <primary>
+          <ware ware="energycells" amount="760"/>
+          <ware ware="ore" amount="1740"/>
+          <ware ware="silicon" amount="980"/>
+        </primary>
+      </production>
+      <production time="774" amount="1" method="xenon" name="{20206,601}">
+        <primary>
+          <ware ware="energycells" amount="760"/>
+          <ware ware="ore" amount="1740"/>
+          <ware ware="silicon" amount="980"/>
+        </primary>
+      </production>
+      <component ref="hab_nez_xen_m_01_macro"/>
+      <restriction licence="station_gen_intermediate"/>
+      <owner faction="player"/>
+    </ware>
+    <ware id="module_nez_xen_hab_l_01" name="{9905001,530}" description="{9905001,531}" transport="container" volume="1" tags="module">
+      <price min="2380000" average="2800000" max="3220000"/>
+      <production time="1160" amount="1" method="default" name="{20206,101}">
+        <primary>
+          <ware ware="energycells" amount="1180"/>
+          <ware ware="ore" amount="2700"/>
+          <ware ware="silicon" amount="1520"/>
+        </primary>
+      </production>
+      <production time="1160" amount="1" method="xenon" name="{20206,601}">
+        <primary>
+          <ware ware="energycells" amount="1180"/>
+          <ware ware="ore" amount="2700"/>
+          <ware ware="silicon" amount="1520"/>
+        </primary>
+      </production>
+      <component ref="hab_nez_xen_l_01_macro"/>
+      <restriction licence="station_gen_advanced"/>
+      <owner faction="player"/>
+    </ware>
+  </add>
+  <add sel="/wares/ware[@id='workunit_busy'][not(production[@method='xenon'])]" silent="true">
+    <production time="600" amount="200" method="xenon" name="{20206,601}">
+      <primary>
+        <ware ware="energycells" amount="60"/>
+        <ware ware="ore" amount="8"/>
+        <ware ware="silicon" amount="8"/>
+      </primary>
+    </production>
+  </add>
+  <add sel="/wares/ware[@id='workunit_idle'][not(production[@method='xenon'])]" silent="true">
+    <production time="600" amount="200" method="xenon" name="{20206,601}">
+      <primary>
+        <ware ware="energycells" amount="40"/>
+        <ware ware="ore" amount="5"/>
+        <ware ware="silicon" amount="5"/>
+      </primary>
+    </production>
+  </add>
 </diff>

@@ -25,6 +25,8 @@
      that mod is loaded. The unknown gamestart attribute unlockpaintthemes is removed (it logged
      an error on v0.6.6).
      v0.6.3: CPU ship gets a complete loadout, T scouts get both engines.
+     v0.6.8 TEST, unrestricted start only: blueprints for the Protectyon Habitat Nodes (housing
+     for workforce of our race). Crew characters of the race are global (libraries/characters.xml).
      MD: story cues use module="nez_rogue_xenon_expedition"; md/nez_start_unrestricted.xml covers
      the unrestricted start. -->
 <diff>
@@ -525,6 +527,10 @@
           <ware ware="module_arg_hab_m_01"/>
           <ware ware="module_arg_hab_l_01"/>
           <ware ware="module_arg_pier_l_01"/>
+          <!-- v0.6.8 TEST (this start only): housing for Xenon workforce (race nezxenon) -->
+          <ware ware="module_nez_xen_hab_s_01"/>
+          <ware ware="module_nez_xen_hab_m_01"/>
+          <ware ware="module_nez_xen_hab_l_01"/>
           <!-- Drones -->
           <ware ware="ship_gen_xs_cargodrone_empty_01_a"/>
           <ware ware="ship_gen_xs_buildingdrone_01_a"/>
