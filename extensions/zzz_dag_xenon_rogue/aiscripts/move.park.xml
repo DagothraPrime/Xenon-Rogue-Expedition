@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- aiscripts/move.park.xml  (v0.6.5, TEST)
+     Diff patch on the vanilla parking script. It only does something when the ship being parked
+     at is OUR CPU ship (macro nez_xen_cpu_factory_01_macro); every other ship in every other
+     start runs the vanilla script unchanged.
+
+     Background (vanilla 8.00 scripts, read 2026-12-07): L and XL ships never dock for a ware
+     transfer or for resupply at an auxiliary. They run move.park, which
+       1. asks the game for an approach position and flies there with collisions on,
+       2. asks the game for the final parking position,
+       3. switches collisions between the two ships OFF and slides to that position,
+       4. switches collisions back on.
+     At our CPU ship the H-EB pushes against the hull (1), slides through it (3) and is then
+     thrown out to open space, and the SE-T never settles. That fits a parking position inside
+     the hull, but the game computes both positions internally and prints neither.
+
+     Part 1, both starts: print the game's own numbers to the log (lines start "[NEZ parking]").
+     Part 2, only when global.$nez_cpu_park_override is set (md/nez_start_unrestricted.xml sets it):
+     replace both positions with a lane beside the hull.
+       CPU hull: half-width 826 m. M clamps sit at x +-1000, z 400..1400, so the lane is at
+       z -900 (rear half), y 0, on whichever side the ship already is.
+       park x     = 826 + 250 + size/4   (size/4 covers the half-width of our ships)
+       approach x = park x + size/2 + 300
+     The quadrant is forced to left/right so the vanilla script uses move_strafe for the last leg.
+     The game's parking rotation is kept as it is.
+     Verified forms: create_position with x/y/z and with space/object (KUDA AI tweaks, vanilla
+     order.dock), debug_text filter="error" (vanilla). Kuertee's KUDA mod also patches this script
+     (init only), so the two patches do not touch the same nodes. -->
+<diff>
+  <add sel="//get_trade_parking_pos[@approach='true']" pos="after">
+    <do_if value="@$destination.macro.id == 'nez_xen_cpu_factory_01_macro'">
+      <create_position name="$nez_rel" space="$destination" object="this.ship"/>
+      <debug_text filter="error" text="'[NEZ parking] %s %s (size %s) is parking at the CPU ship (size %s). Slot component: %s. Ship position relative to the CPU ship: %s. Game approach position: %s'.[this.ship.idcode, this.ship.knownname, this.ship.size, $destination.size, @$freeslot.component.macro.id, $nez_rel, $approachpos]"/>
+      <do_if value="@global.$nez_cpu_park_override">
+        <set_value name="$nez_side" exact="if $nez_rel.x lt 0 then -1 else 1"/>
+        <set_value name="$nez_parkx" exact="1076m + this.ship.size / 4"/>
+        <create_position name="$approachpos" x="$nez_side * ($nez_parkx + this.ship.size / 2 + 300m)" y="0" z="-900m"/>
+        <debug_text filter="error" text="'[NEZ parking] override ON. Approach position is now: %s'.[$approachpos]"/>
+      </do_if>
+    </do_if>
+  </add>
+
+  <add sel="//get_trade_parking_pos[@approach='false']" pos="after">
+    <do_if value="@$destination.macro.id == 'nez_xen_cpu_factory_01_macro'">
+      <debug_text filter="error" text="'[NEZ parking] %s %s game parking position: %s, rotation: %s, quadrant: %s'.[this.ship.idcode, this.ship.knownname, $parkpos, $parkrot, $quadrant]"/>
+      <do_if value="@global.$nez_cpu_park_override and $nez_side?">
+        <create_position name="$parkpos" x="$nez_side * $nez_parkx" y="0" z="-900m"/>
+        <set_value name="$quadrant" exact="if $nez_side lt 0 then quadrant.left else quadrant.right"/>
+        <debug_text filter="error" text="'[NEZ parking] override ON. Parking position is now: %s, quadrant: %s'.[$parkpos, $quadrant]"/>
+      </do_if>
+    </do_if>
+  </add>
+</diff>
