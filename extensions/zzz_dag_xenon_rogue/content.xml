@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<content id="zzz_dag_xenon_rogue"
+         name="Rogue Xenon Expedition"
+         description="A playable rogue Xenon start: expedition fleet, Xenon ships and Xenon build paths."
+         author="DagothraPrime"
+         version="60"
+         date="2026-12-06"
+         save="1"
+         enabled="1">
+  <!-- Base game: X4 8.00 or newer. -->
+  <dependency version="800"/>
+  <!-- Required: start sector cluster_rem30_sector001_macro (Xaar's Belt I). Tested target: Reemergence 1.88-hf8.
+       VERIFY the id against Reemergence's own content.xml. -->
+  <dependency id="reemergence" optional="false" name="X4:Reemergence"/>
+  <!-- Required: CPU carrier hull (ship_tfm_xl_carrier_02). -->
+  <dependency id="ego_dlc_timelines" optional="false" name="Timelines"/>
+  <!-- Optional, load-order only: Xenon Ships Research and Xenon Overhaul.
+       Fill in the ids from each mod's content.xml (id attribute), then uncomment.
+       Optional dependencies make this mod load AFTER them, so our patches win.
+       See docs/optional_mods_plan.md. -->
+  <!-- <dependency id="FILL_ME_xenon_ships_research" optional="true" name="Xenon Ships Research"/> -->
+  <!-- <dependency id="FILL_ME_xenon_overhaul" optional="true" name="Xenon Overhaul"/> -->
+</content>
