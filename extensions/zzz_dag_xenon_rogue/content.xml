@@ -19,5 +19,5 @@
        Optional dependencies make this mod load AFTER them, so our patches win.
        See docs/optional_mods_plan.md. -->
   <!-- <dependency id="FILL_ME_xenon_ships_research" optional="true" name="Xenon Ships Research"/> -->
-  <!-- <dependency id="FILL_ME_xenon_overhaul" optional="true" name="Xenon Overhaul"/> -->
+  <dependency id="lc4hunter_xenon_overhaul" optional="true" name="Xenon Fleet Overhaul"/>
 </content>
