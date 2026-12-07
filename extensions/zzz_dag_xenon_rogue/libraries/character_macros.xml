@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- libraries/character_macros.xml  (v0.6.2)
-     Player character whose race is "xenon", used by both gamestarts.
+<!-- libraries/character_macros.xml  (v0.6.3)
+     Player character whose race is "xenon", used by the story start.
      Why: the game picks the default build method from the player's race, so a xenon-race player
      starts with the Xenon method selected (confirmed in game 2026-12-07), the same way a
      terran-race player gets the Terran method.
@@ -14,6 +14,33 @@
       <component ref="character_player_argon_male_01" />
       <properties>
         <identification name="NEZ-0" race="xenon" faction="player" female="false" />
+        <bonemods>
+          <bonemod type="Legs" exact="1.0">
+            <bones>
+              <bone name="Bip01 Pelvis" />
+            </bones>
+          </bonemod>
+        </bonemods>
+        <spacesuit macro="ship_arg_xs_spacesuit_01_a_macro" />
+        <models>
+          <model type="head" ref="assets/characters/argon/heads/char_arg_m_helmet_marine_01" />
+          <model type="torso" ref="assets/characters/argon/bodies/char_arg_m_body_marine_01" />
+        </models>
+      </properties>
+      <connections>
+        <connection ref="computer">
+          <macro ref="entity_betty_macro" connection="player" />
+        </connection>
+      </connections>
+    </macro>
+
+    <!-- v0.6.3 TEST (unrestricted start only): same body, but race "nezxenon" from libraries/races.xml.
+         The vanilla xenon race is a machine race; our working theory is that it carries no walking
+         character data, which would explain the story-start player being stuck in the seat. -->
+    <macro name="character_player_nez_rogue_macro" class="player">
+      <component ref="character_player_argon_male_01" />
+      <properties>
+        <identification name="NEZ-0" race="nezxenon" faction="player" female="false" />
         <bonemods>
           <bonemod type="Legs" exact="1.0">
             <bones>

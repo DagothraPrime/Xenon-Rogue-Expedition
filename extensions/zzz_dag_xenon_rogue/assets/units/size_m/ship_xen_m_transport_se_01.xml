@@ -2018,9 +2018,12 @@
           <quaternion qx="-1.252e-07" qy="-1.51e-07" qz="0" qw="-1" />
         </offset>
       </connection>
+      <!-- v0.6.3 TEST: drone dock moved from inside the rear bay (y=-9.297047) to open space under
+           the belly. In game the cargo drones struggled for minutes to get back into the bay, and
+           transfers with this ship never finished. If this does not help, move it back. -->
       <connection name="con_dock_xs" tags="dock_xs ">
         <offset>
-          <position x="7.0333e-06" y="-9.297047" z="-16.67904" />
+          <position x="7.0333e-06" y="-26" z="-16.67904" />
           <quaternion qx="-0.7071066" qy="0" qz="0" qw="-0.7071069" />
         </offset>
       </connection>

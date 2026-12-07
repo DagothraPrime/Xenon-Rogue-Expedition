@@ -22,7 +22,11 @@
     <t id="401">A Xenon H derivative adapted for construction support, logistics, and machine-colony expansion.</t>
     <!-- CPU carrier -->
     <t id="600">NEZ CPU Carrier</t>
-    <t id="601">A Timelines CPU hull seized and repurposed as a mobile machine-core carrier. It docks, resupplies and repairs the expedition's escorts.</t>
+    <t id="601">A Terraformer CPU hull seized and repurposed as a mobile machine-core carrier. It docks, resupplies and repairs the expedition's escorts.</t>
+    <!-- Player race (libraries/races.xml) -->
+    <t id="700">Rogue Xenon</t>
+    <t id="701">A Xenon splinter intelligence that left the orthodox network. It builds like the Xenon and thinks like nothing else in the galaxy.</t>
+    <t id="702">Rogue Xenon</t>
     <!-- Habitat Node generic (placeholder / legacy) -->
     <t id="500">Protectyon Habitat Node</t>
     <t id="501">A Xenon habitation surrogate that converts power and raw material into functional machine bodies and support population.</t>
