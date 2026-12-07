@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<content id="zzz_dag_xenon_rogue"
+         name="Rogue Xenon Expedition"
+         description="A playable rogue Xenon start: expedition fleet, Xenon ships and Xenon build paths."
+         author="DagothraPrime"
+         version="61"
+         date="2026-12-06"
+         save="1"
+         enabled="1">
+  <!-- Base game: X4 8.00 or newer. -->
+  <dependency version="800"/>
+  <!-- Required: start sector cluster_rem30_sector001_macro (Xaar's Belt I). Tested target: Reemergence 1.88-hf8.
+       Id confirmed from Reemergence 1.88-hf8 content.xml (version 188). Reemergence itself requires
+       VRO, OTAS Shippack and the Split, Terran, Boron, Pirate and Timelines DLCs. -->
+  <dependency id="reemergence" optional="false" name="X4:Reemergence"/>
+  <!-- Required: CPU carrier hull (ship_tfm_xl_carrier_02). -->
+  <dependency id="ego_dlc_timelines" optional="false" name="Timelines"/>
+  <!-- Optional, load-order only: Xenon Ships Research and Xenon Overhaul.
+       Ids read from each mod's content.xml on 2026-12-06 (note: the Research id has an extra "s"
+       compared with its folder name xenonshipresearch).
+       Optional dependencies make this mod load AFTER them, so our patches win.
+       See docs/optional_mods_plan.md. -->
+  <dependency id="xenonshipsresearch" optional="true" name="Xenon Ships Research"/>
+  <dependency id="lc4hunter_xenon_overhaul" optional="true" name="Xenon Fleet Overhaul"/>
+  <dependency id="lc4hunter_xenon_overhaul_vro" optional="true" name="Xenon Fleet Overhaul VRO"/>
+</content>
