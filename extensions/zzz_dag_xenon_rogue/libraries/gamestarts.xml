@@ -14,9 +14,16 @@
      Unrestricted start ids are prefixed nezu_. That did NOT silence the log line "Duplicate or
      reserved gamestart player property id" (still logged for every <property> ship of both
      starts on v0.6.3), so sharing ids between the starts was not the cause. Cause still unknown.
-     v0.6.4 TEST, unrestricted start only: nezu_transport_m_test, an M-class twin of the SE-T
-     (ship_xen_m_transport_se_02_macro). It should dock at M clamps and M pads instead of
-     parking alongside like an L ship.
+     v0.6.7: the SE-T is an M-class ship in both starts (Robert's call after the v0.6.6 test). The
+     M twin nezu_transport_m_test and its macro are gone; ship_xen_m_transport_se_01_macro IS the
+     M version now. It carries a few spare drones as cargo but has no drone dock to launch them.
+     v0.6.7: blueprint lists completed after the v0.6.6 test. The build menu flags every part of a
+     ship's default fit that has no blueprint, and VRO adds an internal shield (ishield_xen_*),
+     Mk3 thrusters, flares and missiles to those fits. The story start now holds the default-fit
+     parts of the ships it grants; the unrestricted start holds every Xenon ship and part of the
+     required mods, and md/nez_start_unrestricted.xml adds the Xenon Fleet Overhaul ones when
+     that mod is loaded. The unknown gamestart attribute unlockpaintthemes is removed (it logged
+     an error on v0.6.6).
      v0.6.3: CPU ship gets a complete loadout, T scouts get both engines.
      MD: story cues use module="nez_rogue_xenon_expedition"; md/nez_start_unrestricted.xml covers
      the unrestricted start. -->
@@ -25,7 +32,6 @@
     <gamestart id="nez_rogue_xenon_expedition"
                name="{9905002,100}"
                description="{9905002,101}"
-               unlockpaintthemes="0"
                image="gamestart_1"
                group="1">
       <location galaxy="xu_ep2_universe_macro" sector="cluster_rem30_sector001_macro">
@@ -109,6 +115,16 @@
           <ware ware="turret_xen_l_obliterator"/>
           <ware ware="turret_xen_l_obliterator_inv"/>
           <ware ware="turret_xen_l_xppc"/>
+          <!-- v0.6.7: the parts VRO and Reemergence put on the default fit of the ships above
+               (internal shields, the P's missile, flares). Without them the build menu shows
+               those ships with missing blueprints. -->
+          <ware ware="ishield_xen_s_fighter_01_a"/>
+          <ware ware="ishield_xen_s_scout_01_a"/>
+          <ware ware="ishield_xen_m_fighter_01_a"/>
+          <ware ware="ishield_xen_m_miner_01_a"/>
+          <ware ware="ishield_xen_m_fighter_d"/>
+          <ware ware="missile_xen_xn101"/>
+          <ware ware="countermeasure_flares_01"/>
         </blueprints>
 
         <!-- UNVERIFIED: <research> element and these research ware IDs came from ChatGPT; check debug log -->
@@ -210,7 +226,9 @@
                 <turret macro="turret_xen_m_laser_01_mk1_macro" path="../con_turret_m_01"/>
               </macros>
               <ammunition>
-                <unit macro="ship_gen_xs_cargodrone_empty_01_a_macro" exact="20"/>
+                <!-- v0.6.7: M-class SE-T. 10 spare cargo drones as freight (room for 20); it cannot
+                     launch them itself. -->
+                <unit macro="ship_gen_xs_cargodrone_empty_01_a_macro" exact="10"/>
                 <ammunition macro="eq_arg_resourceprobe_01_macro" exact="5"/>
               </ammunition>
               <software>
@@ -480,7 +498,6 @@
     <gamestart id="nez_rogue_xenon_unrestricted"
                name="{9905002,102}"
                description="{9905002,103}"
-               unlockpaintthemes="0"
                image="gamestart_1"
                group="1">
       <location galaxy="xu_ep2_universe_macro" sector="cluster_rem30_sector001_macro">
@@ -595,6 +612,60 @@
           <ware ware="thruster_gen_m_combat_01_mk3"/>
           <ware ware="thruster_gen_l_allround_01_mk1"/>
           <ware ware="thruster_gen_xl_allround_01_mk1"/>
+          <!-- v0.6.7: the rest of the 18 generic thrusters (there are no Xenon thrusters) -->
+          <ware ware="thruster_gen_s_allround_01_mk1"/>
+          <ware ware="thruster_gen_s_allround_01_mk2"/>
+          <ware ware="thruster_gen_s_allround_01_mk3"/>
+          <ware ware="thruster_gen_s_combat_01_mk3"/>
+          <ware ware="thruster_gen_m_allround_01_mk2"/>
+          <ware ware="thruster_gen_m_allround_01_mk3"/>
+          <ware ware="thruster_gen_m_combat_01_mk1"/>
+          <ware ware="thruster_gen_m_combat_01_mk2"/>
+          <ware ware="thruster_gen_l_allround_01_mk2"/>
+          <ware ware="thruster_gen_l_allround_01_mk3"/>
+          <ware ware="thruster_gen_xl_allround_01_mk2"/>
+          <ware ware="thruster_gen_xl_allround_01_mk3"/>
+          <!-- v0.6.7: more Xenon ships of the base game and the required mods:
+               H, LX (VRO), Y (Reemergence), missile destroyer (VRO), IX reclaimer (Reemergence).
+               The Xenon Fleet Overhaul ships (NX, SX, PX, Q, G, second K and I) come from
+               md/nez_start_unrestricted.xml, because that mod is optional.
+               Not here: the M0 (Timelines mothership). Research's own unlock for it is broken
+               in 8.00 (its patch names a ware that does not exist) and no file I could read has
+               numbers for it. -->
+          <ware ware="ship_xen_l_terraformer_01_a"/>
+          <ware ware="ship_xen_s_fighter_lx"/>
+          <ware ware="ship_xen_m_fighter_y"/>
+          <ware ware="ship_xen_xl_mdestroyer_01_a"/>
+          <ware ware="ship_xen_xl_reclaimer"/>
+          <!-- v0.6.7: VRO and Reemergence internal shields (slot con_ishield_01 on every Xenon hull) -->
+          <ware ware="ishield_xen_s_fighter_01_a"/>
+          <ware ware="ishield_xen_s_fighter_02_a"/>
+          <ware ware="ishield_xen_s_scout_01_a"/>
+          <ware ware="ishield_xen_m_fighter_01_a"/>
+          <ware ware="ishield_xen_m_miner_01_a"/>
+          <ware ware="ishield_xen_l_terraformer"/>
+          <ware ware="ishield_xen_xl_destroyer_01_a"/>
+          <ware ware="ishield_xen_xl_carrier_01_a"/>
+          <ware ware="ishield_xen_m_fighter_d"/>
+          <ware ware="ishield_xen_m_fighter_y"/>
+          <ware ware="ishield_xen_xl_reclaimer"/>
+          <!-- v0.6.7: missiles for the P's launcher, the missile turret and the cruise turret, the
+               torpedo launcher of the LX and Y, the Reemergence plasma bomb, and the CPU ship's
+               M shield -->
+          <ware ware="missile_xen_xn101"/>
+          <ware ware="missile_xen_cruise"/>
+          <ware ware="missile_tomahawk"/>
+          <ware ware="weapon_gen_s_xentorp"/>
+          <ware ware="weapon_xen_m_plasmabomb"/>
+          <ware ware="shield_xen_m_standard_04_mk1"/>
+          <!-- v0.6.7: consumables: flares, mines, nav beacon, laser towers -->
+          <ware ware="countermeasure_flares_01"/>
+          <ware ware="weapon_gen_mine_01"/>
+          <ware ware="weapon_gen_mine_02"/>
+          <ware ware="weapon_gen_mine_03"/>
+          <ware ware="waypointmarker_01"/>
+          <ware ware="ship_gen_xs_lasertower_01_a"/>
+          <ware ware="ship_gen_s_lasertower_01_a"/>
         </blueprints>
 
         <!-- UNVERIFIED: <research> element and these research ware IDs came from ChatGPT; check debug log -->
@@ -700,47 +771,8 @@
                 <turret macro="turret_xen_m_laser_01_mk1_macro" path="../con_turret_m_01"/>
               </macros>
               <ammunition>
-                <!-- v0.6.6 TEST (this start only): 36 cargo drones instead of 20, see the CPU ship below -->
-                <unit macro="ship_gen_xs_cargodrone_empty_01_a_macro" exact="36"/>
-                <ammunition macro="eq_arg_resourceprobe_01_macro" exact="5"/>
-              </ammunition>
-              <software>
-                <software ware="software_flightassistmk1"/>
-                <software ware="software_scannerlongrangemk1"/>
-                <software ware="software_scannerobjectmk1"/>
-                <software ware="software_trademk1"/>
-              </software>
-              <virtualmacros>
-                <thruster macro="thruster_gen_m_allround_01_mk1_macro"/>
-              </virtualmacros>
-              <crew>
-                <crew role="marine" exact="0"/>
-                <crew role="service" exact="4"/>
-              </crew>
-            </loadout>
-            <cargo>
-              <ware ware="energycells" amount="500"/>
-            </cargo>
-            <people fillpercent="100"/>
-          </ship>
-
-          <!-- v0.6.4 TEST (this start only): M-class twin of the SE-T on the vanilla SE hull.
-               An M ship docks to move cargo (CPU ship clamps, PE-TM clamps, station M pads).
-               Compare it with the L-class SE-T above, then keep one.
-               v0.6.5 result: docking and cargo transfer at the CPU ship work.
-               v0.6.6 TEST: the macro now has unit storage (20) and the ship starts with 10 cargo
-               drones, to see whether an M-class ship can hold drones and hand them over. -->
-          <ship id="nezu_transport_m_test" count="1" macro="ship_xen_m_transport_se_02_macro">
-            <location sector="cluster_rem30_sector001_macro">
-              <position x="37000" z="8000"/>
-            </location>
-            <loadout>
-              <macros>
-                <engine macro="engine_xen_m_virtual_01_mk1_macro" path="../con_engine_01"/>
-                <shield macro="shield_xen_m_virtual_01_mk1_macro" path="../con_shield_01"/>
-                <turret macro="turret_xen_m_laser_01_mk1_macro" path="../con_turret_m_01"/>
-              </macros>
-              <ammunition>
+                <!-- v0.6.7: M-class SE-T. 10 spare cargo drones as freight (room for 20); it cannot
+                     launch them itself. -->
                 <unit macro="ship_gen_xs_cargodrone_empty_01_a_macro" exact="10"/>
                 <ammunition macro="eq_arg_resourceprobe_01_macro" exact="5"/>
               </ammunition>
@@ -968,8 +1000,9 @@
               <ammunition>
                 <!-- v0.6.6 TEST (this start only): 60 cargo drones instead of 20 (unit storage 90).
                      Ship to ship transfers between two capital ships run on cargo drones and were
-                     very slow on v0.6.5. This start raises the drones on the CPU ship (60), the H-EB (40)
-                     and the L-class SE-T (36); the story start keeps the old numbers for comparison.
+                     very slow on v0.6.5. This start raises the drones on the CPU ship (60) and the H-EB
+                     (40); the story start keeps the old numbers for comparison. (The L-class SE-T that
+                     also got more is gone since v0.6.7.)
                      Whether drone count is the bottleneck is not known yet. -->
                 <unit macro="ship_gen_xs_cargodrone_empty_01_a_macro" exact="60"/>
                 <unit macro="ship_gen_xs_repairdrone_01_a_macro" exact="10"/>

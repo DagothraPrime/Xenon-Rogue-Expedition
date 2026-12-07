@@ -2,7 +2,7 @@
 <diff>
   <add sel="/index">
     <entry name="ship_xen_m_tm_pe_01" value="extensions\zzz_dag_xenon_rogue\assets\units\size_m\ship_xen_m_tm_pe_01" />
-    <entry name="ship_xen_m_transport_se_01" value="extensions\zzz_dag_xenon_rogue\assets\units\size_m\ship_xen_m_transport_se_01" />
+    <!-- v0.6.7: the SE-T uses the vanilla SE hull (ship_xen_m_miner_solid_01); our L-class copy is gone -->
     <entry name="ship_xen_xl_builder_heb_01" value="extensions\zzz_dag_xenon_rogue\assets\units\size_l\ship_xen_xl_builder_heb_01" />
   </add>
 </diff>

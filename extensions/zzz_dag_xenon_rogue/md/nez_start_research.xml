@@ -73,7 +73,14 @@
             ware.thruster_gen_s_combat_01_mk2,
             ware.thruster_gen_m_allround_01_mk1,
             ware.thruster_gen_m_combat_01_mk3,
-            ware.thruster_gen_l_allround_01_mk1
+            ware.thruster_gen_l_allround_01_mk1,
+            ware.ishield_xen_s_fighter_01_a,
+            ware.ishield_xen_s_scout_01_a,
+            ware.ishield_xen_m_fighter_01_a,
+            ware.ishield_xen_m_miner_01_a,
+            ware.ishield_xen_m_fighter_d,
+            ware.missile_xen_xn101,
+            ware.countermeasure_flares_01
           ]"/>
         </do_if>
       </actions>

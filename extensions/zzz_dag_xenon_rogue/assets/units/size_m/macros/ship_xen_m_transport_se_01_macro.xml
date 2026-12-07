@@ -1,14 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- ship_xen_m_transport_se_01_macro.xml  (handoff 2026-12-06)
-     SE-T, class="ship_l" on SE miner geometry.
-     - con_dock_xs restored (slot exists in component, tags dock_xs; vanilla attaches dock_gen_xs_ship_01_macro)
-     - con_unit_launcher_01 left empty on purpose (component slot tags="unit", no macro goes there)
-     - thruster tags back to "medium": engine slots are medium and the gamestart loads an M thruster
-     - storage unit 36 + deployable 20, trademk2 compatible
-     NOTE: component has NO weapon slot, so this ship cannot mine as built. -->
+<!-- ship_xen_m_transport_se_01_macro.xml
+     SE-T: M-class freighter on the VANILLA SE miner hull (component ship_xen_m_miner_solid_01).
+     History: until v0.6.6 this macro was class="ship_l" on our own copy of the hull, so that the
+     ship could use cargo drones. Everything that failed on it was L-ship behaviour: it needed a
+     pier, parked beside other ships and moved cargo by slow drone traffic. An M-class twin
+     (ship_xen_m_transport_se_02_macro) was tested in v0.6.4 to v0.6.6: it docks at the CPU ship
+     and PE-TM clamps and at station M pads, moves cargo while docked, and can hold drones and
+     hand them over. Robert's call after the v0.6.6 test: the SE-T is an M-class ship.
+     v0.6.7: this macro IS the M version now; the twin and our hull copy are deleted.
+     - An M-class ship never uses cargo drones, so the drone launch and recovery parts are not
+       wired: no XS dock on con_dock_xs and no XS storage on con_shipstorage_xs_01.
+     - storage unit="20" stays, so it can still carry spare drones for other ships.
+       NOT YET TESTED without the XS dock: v0.6.6 tested holding and handing over drones with the
+       dock wired. If drones can no longer be loaded or handed over, put these two connections
+       back (they are the vanilla SE miner's own):
+         <connection ref="con_dock_xs"><macro ref="dock_gen_xs_ship_01_macro" connection="Connection_component" /></connection>
+         <connection ref="con_shipstorage_xs_01"><macro ref="shipstorage_gen_xs_01_macro" connection="object" /></connection>
+     - The hull has no weapon slot, so it cannot mine. One M turret, one M shield, one M engine. -->
 <macros>
-  <macro name="ship_xen_m_transport_se_01_macro" class="ship_l">
-    <component ref="ship_xen_m_transport_se_01" />
+  <macro name="ship_xen_m_transport_se_01_macro" class="ship_m">
+    <component ref="ship_xen_m_miner_solid_01" />
     <properties>
       <identification name="{9905001,200}" basename="{9905001,200}" description="{9905001,201}" makerrace="xenon" icon="ship_m_miner_01" />
       <software>
@@ -42,10 +53,9 @@
         <point position="3" value="0.15" />
       </steeringcurve>
       <purpose primary="trade" />
-      <!-- unit = cargo drone capacity; deployable = resource probes / satellites.
-           v0.6.1: removed <dockingbay allowunits="1"/>. That element belongs to dockingbay/launchtube
-           macros, not ship properties, so here it did nothing at best. -->
-      <storage unit="36" deployable="20" />
+      <!-- unit = drones carried as freight (the ship has no drone dock, see the file header);
+           deployable = resource probes / satellites. -->
+      <storage unit="20" deployable="20" />
       <people capacity="4" />
       <physics mass="48.750">
         <inertia pitch="7.35" yaw="7.35" roll="5.90" />
@@ -55,18 +65,11 @@
       <ship type="freighter" prestige="18" />
     </properties>
     <connections>
-      <!-- Virtual cockpit - appropriate for player-controlled Xenon freighter -->
+      <!-- Virtual cockpit, as on the vanilla SE miner -->
       <connection ref="con_cockpit_01">
         <macro ref="cockpit_gen_virtual_01_macro" connection="ship" />
       </connection>
-      <!-- XS dock (personal / XS traffic docking) -->
-      <connection ref="con_dock_xs">
-        <macro ref="dock_gen_xs_ship_01_macro" connection="Connection_component" />
-      </connection>
-      <!-- XS drone storage bay -->
-      <connection ref="con_shipstorage_xs_01">
-        <macro ref="shipstorage_gen_xs_01_macro" connection="object" />
-      </connection>
+      <!-- v0.6.7: con_dock_xs and con_shipstorage_xs_01 are left empty on purpose (file header) -->
       <!-- Cargo storage -->
       <connection ref="con_storage_01">
         <macro ref="storage_xen_m_transport_01_macro" connection="ShipConnection" />

@@ -528,4 +528,248 @@
   </add>
   <add sel="/wares/ware[@id='satellite_mk2'][not(production[@method='xenon'])]" silent="true"><production time="30" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="60"/><ware ware="ore" amount="12"/><ware ware="silicon" amount="12"/></primary></production>
   </add>
+
+  <!-- ======================================================================================
+       v0.6.7: blueprint gaps found in the v0.6.6 test (see docs/optional_mods_plan.md).
+       Everything below follows the rules of the rest of this file: one Xenon method, every
+       line guarded and silent, so a ware that already has a xenon recipe (vanilla, Research)
+       or that does not exist (optional mod not loaded) is left alone and logs nothing.
+       Recipes copy the amounts of the ware's own default recipe (VRO, Reemergence, Xenon
+       Fleet Overhaul) or, for base game wares, the amounts the Xenon Start mod uses.
+       ====================================================================================== -->
+
+  <!-- VRO internal shields. VRO puts one on con_ishield_01 of every Xenon ship's default fit.
+       Their default recipe is 1 energy cell. -->
+  <add sel="/wares/ware[@id='ishield_xen_s_fighter_01_a'][not(production[@method='xenon'])]" silent="true"><production time="1" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="1"/></primary></production>
+  </add>
+  <add sel="/wares/ware[@id='ishield_xen_s_fighter_02_a'][not(production[@method='xenon'])]" silent="true"><production time="1" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="1"/></primary></production>
+  </add>
+  <add sel="/wares/ware[@id='ishield_xen_s_scout_01_a'][not(production[@method='xenon'])]" silent="true"><production time="1" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="1"/></primary></production>
+  </add>
+  <add sel="/wares/ware[@id='ishield_xen_m_fighter_01_a'][not(production[@method='xenon'])]" silent="true"><production time="1" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="1"/></primary></production>
+  </add>
+  <add sel="/wares/ware[@id='ishield_xen_m_miner_01_a'][not(production[@method='xenon'])]" silent="true"><production time="1" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="1"/></primary></production>
+  </add>
+  <add sel="/wares/ware[@id='ishield_xen_l_terraformer'][not(production[@method='xenon'])]" silent="true"><production time="1" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="1"/></primary></production>
+  </add>
+  <add sel="/wares/ware[@id='ishield_xen_xl_destroyer_01_a'][not(production[@method='xenon'])]" silent="true"><production time="1" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="1"/></primary></production>
+  </add>
+  <add sel="/wares/ware[@id='ishield_xen_xl_carrier_01_a'][not(production[@method='xenon'])]" silent="true"><production time="1" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="1"/></primary></production>
+  </add>
+  <!-- Reemergence internal shields (D, Y, reclaimer) -->
+  <add sel="/wares/ware[@id='ishield_xen_m_fighter_d'][not(production[@method='xenon'])]" silent="true"><production time="1" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="1"/></primary></production>
+  </add>
+  <add sel="/wares/ware[@id='ishield_xen_m_fighter_y'][not(production[@method='xenon'])]" silent="true"><production time="1" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="1"/></primary></production>
+  </add>
+  <add sel="/wares/ware[@id='ishield_xen_xl_reclaimer'][not(production[@method='xenon'])]" silent="true"><production time="1" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="1"/></primary></production>
+  </add>
+  <!-- Xenon Fleet Overhaul VRO patch internal shields (optional mod) -->
+  <add sel="/wares/ware[@id='ishield_xen_s_fighter_lc4'][not(production[@method='xenon'])]" silent="true"><production time="1" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="1"/></primary></production>
+  </add>
+  <add sel="/wares/ware[@id='ishield_xen_m_miner_lc4'][not(production[@method='xenon'])]" silent="true"><production time="1" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="1"/></primary></production>
+  </add>
+  <add sel="/wares/ware[@id='ishield_xen_l_destroyer_lc4'][not(production[@method='xenon'])]" silent="true"><production time="1" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="1"/></primary></production>
+  </add>
+  <add sel="/wares/ware[@id='ishield_xen_xl_destroyer_gx'][not(production[@method='xenon'])]" silent="true"><production time="1" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="1"/></primary></production>
+  </add>
+
+  <!-- Missiles and the weapons that go with them (VRO, Reemergence).
+       missile_xen_cruise and missile_tomahawk already carry a xenon recipe in VRO. -->
+  <add sel="/wares/ware[@id='missile_xen_xn101'][not(production[@method='xenon'])]" silent="true"><production time="1" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="1"/><ware ware="silicon" amount="1"/></primary></production>
+  </add>
+  <replace sel="/wares/ware[@id='weapon_gen_s_xentorp'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">equipment turret</replace>
+  <add sel="/wares/ware[@id='weapon_gen_s_xentorp'][not(production[@method='xenon'])]" silent="true"><production time="5" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="5"/><ware ware="ore" amount="5"/><ware ware="silicon" amount="5"/></primary></production>
+  </add>
+  <add sel="/wares/ware[@id='weapon_xen_m_plasmabomb'][not(production[@method='xenon'])]" silent="true"><production time="6" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="65"/><ware ware="ore" amount="11"/></primary></production>
+  </add>
+
+  <!-- Xenon Fleet Overhaul equipment (optional mod) -->
+  <replace sel="/wares/ware[@id='engine_xen_m_combat_lc4_01_mk1'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">engine equipment</replace>
+  <add sel="/wares/ware[@id='engine_xen_m_combat_lc4_01_mk1'][not(production[@method='xenon'])]" silent="true"><production time="4" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="15"/><ware ware="ore" amount="19"/><ware ware="silicon" amount="19"/></primary></production>
+  </add>
+  <replace sel="/wares/ware[@id='engine_xen_l_combat_lc4_01_mk1'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">engine equipment</replace>
+  <add sel="/wares/ware[@id='engine_xen_l_combat_lc4_01_mk1'][not(production[@method='xenon'])]" silent="true"><production time="4" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="20"/><ware ware="ore" amount="24"/><ware ware="silicon" amount="24"/></primary></production>
+  </add>
+  <replace sel="/wares/ware[@id='weapon_xen_l_laser_lc4_01_mk1'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">weapon equipment</replace>
+  <add sel="/wares/ware[@id='weapon_xen_l_laser_lc4_01_mk1'][not(production[@method='xenon'])]" silent="true"><production time="17" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="25"/><ware ware="ore" amount="65"/><ware ware="silicon" amount="65"/></primary></production>
+  </add>
+  <replace sel="/wares/ware[@id='turret_xen_l_beam_lc4_01_mk1'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">equipment turret</replace>
+  <add sel="/wares/ware[@id='turret_xen_l_beam_lc4_01_mk1'][not(production[@method='xenon'])]" silent="true"><production time="12" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="30"/><ware ware="ore" amount="20"/><ware ware="silicon" amount="20"/></primary></production>
+  </add>
+
+  <!-- The other generic thrusters. There is no Xenon thruster in the game: every Xenon ship flies
+       on these. The v0.6.6 log shows the base game already gives all 18 a production named
+       {20206,601} (Research's patches on them applied cleanly), so these are fallbacks. -->
+  <add sel="/wares/ware[@id='thruster_gen_s_allround_01_mk1'][not(production[@method='xenon'])]" silent="true"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="5"/><ware ware="ore" amount="7"/><ware ware="silicon" amount="7"/></primary></production>
+  </add>
+  <add sel="/wares/ware[@id='thruster_gen_s_allround_01_mk2'][not(production[@method='xenon'])]" silent="true"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="10"/><ware ware="ore" amount="14"/><ware ware="silicon" amount="14"/></primary></production>
+  </add>
+  <add sel="/wares/ware[@id='thruster_gen_s_allround_01_mk3'][not(production[@method='xenon'])]" silent="true"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="20"/><ware ware="ore" amount="28"/><ware ware="silicon" amount="28"/></primary></production>
+  </add>
+  <add sel="/wares/ware[@id='thruster_gen_s_combat_01_mk3'][not(production[@method='xenon'])]" silent="true"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="20"/><ware ware="ore" amount="32"/><ware ware="silicon" amount="32"/></primary></production>
+  </add>
+  <add sel="/wares/ware[@id='thruster_gen_m_allround_01_mk2'][not(production[@method='xenon'])]" silent="true"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="10"/><ware ware="ore" amount="30"/><ware ware="silicon" amount="30"/></primary></production>
+  </add>
+  <add sel="/wares/ware[@id='thruster_gen_m_allround_01_mk3'][not(production[@method='xenon'])]" silent="true"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="20"/><ware ware="ore" amount="60"/><ware ware="silicon" amount="60"/></primary></production>
+  </add>
+  <add sel="/wares/ware[@id='thruster_gen_m_combat_01_mk1'][not(production[@method='xenon'])]" silent="true"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="5"/><ware ware="ore" amount="19"/><ware ware="silicon" amount="19"/></primary></production>
+  </add>
+  <add sel="/wares/ware[@id='thruster_gen_m_combat_01_mk2'][not(production[@method='xenon'])]" silent="true"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="10"/><ware ware="ore" amount="38"/><ware ware="silicon" amount="38"/></primary></production>
+  </add>
+  <add sel="/wares/ware[@id='thruster_gen_l_allround_01_mk2'][not(production[@method='xenon'])]" silent="true"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="20"/><ware ware="ore" amount="648"/><ware ware="silicon" amount="648"/></primary></production>
+  </add>
+  <add sel="/wares/ware[@id='thruster_gen_l_allround_01_mk3'][not(production[@method='xenon'])]" silent="true"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="40"/><ware ware="ore" amount="1296"/><ware ware="silicon" amount="1296"/></primary></production>
+  </add>
+  <add sel="/wares/ware[@id='thruster_gen_xl_allround_01_mk1'][not(production[@method='xenon'])]" silent="true"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="10"/><ware ware="ore" amount="687"/><ware ware="silicon" amount="687"/></primary></production>
+  </add>
+  <add sel="/wares/ware[@id='thruster_gen_xl_allround_01_mk2'][not(production[@method='xenon'])]" silent="true"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="20"/><ware ware="ore" amount="1374"/><ware ware="silicon" amount="1374"/></primary></production>
+  </add>
+  <add sel="/wares/ware[@id='thruster_gen_xl_allround_01_mk3'][not(production[@method='xenon'])]" silent="true"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="40"/><ware ware="ore" amount="2748"/><ware ware="silicon" amount="2748"/></primary></production>
+  </add>
+
+  <!-- Consumables: flares, mines, nav beacon, laser towers. Same story as the thrusters: the base
+       game already has a production named {20206,601} on each, so these are fallbacks. The laser
+       tower amounts are placeholders. -->
+  <add sel="/wares/ware[@id='countermeasure_flares_01'][not(production[@method='xenon'])]" silent="true"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="15"/><ware ware="ore" amount="4"/><ware ware="silicon" amount="3"/></primary></production>
+  </add>
+  <add sel="/wares/ware[@id='weapon_gen_mine_01'][not(production[@method='xenon'])]" silent="true"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="10"/><ware ware="ore" amount="1"/></primary></production>
+  </add>
+  <add sel="/wares/ware[@id='weapon_gen_mine_02'][not(production[@method='xenon'])]" silent="true"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="10"/><ware ware="ore" amount="1"/></primary></production>
+  </add>
+  <add sel="/wares/ware[@id='weapon_gen_mine_03'][not(production[@method='xenon'])]" silent="true"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="10"/><ware ware="ore" amount="1"/></primary></production>
+  </add>
+  <add sel="/wares/ware[@id='waypointmarker_01'][not(production[@method='xenon'])]" silent="true"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="1"/><ware ware="ore" amount="1"/></primary></production>
+  </add>
+  <add sel="/wares/ware[@id='ship_gen_xs_lasertower_01_a'][not(production[@method='xenon'])]" silent="true"><production time="20" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="30"/><ware ware="ore" amount="10"/><ware ware="silicon" amount="10"/></primary></production>
+  </add>
+  <add sel="/wares/ware[@id='ship_gen_s_lasertower_01_a'][not(production[@method='xenon'])]" silent="true"><production time="40" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="80"/><ware ware="ore" amount="30"/><ware ware="silicon" amount="30"/></primary></production>
+  </add>
+
+  <!-- Ships the unrestricted start grants. Pattern per ship: drop noplayerblueprint if it is there,
+       list the player as an owner, add a xenon recipe if there is none, and clear a noplayerbuild
+       tag from the xenon recipe. A ship's default recipe is never touched, so NPC Xenon and
+       non-Rogue starts build exactly what they built before.
+       Base game ships (letter in brackets): -->
+  <!-- ship_xen_s_fighter_02_a (M) -->
+  <replace sel="/wares/ware[@id='ship_xen_s_fighter_02_a'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">ship</replace>
+  <add sel="/wares/ware[@id='ship_xen_s_fighter_02_a'][not(owner[@faction='player'])]" silent="true"><owner faction="player"/></add>
+  <add sel="/wares/ware[@id='ship_xen_s_fighter_02_a'][not(production[@method='xenon'])]" silent="true"><production time="9" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="48"/><ware ware="ore" amount="40"/><ware ware="silicon" amount="40"/></primary></production>
+  </add>
+  <remove sel="/wares/ware[@id='ship_xen_s_fighter_02_a']/production[@method='xenon']/@tags" silent="true"/>
+  <!-- ship_xen_s_heavyfighter_01_a (F) -->
+  <replace sel="/wares/ware[@id='ship_xen_s_heavyfighter_01_a'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">ship</replace>
+  <add sel="/wares/ware[@id='ship_xen_s_heavyfighter_01_a'][not(owner[@faction='player'])]" silent="true"><owner faction="player"/></add>
+  <add sel="/wares/ware[@id='ship_xen_s_heavyfighter_01_a'][not(production[@method='xenon'])]" silent="true"><production time="12" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="60"/><ware ware="ore" amount="70"/><ware ware="silicon" amount="70"/></primary></production>
+  </add>
+  <remove sel="/wares/ware[@id='ship_xen_s_heavyfighter_01_a']/production[@method='xenon']/@tags" silent="true"/>
+  <!-- ship_xen_m_corvette_01_a (B) -->
+  <replace sel="/wares/ware[@id='ship_xen_m_corvette_01_a'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">ship</replace>
+  <add sel="/wares/ware[@id='ship_xen_m_corvette_01_a'][not(owner[@faction='player'])]" silent="true"><owner faction="player"/></add>
+  <add sel="/wares/ware[@id='ship_xen_m_corvette_01_a'][not(production[@method='xenon'])]" silent="true"><production time="20" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="120"/><ware ware="ore" amount="100"/><ware ware="silicon" amount="100"/></primary></production>
+  </add>
+  <remove sel="/wares/ware[@id='ship_xen_m_corvette_01_a']/production[@method='xenon']/@tags" silent="true"/>
+  <!-- ship_xen_m_corvette_02_a (PE) -->
+  <replace sel="/wares/ware[@id='ship_xen_m_corvette_02_a'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">ship</replace>
+  <add sel="/wares/ware[@id='ship_xen_m_corvette_02_a'][not(owner[@faction='player'])]" silent="true"><owner faction="player"/></add>
+  <add sel="/wares/ware[@id='ship_xen_m_corvette_02_a'][not(production[@method='xenon'])]" silent="true"><production time="20" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="110"/><ware ware="ore" amount="85"/><ware ware="silicon" amount="85"/></primary></production>
+  </add>
+  <remove sel="/wares/ware[@id='ship_xen_m_corvette_02_a']/production[@method='xenon']/@tags" silent="true"/>
+  <!-- ship_xen_m_miner_solid_01_a (SE) -->
+  <replace sel="/wares/ware[@id='ship_xen_m_miner_solid_01_a'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">ship</replace>
+  <add sel="/wares/ware[@id='ship_xen_m_miner_solid_01_a'][not(owner[@faction='player'])]" silent="true"><owner faction="player"/></add>
+  <add sel="/wares/ware[@id='ship_xen_m_miner_solid_01_a'][not(production[@method='xenon'])]" silent="true"><production time="15" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="85"/><ware ware="ore" amount="71"/><ware ware="silicon" amount="72"/></primary></production>
+  </add>
+  <remove sel="/wares/ware[@id='ship_xen_m_miner_solid_01_a']/production[@method='xenon']/@tags" silent="true"/>
+  <!-- ship_xen_l_terraformer_01_a (H) -->
+  <replace sel="/wares/ware[@id='ship_xen_l_terraformer_01_a'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">ship</replace>
+  <add sel="/wares/ware[@id='ship_xen_l_terraformer_01_a'][not(owner[@faction='player'])]" silent="true"><owner faction="player"/></add>
+  <add sel="/wares/ware[@id='ship_xen_l_terraformer_01_a'][not(production[@method='xenon'])]" silent="true"><production time="460" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="2503"/><ware ware="ore" amount="1640"/><ware ware="silicon" amount="1640"/></primary></production>
+  </add>
+  <remove sel="/wares/ware[@id='ship_xen_l_terraformer_01_a']/production[@method='xenon']/@tags" silent="true"/>
+  <!-- ship_xen_xl_destroyer_01_a (K) -->
+  <replace sel="/wares/ware[@id='ship_xen_xl_destroyer_01_a'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">ship</replace>
+  <add sel="/wares/ware[@id='ship_xen_xl_destroyer_01_a'][not(owner[@faction='player'])]" silent="true"><owner faction="player"/></add>
+  <add sel="/wares/ware[@id='ship_xen_xl_destroyer_01_a'][not(production[@method='xenon'])]" silent="true"><production time="526" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="2908"/><ware ware="ore" amount="2437"/><ware ware="silicon" amount="2447"/></primary></production>
+  </add>
+  <remove sel="/wares/ware[@id='ship_xen_xl_destroyer_01_a']/production[@method='xenon']/@tags" silent="true"/>
+  <!-- ship_xen_xl_carrier_01_a (I) -->
+  <replace sel="/wares/ware[@id='ship_xen_xl_carrier_01_a'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">ship</replace>
+  <add sel="/wares/ware[@id='ship_xen_xl_carrier_01_a'][not(owner[@faction='player'])]" silent="true"><owner faction="player"/></add>
+  <add sel="/wares/ware[@id='ship_xen_xl_carrier_01_a'][not(production[@method='xenon'])]" silent="true"><production time="1094" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="6049"/><ware ware="ore" amount="5070"/><ware ware="silicon" amount="5090"/></primary></production>
+  </add>
+  <remove sel="/wares/ware[@id='ship_xen_xl_carrier_01_a']/production[@method='xenon']/@tags" silent="true"/>
+  <!-- VRO and Reemergence ships: -->
+  <!-- ship_xen_s_fighter_lx (LX, VRO) -->
+  <replace sel="/wares/ware[@id='ship_xen_s_fighter_lx'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">ship</replace>
+  <add sel="/wares/ware[@id='ship_xen_s_fighter_lx'][not(owner[@faction='player'])]" silent="true"><owner faction="player"/></add>
+  <add sel="/wares/ware[@id='ship_xen_s_fighter_lx'][not(production[@method='xenon'])]" silent="true"><production time="9" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="100"/><ware ware="ore" amount="60"/><ware ware="silicon" amount="60"/></primary></production>
+  </add>
+  <remove sel="/wares/ware[@id='ship_xen_s_fighter_lx']/production[@method='xenon']/@tags" silent="true"/>
+  <!-- ship_xen_m_fighter_y (Y, Reemergence) -->
+  <replace sel="/wares/ware[@id='ship_xen_m_fighter_y'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">ship</replace>
+  <add sel="/wares/ware[@id='ship_xen_m_fighter_y'][not(owner[@faction='player'])]" silent="true"><owner faction="player"/></add>
+  <add sel="/wares/ware[@id='ship_xen_m_fighter_y'][not(production[@method='xenon'])]" silent="true"><production time="25" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="124"/><ware ware="ore" amount="99"/><ware ware="silicon" amount="99"/></primary></production>
+  </add>
+  <remove sel="/wares/ware[@id='ship_xen_m_fighter_y']/production[@method='xenon']/@tags" silent="true"/>
+  <!-- ship_xen_xl_mdestroyer_01_a (missile destroyer, VRO) -->
+  <replace sel="/wares/ware[@id='ship_xen_xl_mdestroyer_01_a'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">ship</replace>
+  <add sel="/wares/ware[@id='ship_xen_xl_mdestroyer_01_a'][not(owner[@faction='player'])]" silent="true"><owner faction="player"/></add>
+  <add sel="/wares/ware[@id='ship_xen_xl_mdestroyer_01_a'][not(production[@method='xenon'])]" silent="true"><production time="750" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="4008"/><ware ware="ore" amount="2537"/><ware ware="silicon" amount="2547"/></primary></production>
+  </add>
+  <remove sel="/wares/ware[@id='ship_xen_xl_mdestroyer_01_a']/production[@method='xenon']/@tags" silent="true"/>
+  <!-- ship_xen_xl_reclaimer (IX, Reemergence) -->
+  <replace sel="/wares/ware[@id='ship_xen_xl_reclaimer'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">ship</replace>
+  <add sel="/wares/ware[@id='ship_xen_xl_reclaimer'][not(owner[@faction='player'])]" silent="true"><owner faction="player"/></add>
+  <add sel="/wares/ware[@id='ship_xen_xl_reclaimer'][not(production[@method='xenon'])]" silent="true"><production time="1550" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="8075"/><ware ware="ore" amount="7250"/><ware ware="silicon" amount="6250"/></primary></production>
+  </add>
+  <remove sel="/wares/ware[@id='ship_xen_xl_reclaimer']/production[@method='xenon']/@tags" silent="true"/>
+  <!-- Xenon Fleet Overhaul ships (optional mod; their only recipe is tagged noplayerbuild): -->
+  <!-- ship_xen_s_fighter_lc4_01 (NX) -->
+  <replace sel="/wares/ware[@id='ship_xen_s_fighter_lc4_01'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">ship</replace>
+  <add sel="/wares/ware[@id='ship_xen_s_fighter_lc4_01'][not(owner[@faction='player'])]" silent="true"><owner faction="player"/></add>
+  <add sel="/wares/ware[@id='ship_xen_s_fighter_lc4_01'][not(production[@method='xenon'])]" silent="true"><production time="12" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="55"/><ware ware="ore" amount="46"/><ware ware="silicon" amount="45"/></primary></production>
+  </add>
+  <remove sel="/wares/ware[@id='ship_xen_s_fighter_lc4_01']/production[@method='xenon']/@tags" silent="true"/>
+  <!-- ship_xen_m_miner_lc4_01 (SX) -->
+  <replace sel="/wares/ware[@id='ship_xen_m_miner_lc4_01'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">ship</replace>
+  <add sel="/wares/ware[@id='ship_xen_m_miner_lc4_01'][not(owner[@faction='player'])]" silent="true"><owner faction="player"/></add>
+  <add sel="/wares/ware[@id='ship_xen_m_miner_lc4_01'][not(production[@method='xenon'])]" silent="true"><production time="15" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="105"/><ware ware="ore" amount="85"/><ware ware="silicon" amount="85"/></primary></production>
+  </add>
+  <remove sel="/wares/ware[@id='ship_xen_m_miner_lc4_01']/production[@method='xenon']/@tags" silent="true"/>
+  <!-- ship_xen_m_fighter_lc4_01 (PX) -->
+  <replace sel="/wares/ware[@id='ship_xen_m_fighter_lc4_01'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">ship</replace>
+  <add sel="/wares/ware[@id='ship_xen_m_fighter_lc4_01'][not(owner[@faction='player'])]" silent="true"><owner faction="player"/></add>
+  <add sel="/wares/ware[@id='ship_xen_m_fighter_lc4_01'][not(production[@method='xenon'])]" silent="true"><production time="17" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="94"/><ware ware="ore" amount="79"/><ware ware="silicon" amount="79"/></primary></production>
+  </add>
+  <remove sel="/wares/ware[@id='ship_xen_m_fighter_lc4_01']/production[@method='xenon']/@tags" silent="true"/>
+  <!-- ship_xen_l_destroyer_lc4_01 (Q) -->
+  <replace sel="/wares/ware[@id='ship_xen_l_destroyer_lc4_01'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">ship</replace>
+  <add sel="/wares/ware[@id='ship_xen_l_destroyer_lc4_01'][not(owner[@faction='player'])]" silent="true"><owner faction="player"/></add>
+  <add sel="/wares/ware[@id='ship_xen_l_destroyer_lc4_01'][not(production[@method='xenon'])]" silent="true"><production time="185" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="1428"/><ware ware="ore" amount="1217"/><ware ware="silicon" amount="1222"/></primary></production>
+  </add>
+  <remove sel="/wares/ware[@id='ship_xen_l_destroyer_lc4_01']/production[@method='xenon']/@tags" silent="true"/>
+  <!-- ship_xen_xl_destroyer_gx_01_a (G) -->
+  <replace sel="/wares/ware[@id='ship_xen_xl_destroyer_gx_01_a'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">ship</replace>
+  <add sel="/wares/ware[@id='ship_xen_xl_destroyer_gx_01_a'][not(owner[@faction='player'])]" silent="true"><owner faction="player"/></add>
+  <add sel="/wares/ware[@id='ship_xen_xl_destroyer_gx_01_a'][not(production[@method='xenon'])]" silent="true"><production time="526" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="3208"/><ware ware="ore" amount="2637"/><ware ware="silicon" amount="2447"/></primary></production>
+  </add>
+  <remove sel="/wares/ware[@id='ship_xen_xl_destroyer_gx_01_a']/production[@method='xenon']/@tags" silent="true"/>
+  <!-- ship_xen_xl_destroyer_gx_01_b (G, second variant) -->
+  <replace sel="/wares/ware[@id='ship_xen_xl_destroyer_gx_01_b'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">ship</replace>
+  <add sel="/wares/ware[@id='ship_xen_xl_destroyer_gx_01_b'][not(owner[@faction='player'])]" silent="true"><owner faction="player"/></add>
+  <add sel="/wares/ware[@id='ship_xen_xl_destroyer_gx_01_b'][not(production[@method='xenon'])]" silent="true"><production time="526" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="3208"/><ware ware="ore" amount="2637"/><ware ware="silicon" amount="2447"/></primary></production>
+  </add>
+  <remove sel="/wares/ware[@id='ship_xen_xl_destroyer_gx_01_b']/production[@method='xenon']/@tags" silent="true"/>
+  <!-- ship_xen_xl_destroyer_01_b (K, second variant) -->
+  <replace sel="/wares/ware[@id='ship_xen_xl_destroyer_01_b'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">ship</replace>
+  <add sel="/wares/ware[@id='ship_xen_xl_destroyer_01_b'][not(owner[@faction='player'])]" silent="true"><owner faction="player"/></add>
+  <add sel="/wares/ware[@id='ship_xen_xl_destroyer_01_b'][not(production[@method='xenon'])]" silent="true"><production time="526" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="2908"/><ware ware="ore" amount="2437"/><ware ware="silicon" amount="2447"/></primary></production>
+  </add>
+  <remove sel="/wares/ware[@id='ship_xen_xl_destroyer_01_b']/production[@method='xenon']/@tags" silent="true"/>
+  <!-- ship_xen_xl_carrier_01_b (I, second variant) -->
+  <replace sel="/wares/ware[@id='ship_xen_xl_carrier_01_b'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">ship</replace>
+  <add sel="/wares/ware[@id='ship_xen_xl_carrier_01_b'][not(owner[@faction='player'])]" silent="true"><owner faction="player"/></add>
+  <add sel="/wares/ware[@id='ship_xen_xl_carrier_01_b'][not(production[@method='xenon'])]" silent="true"><production time="1094" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="6049"/><ware ware="ore" amount="5070"/><ware ware="silicon" amount="5090"/></primary></production>
+  </add>
+  <remove sel="/wares/ware[@id='ship_xen_xl_carrier_01_b']/production[@method='xenon']/@tags" silent="true"/>
 </diff>
