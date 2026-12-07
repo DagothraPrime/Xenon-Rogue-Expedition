@@ -149,7 +149,7 @@ What we know about the parking problem, and what we do not:
 - Other mods are not involved: KUDA AI tweaks only adds debug lines to `move.park` and `order.dock`; VRO and Reemergence ship no parking scripts.
 - The log has no script error for the transfer orders.
 - The CPU hull is a hollow shell around the red core (1,640 m wide, 1,600 m tall, 3,670 m long). Ships already tried to fly through the core when docking on v0.6.2.
-- Unknown: how the game picks the parking spot. That is in the vanilla scripts `aiscripts/order.trade.wareexchange.ship.xml` and `aiscripts/move.park.xml`, which we cannot read from here. Robert to upload them.
+- How the game picks the parking spot: see "What the vanilla parking scripts do" below (Robert uploaded the scripts).
 
 ## v0.6.4 changes (2026-12-07, untested in game)
 Promoted to both starts:
@@ -164,9 +164,36 @@ Zero-change tests worth running on the existing ships:
 - Reverse the transfer: select the CPU ship and order IT to transfer with the SE-T or H-EB, so the big ship parks next to the small one.
 - SE-T with H-EB transfer: tests the moved SE-T drone dock without the CPU hull in the way.
 
+## What the vanilla parking scripts do (8.00, read 2026-12-07)
+Sources: `aiscripts/order.trade.wareexchange.ship.xml`, `move.park.xml`, `order.dock.xml`, uploaded by Robert from his unpacked game.
+
+Ware transfer between two ships (`order.trade.wareexchange.ship`):
+- If either ship is NOT a capital ship and one can dock at the other, the small one gets a `DockAt` order and the trade runs while docked. If neither can dock, they use `move.wareexchange` (drop the cargo, the other collects it).
+- If BOTH are capital ships (class ship_l or ship_xl), the active one always runs `move.park`, even when a fitting dock exists. So an L-size clamp on the CPU ship would not help the L-class SE-T. Both ships need at least one cargo drone between them or the order fails ("No available cargo drones").
+- The passive ship first moves to a safe position, then signals ready. The active ship waits for that signal before it moves.
+
+Resupply and repair (`order.dock`): a capital ship sent to a resupplier or carrier that has no fitting dock also runs `move.park`. Same routine, same problem.
+
+Parking (`move.park`):
+1. `find_tradeoffer_parking_slot` on the target, then `connect_to_trade_location` (the ship counts as parked from here on).
+2. `get_trade_parking_pos approach="true"`: fly to the approach position, collisions ON.
+3. `get_trade_parking_pos approach="false"`: returns parking position, rotation and quadrant.
+4. `disable_collisions_between` the two ships, avoidance off, then `move_strafe` (quadrant left or right), a reverse `move_to` (back) or a plain `move_to` (anything else).
+5. `enable_collisions_between`.
+Both positions come from the game engine. The script holds no numbers and prints none.
+
+How that matches what Robert saw at the CPU ship: pushing at the hull is step 2, sliding through the hull is step 4, and being thrown to open space is what step 5 would do if the parking position lies inside the hull. That last link is inferred, not measured. v0.6.5 measures it.
+
+## v0.6.5 changes (2026-12-07, untested in game)
+- New `aiscripts/move.park.xml`, a diff patch that only acts when the parking target is our CPU ship.
+  - Both starts: logs the game's approach position, parking position, rotation, quadrant, the slot's component and both ship sizes. Search the log for `[NEZ parking]`.
+  - Unrestricted start only (`global.$nez_cpu_park_override`, set in `md/nez_start_unrestricted.xml`): replaces both positions with a lane beside the hull at z -900, y 0, on the side the ship is already on. Park x = 826 + 250 + size/4, approach x = park x + size/2 + 300. Quadrant forced to left or right so the last leg is a strafe.
+- Not known yet: whether the trade still runs when the ship is not at the game's own parking position, and how the ship leaves (vanilla `move.unpark` not read).
+
 ## Does this mod change anything in a non-Rogue start with Research loaded?
 Checked 2026-12-07 against Research's `wares.xml`, `characters.xml` and MD.
 - MD: every cue is scoped to our two gamestart ids. Nothing runs in other starts.
+- AI scripts (since v0.6.5): the `move.park` patch adds two blocks that run only when the parking target is our CPU ship macro. For any other target the vanilla script is unchanged.
 - Ware tags: where we and Research both set tags the values are identical, and the rest of ours are guarded on `noplayerblueprint`, which Research has already removed. Net change: none.
 - Recipes: ours are added only where a ware has no `xenon` recipe. Research's `default` recipes are untouched. Side effect: wares Research moved to `default` also get a `xenon` recipe from us, which only matters to a player who picks the Xenon method.
 - Build method: exposing `xenon` repeats what Research does. We no longer add a default race (vanilla has it). Only a player whose character race is xenon gets the Xenon method by default, and only our two starts create one.
