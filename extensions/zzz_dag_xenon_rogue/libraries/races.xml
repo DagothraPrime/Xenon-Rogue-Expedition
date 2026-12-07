@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- libraries/races.xml  (v0.6.3, TEST)
+     Our own race for the rogue Xenon player. It is a copy of the shape Reemergence uses for its
+     yaki race (Argon-sized body, Argon spacesuit), so the player has walking data.
+     Nothing in the game uses this race unless a player character macro names it; only our
+     unrestricted start does. The vanilla xenon race is not touched.
+     No "workforce" tag on purpose: that would put this race in every station's workforce UI. -->
+<diff>
+  <add sel="/races">
+    <race id="nezxenon" name="{9905001,700}" description="{9905001,701}" shortname="{9905001,702}" names="20301">
+      <character height="1.78">
+        <speed slowwalk="0.8" walk="1.15" run="2.6" acceleration="4" />
+        <eventmonitor adjusty="0.1" adjustz="-0.25" facecutscenekey="ShowNPCFaceArgon" />
+        <spacesuit ref="ship_arg_xs_spacesuit_01_a_macro" />
+      </character>
+      <icon active="race_xenon" inactive="race_xenon" />
+      <trail brightness="1" contrast="1" saturation="0.6" hue="0" />
+    </race>
+  </add>
+</diff>

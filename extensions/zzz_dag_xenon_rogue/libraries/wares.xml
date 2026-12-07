@@ -118,6 +118,12 @@
        "No matching node" error. -->
   <replace sel="/wares/production/method[@id='xenon']/@tags"> </replace>
 
+  <!-- v0.6.3 TEST: our own player race (libraries/races.xml) also defaults to the Xenon method.
+       Vanilla already has <default race="xenon"/> here; a method can list several default races. -->
+  <add sel="/wares/production/method[@id='xenon']">
+    <default race="nezxenon"/>
+  </add>
+
   <!-- Xenon build method (v0.6): there is ONE Xenon method, the vanilla "xenon" one.
        Each recipe below is added only when the ware has no xenon recipe yet
        ([not(production[@method='xenon'])]), so vanilla, Reemergence or Xenon Ships Research

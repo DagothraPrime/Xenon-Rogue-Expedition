@@ -34,6 +34,66 @@
         <!-- Terran: AGI is the Terrans' founding trauma, so they hate a rogue Xenon most of all. -->
         <set_faction_relation faction="faction.terran" otherfaction="faction.player" value="-0.60"/>
         <set_faction_relation faction="faction.player" otherfaction="faction.terran" value="-0.60"/>
+        <!-- v0.6.3: every remaining faction gets a deliberate value (the log showed OTAS, Split, Boron,
+             Pioneers and the pirate factions were still on the game default and traded with us).
+             Each is looked up with @ so a missing DLC or mod is a silent no-op.
+             Scale: -0.01 = hostile, no trade or docking; -0.10 = they attack military ships;
+             -0.32 = kill on sight. Table and reasoning: docs/optional_mods_plan.md. -->
+        <!-- Segaris Pioneers: Terran offshoot, same AGI trauma -->
+        <do_if value="@faction.pioneers">
+          <set_faction_relation faction="@faction.pioneers" otherfaction="faction.player" value="-0.45"/>
+          <set_faction_relation faction="faction.player" otherfaction="@faction.pioneers" value="-0.45"/>
+        </do_if>
+        <!-- Zyarth Patriarchy: fights Xenon on its own border -->
+        <do_if value="@faction.split">
+          <set_faction_relation faction="@faction.split" otherfaction="faction.player" value="-0.25"/>
+          <set_faction_relation faction="faction.player" otherfaction="@faction.split" value="-0.25"/>
+        </do_if>
+        <!-- Free Families -->
+        <do_if value="@faction.freesplit">
+          <set_faction_relation faction="@faction.freesplit" otherfaction="faction.player" value="-0.20"/>
+          <set_faction_relation faction="faction.player" otherfaction="@faction.freesplit" value="-0.20"/>
+        </do_if>
+        <!-- Fallen Families: hostile to nearly everyone -->
+        <do_if value="@faction.fallensplit">
+          <set_faction_relation faction="@faction.fallensplit" otherfaction="faction.player" value="-0.32"/>
+          <set_faction_relation faction="faction.player" otherfaction="@faction.fallensplit" value="-0.32"/>
+        </do_if>
+        <!-- Court of Curbs -->
+        <do_if value="@faction.court">
+          <set_faction_relation faction="@faction.court" otherfaction="faction.player" value="-0.15"/>
+          <set_faction_relation faction="faction.player" otherfaction="@faction.court" value="-0.15"/>
+        </do_if>
+        <!-- Queendom of Boron -->
+        <do_if value="@faction.boron">
+          <set_faction_relation faction="@faction.boron" otherfaction="faction.player" value="-0.20"/>
+          <set_faction_relation faction="faction.player" otherfaction="@faction.boron" value="-0.20"/>
+        </do_if>
+        <!-- OTAS (Reemergence): Argon corporation -->
+        <do_if value="@faction.otas">
+          <set_faction_relation faction="@faction.otas" otherfaction="faction.player" value="-0.20"/>
+          <set_faction_relation faction="faction.player" otherfaction="@faction.otas" value="-0.20"/>
+        </do_if>
+        <!-- Duke's Buccaneers: fringe, will not trade yet, does not hunt you -->
+        <do_if value="@faction.buccaneers">
+          <set_faction_relation faction="@faction.buccaneers" otherfaction="faction.player" value="-0.06"/>
+          <set_faction_relation faction="faction.player" otherfaction="@faction.buccaneers" value="-0.06"/>
+        </do_if>
+        <!-- Scale Plate Pact: fringe -->
+        <do_if value="@faction.scaleplate">
+          <set_faction_relation faction="@faction.scaleplate" otherfaction="faction.player" value="-0.06"/>
+          <set_faction_relation faction="faction.player" otherfaction="@faction.scaleplate" value="-0.06"/>
+        </do_if>
+        <!-- Vigor Syndicate: fringe -->
+        <do_if value="@faction.loanshark">
+          <set_faction_relation faction="@faction.loanshark" otherfaction="faction.player" value="-0.06"/>
+          <set_faction_relation faction="faction.player" otherfaction="@faction.loanshark" value="-0.06"/>
+        </do_if>
+        <!-- Riptide Rakers: fringe -->
+        <do_if value="@faction.scavenger">
+          <set_faction_relation faction="@faction.scavenger" otherfaction="faction.player" value="-0.06"/>
+          <set_faction_relation faction="faction.player" otherfaction="@faction.scavenger" value="-0.06"/>
+        </do_if>
         <!-- trinity: not a vanilla faction; the @ makes a missing faction a silent no-op -->
         <do_if value="@faction.trinity">
           <set_faction_relation faction="@faction.trinity" otherfaction="faction.player" value="-0.20"/>

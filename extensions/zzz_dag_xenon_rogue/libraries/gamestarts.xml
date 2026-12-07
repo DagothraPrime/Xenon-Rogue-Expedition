@@ -5,9 +5,13 @@
        nez_rogue_xenon_unrestricted = all blueprints, 5M credits, no token
      v0.6.1: SE-T starts with cargo drones; PE-TM, SE-T and H-EB start with resource probes and
      satellites; both starts get the probe/satellite blueprints.
-     Both starts use character_player_nez_xenon_macro (race="xenon"): that is what makes the game
-     pick the Xenon build method by itself. Tested on the unrestricted start 2026-12-07.
-     If the character ever misbehaves, swap back to character_player_fight_macro here.
+     Story start: character_player_nez_xenon_macro (race="xenon"). The game picks the Xenon build
+     method from that race (confirmed in game 2026-12-07), but the player is stuck in external
+     view and cannot leave the pilot seat.
+     v0.6.3 TEST, unrestricted start only: character_player_nez_rogue_macro (our own race "nezxenon",
+     which has walking data and is also tied to the Xenon method), the second Xenon L engine model
+     on the H-EB, and ids prefixed nezu_ (the log calls the shared nez_ ids "duplicate or reserved").
+     v0.6.3: CPU ship gets a complete loadout, T scouts get both engines.
      MD: story cues use module="nez_rogue_xenon_expedition"; md/nez_start_unrestricted.xml covers
      the unrestricted start. -->
 <diff>
@@ -58,6 +62,7 @@
           <ware ware="engine_xen_m_travel_01_mk1"/>
           <ware ware="engine_xen_m_virtual_01_mk1"/>
           <ware ware="engine_xen_l_allround_01_mk1"/>
+          <ware ware="engine_xen_l_allround_02_mk1"/>
           <ware ware="engine_xen_xl_allround_01_mk1"/>
           <ware ware="shield_xen_s_standard_01_mk1"/>
           <ware ware="shield_xen_s_standard_01_mk2"/>
@@ -228,7 +233,10 @@
             </location>
             <loadout>
               <macros>
-                <engine macro="engine_xen_s_virtual_01_mk1_macro" path="../con_engine_01"/>
+                <!-- v0.6.3: the T hull has two engine slots (checked against the real macro); one empty
+                     slot makes the ship "missing mandatory upgrades" on the resupply screen -->
+                <engine macro="engine_xen_s_combat_01_mk1_macro" path="../con_engine_01"/>
+                <engine macro="engine_xen_s_combat_01_mk1_macro" path="../con_engine_02"/>
                 <weapon macro="weapon_xen_s_laser_01_mk1_macro" path="../con_weapon_01"/>
                 <shield macro="shield_xen_s_virtual_01_mk1_macro" path="../con_shield_01"/>
               </macros>
@@ -392,11 +400,47 @@
             <location sector="cluster_rem30_sector001_macro">
               <position x="61500" z="-8000"/>
             </location>
+            <!-- A gamestart <loadout> REPLACES the macro's default loadout. v0.6.1 and v0.6.2 listed
+                 only the drones here, so the ship spawned without engine, shields or turrets and
+                 could not move. This is the hull's full default fit plus the drones. -->
             <loadout>
+              <macros>
+                <engine macro="engine_tfm_xl_carrier_02_allround_01_mk1_macro" path="../con_engine_01"/>
+                <shield macro="shield_xen_xl_standard_02_mk1_macro" path="../con_shield_xl_01"/>
+                <shield macro="shield_xen_xl_standard_02_mk1_macro" path="../con_shield_xl_02"/>
+                <shield macro="shield_xen_xl_standard_02_mk1_macro" path="../con_shield_xl_03"/>
+                <shield macro="shield_xen_xl_standard_02_mk1_macro" path="../con_shield_xl_04"/>
+              </macros>
+              <groups>
+                <shields macro="shield_xen_m_standard_04_mk1_macro" group="group_bottom_right" exact="5"/>
+                <shields macro="shield_xen_m_standard_04_mk1_macro" group="group_engines" exact="6"/>
+                <shields macro="shield_xen_m_standard_04_mk1_macro" group="group_front_inside" exact="6"/>
+                <shields macro="shield_xen_m_standard_04_mk1_macro" group="group_mid_bottom" exact="5"/>
+                <shields macro="shield_xen_m_standard_04_mk1_macro" group="group_rear" exact="6"/>
+                <shields macro="shield_xen_m_standard_04_mk1_macro" group="group_top_left" exact="5"/>
+                <shields macro="shield_xen_m_standard_04_mk1_macro" group="group_top_right" exact="5"/>
+                <turrets macro="turret_xen_m_gatling_02_mk1_macro" group="group_bottom_right" exact="10"/>
+                <turrets macro="turret_xen_m_gatling_02_mk1_macro" group="group_front_inside" exact="12"/>
+                <turrets macro="turret_xen_m_gatling_02_mk1_macro" group="group_mid_bottom" exact="10"/>
+                <turrets macro="turret_xen_m_gatling_02_mk1_macro" group="group_rear" exact="12"/>
+                <turrets macro="turret_xen_m_gatling_02_mk1_macro" group="group_top_left" exact="10"/>
+                <turrets macro="turret_xen_m_gatling_02_mk1_macro" group="group_top_right" exact="10"/>
+              </groups>
               <ammunition>
                 <unit macro="ship_gen_xs_cargodrone_empty_01_a_macro" exact="20"/>
                 <unit macro="ship_gen_xs_repairdrone_01_a_macro" exact="10"/>
               </ammunition>
+              <software>
+                <software ware="software_dockmk2"/>
+                <software ware="software_flightassistmk1"/>
+                <software ware="software_scannerlongrangemk2"/>
+                <software ware="software_scannerobjectmk2"/>
+                <software ware="software_targetmk1"/>
+                <software ware="software_trademk1"/>
+              </software>
+              <virtualmacros>
+                <thruster macro="thruster_gen_xl_allround_01_mk1_macro"/>
+              </virtualmacros>
             </loadout>
             <pilot>
               <skills>
@@ -433,7 +477,7 @@
         <position x="15500" z="6000"/>
       </location>
 
-      <player macro="character_player_nez_xenon_macro" female="false" name="NEZ-0" money="5000000">
+      <player macro="character_player_nez_rogue_macro" female="false" name="NEZ-0" money="5000000">
         <inventory>
           <ware ware="inv_timewarp" amount="1"/>
           <!-- No research token - everything already unlocked -->
@@ -490,6 +534,7 @@
           <ware ware="engine_xen_m_virtual_01_mk1"/>
           <!-- L/XL engines -->
           <ware ware="engine_xen_l_allround_01_mk1"/>
+          <ware ware="engine_xen_l_allround_02_mk1"/>
           <ware ware="engine_xen_xl_allround_01_mk1"/>
           <!-- S shields -->
           <ware ware="shield_xen_s_standard_01_mk1"/>
@@ -567,7 +612,7 @@
         <theme paint="painttheme_player_01"/>
 
         <!-- Same fleet as story start; player aboard PE-TM -->
-        <ship id="nez_player_tm" macro="ship_xen_m_tm_pe_01_macro">
+        <ship id="nezu_player_tm" macro="ship_xen_m_tm_pe_01_macro">
           <loadout>
             <macros>
               <engine macro="engine_xen_m_virtual_01_mk1_macro" path="../con_engine_03"/>
@@ -604,7 +649,7 @@
         </ship>
 
         <property>
-          <ship id="nez_miner_alpha" count="3" macro="ship_xen_m_miner_solid_01_a_macro">
+          <ship id="nezu_miner_alpha" count="3" macro="ship_xen_m_miner_solid_01_a_macro">
             <location sector="cluster_rem30_sector001_macro">
               <position x="36000" z="8000"/>
             </location>
@@ -634,7 +679,7 @@
             <people fillpercent="100"/>
           </ship>
 
-          <ship id="nez_transport_alpha" count="1" macro="ship_xen_m_transport_se_01_macro">
+          <ship id="nezu_transport_alpha" count="1" macro="ship_xen_m_transport_se_01_macro">
             <location sector="cluster_rem30_sector001_macro">
               <position x="36500" z="8000"/>
             </location>
@@ -668,13 +713,16 @@
             <people fillpercent="100"/>
           </ship>
 
-          <ship id="nez_scout_alpha" count="3" macro="ship_xen_s_scout_01_a_macro">
+          <ship id="nezu_scout_alpha" count="3" macro="ship_xen_s_scout_01_a_macro">
             <location sector="cluster_rem30_sector001_macro">
               <position x="18000" z="18000"/>
             </location>
             <loadout>
               <macros>
-                <engine macro="engine_xen_s_virtual_01_mk1_macro" path="../con_engine_01"/>
+                <!-- v0.6.3: the T hull has two engine slots (checked against the real macro); one empty
+                     slot makes the ship "missing mandatory upgrades" on the resupply screen -->
+                <engine macro="engine_xen_s_combat_01_mk1_macro" path="../con_engine_01"/>
+                <engine macro="engine_xen_s_combat_01_mk1_macro" path="../con_engine_02"/>
                 <weapon macro="weapon_xen_s_laser_01_mk1_macro" path="../con_weapon_01"/>
                 <shield macro="shield_xen_s_virtual_01_mk1_macro" path="../con_shield_01"/>
               </macros>
@@ -690,18 +738,19 @@
             <people fillpercent="100"/>
           </ship>
 
-          <ship id="nez_builder_alpha" macro="ship_xen_xl_builder_heb_01_macro">
+          <!-- v0.6.3 TEST: this start fits the second Xenon L engine model so the two can be compared -->
+          <ship id="nezu_builder_alpha" macro="ship_xen_xl_builder_heb_01_macro">
             <location sector="cluster_rem30_sector001_macro">
               <position x="52000" z="-2000"/>
             </location>
             <loadout>
               <macros>
-                <engine macro="engine_xen_l_allround_01_mk1_macro" path="../con_engine_01"/>
-                <engine macro="engine_xen_l_allround_01_mk1_macro" path="../con_engine_02"/>
-                <engine macro="engine_xen_l_allround_01_mk1_macro" path="../con_engine_03"/>
-                <engine macro="engine_xen_l_allround_01_mk1_macro" path="../con_engine_04"/>
-                <engine macro="engine_xen_l_allround_01_mk1_macro" path="../con_engine_05"/>
-                <engine macro="engine_xen_l_allround_01_mk1_macro" path="../con_engine_06"/>
+                <engine macro="engine_xen_l_allround_02_mk1_macro" path="../con_engine_01"/>
+                <engine macro="engine_xen_l_allround_02_mk1_macro" path="../con_engine_02"/>
+                <engine macro="engine_xen_l_allround_02_mk1_macro" path="../con_engine_03"/>
+                <engine macro="engine_xen_l_allround_02_mk1_macro" path="../con_engine_04"/>
+                <engine macro="engine_xen_l_allround_02_mk1_macro" path="../con_engine_05"/>
+                <engine macro="engine_xen_l_allround_02_mk1_macro" path="../con_engine_06"/>
                 <shield macro="shield_xen_l_standard_01_mk1_macro" path="../con_shield_l_01"/>
                 <shield macro="shield_xen_l_standard_01_mk1_macro" path="../con_shield_l_02"/>
                 <turret macro="turret_xen_l_plasma_01_mk1_macro" path="../con_turret_l_01"/>
@@ -743,7 +792,7 @@
             <people fillpercent="100"/>
           </ship>
 
-          <ship id="nez_cpu_defender_d" count="2" commander="nez_cpu_ship" macro="ship_xen_m_fighter_d_macro">
+          <ship id="nezu_cpu_defender_d" count="2" commander="nezu_cpu_ship" macro="ship_xen_m_fighter_d_macro">
             <location sector="cluster_rem30_sector001_macro">
               <position x="58500" z="-5000"/>
             </location>
@@ -774,7 +823,7 @@
           </ship>
 
           <!-- TEST: commander points at the player ship (outside <property>); confirm they show as PE-TM subordinates -->
-          <ship id="nez_tm_fighter_n" count="3" commander="nez_player_tm" macro="ship_xen_s_fighter_01_a_macro">
+          <ship id="nezu_tm_fighter_n" count="3" commander="nezu_player_tm" macro="ship_xen_s_fighter_01_a_macro">
             <location sector="cluster_rem30_sector001_macro">
               <position x="28500" z="11800"/>
             </location>
@@ -808,7 +857,7 @@
             <people fillpercent="100"/>
           </ship>
 
-          <station id="nez_expedition_station" macro="station_pla_headquarters_base_01_macro" headquarters="true">
+          <station id="nezu_expedition_station" macro="station_pla_headquarters_base_01_macro" headquarters="true">
             <location sector="cluster_rem30_sector001_macro">
               <position x="47000" z="0"/>
             </location>
@@ -832,15 +881,51 @@
             </manager>
           </station>
 
-          <ship id="nez_cpu_ship" create="before" macro="nez_xen_cpu_factory_01_macro">
+          <ship id="nezu_cpu_ship" create="before" macro="nez_xen_cpu_factory_01_macro">
             <location sector="cluster_rem30_sector001_macro">
               <position x="61500" z="-8000"/>
             </location>
+            <!-- A gamestart <loadout> REPLACES the macro's default loadout. v0.6.1 and v0.6.2 listed
+                 only the drones here, so the ship spawned without engine, shields or turrets and
+                 could not move. This is the hull's full default fit plus the drones. -->
             <loadout>
+              <macros>
+                <engine macro="engine_tfm_xl_carrier_02_allround_01_mk1_macro" path="../con_engine_01"/>
+                <shield macro="shield_xen_xl_standard_02_mk1_macro" path="../con_shield_xl_01"/>
+                <shield macro="shield_xen_xl_standard_02_mk1_macro" path="../con_shield_xl_02"/>
+                <shield macro="shield_xen_xl_standard_02_mk1_macro" path="../con_shield_xl_03"/>
+                <shield macro="shield_xen_xl_standard_02_mk1_macro" path="../con_shield_xl_04"/>
+              </macros>
+              <groups>
+                <shields macro="shield_xen_m_standard_04_mk1_macro" group="group_bottom_right" exact="5"/>
+                <shields macro="shield_xen_m_standard_04_mk1_macro" group="group_engines" exact="6"/>
+                <shields macro="shield_xen_m_standard_04_mk1_macro" group="group_front_inside" exact="6"/>
+                <shields macro="shield_xen_m_standard_04_mk1_macro" group="group_mid_bottom" exact="5"/>
+                <shields macro="shield_xen_m_standard_04_mk1_macro" group="group_rear" exact="6"/>
+                <shields macro="shield_xen_m_standard_04_mk1_macro" group="group_top_left" exact="5"/>
+                <shields macro="shield_xen_m_standard_04_mk1_macro" group="group_top_right" exact="5"/>
+                <turrets macro="turret_xen_m_gatling_02_mk1_macro" group="group_bottom_right" exact="10"/>
+                <turrets macro="turret_xen_m_gatling_02_mk1_macro" group="group_front_inside" exact="12"/>
+                <turrets macro="turret_xen_m_gatling_02_mk1_macro" group="group_mid_bottom" exact="10"/>
+                <turrets macro="turret_xen_m_gatling_02_mk1_macro" group="group_rear" exact="12"/>
+                <turrets macro="turret_xen_m_gatling_02_mk1_macro" group="group_top_left" exact="10"/>
+                <turrets macro="turret_xen_m_gatling_02_mk1_macro" group="group_top_right" exact="10"/>
+              </groups>
               <ammunition>
                 <unit macro="ship_gen_xs_cargodrone_empty_01_a_macro" exact="20"/>
                 <unit macro="ship_gen_xs_repairdrone_01_a_macro" exact="10"/>
               </ammunition>
+              <software>
+                <software ware="software_dockmk2"/>
+                <software ware="software_flightassistmk1"/>
+                <software ware="software_scannerlongrangemk2"/>
+                <software ware="software_scannerobjectmk2"/>
+                <software ware="software_targetmk1"/>
+                <software ware="software_trademk1"/>
+              </software>
+              <virtualmacros>
+                <thruster macro="thruster_gen_xl_allround_01_mk1_macro"/>
+              </virtualmacros>
             </loadout>
             <pilot>
               <skills>

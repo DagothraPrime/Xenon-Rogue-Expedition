@@ -86,11 +86,59 @@ Goal: one mod list for every playthrough. In a Rogue start, our mod switches off
 - Dead `launchtube_xen_s_01_macro.xml` diff deleted.
 - Version marker is now `v0.6.2.txt`, `content.xml` version 62.
 
+## In-game results on v0.6.2 (2026-12-07, Robert, story start, with debug log)
+- Works: Xenon method preselected in the story start. Probes and satellites deploy from the PE-TM. CPU ship: hull patch loads (log lists it), S ships dock in the physical bays, M ships dock at the invisible clamps, repair and resupply orders work, cargo hold exists. SE-T: collect drops works.
+- Player is stuck in external view and cannot leave the pilot seat. New with the xenon-race character (v0.6.1 story start used `character_player_fight_macro`). Working theory, not proven: the vanilla xenon race is a machine race without walking-character data. Reemergence's `races.xml` shows what that data looks like (`<character height>` with `<speed>`, `<spacesuit>`).
+- CPU ship does not move. Cause: a gamestart `<loadout>` replaces the macro's default loadout, and since v0.6.1 ours listed only drones. The ship spawned without engine, shields or turrets.
+- T scouts have one engine out of two and count as "missing mandatory upgrades" on the resupply screen. The hull has `con_engine_01` and `con_engine_02` (checked against VRO's copy of the macro); our start fitted one.
+- H-EB engines look wrong to Robert. The H-EB is on the Terraformer L hull and our start fits `engine_xen_l_allround_01_mk1`. There is a second Xenon L engine, `engine_xen_l_allround_02_mk1`. Which one the hull was drawn for is unknown.
+- OTAS traded with the station: OTAS, Split, Free Families, Fallen Families, Court of Curbs, Boron, Pioneers and the pirate factions were never set by our MD.
+- Transfers: H-EB to CPU ship completes (about 10 minutes). SE-T to H-EB does not complete in 20 minutes. Cargo drones struggle to get back into the SE-T. So the SE-T is the suspect, specifically its drone dock, which sits inside a rear bay on a hull that never uses drones in vanilla.
+- Encyclopedia still lists 0 M docks and 0 S docks for the CPU ship although both work, and shows ship storage 100. Cosmetic, cause unknown.
+- Crew cannot be hired or changed on the resupply screen. Expected for now: there are no Xenon crew characters for the player. Part of the long-term "real Xenon characters" goal.
+- Docking approach paths on the CPU ship are ugly: ships bump around the hull or try to fly through the core before finding the dock. Works, slow. Robert: fix later, and the M clamps may move to the red spots on the front rim.
+- Log, 14 lines, also present in the v0.6.1 log: "Duplicate or reserved gamestart player property id" for all seven ship ids in both starts. Cause unknown. Both starts used the same ids, so v0.6.3 gives the unrestricted start its own.
+- Log noise that is not ours: 121,506 of 698,350 lines from "Player Owned Immortal Property".
+
+## v0.6.3 changes (2026-12-07, untested in game)
+Fixes, both starts:
+- CPU ship gamestart loadout is complete: engine, 4 XL shields, 38 M shields, 64 M turrets, thruster, drones.
+- T scouts: both engine slots filled with the hull's default engine (`engine_xen_s_combat_01_mk1`).
+- Relations set for every remaining faction (table below).
+- Blueprint for the second Xenon L engine added.
+- SE-T drone dock moved from inside the rear bay to open space under the belly (y -9.3 to -26). A test: if drones still struggle, the dock was not the problem.
+
+Experiments, unrestricted start only (the story start keeps the known behaviour for comparison):
+- Player character `character_player_nez_rogue_macro` with our own race `nezxenon` (`libraries/races.xml`, shaped like Reemergence's yaki race). `wares.xml` adds `<default race="nezxenon"/>` to the xenon method. To check: Xenon method still preselected, first-person view works, the player can leave the seat.
+- H-EB fitted with `engine_xen_l_allround_02_mk1`.
+- Ship and station ids prefixed `nezu_`. To check: the "Duplicate or reserved" lines disappear from the log.
+
+Starting relations (both starts, set by MD 20 seconds after game start):
+
+| Faction | Value | UI (about) | Since |
+| --- | --- | --- | --- |
+| Xenon, Yaki | 0 | 0 | v0.6 |
+| Terran | -0.60 | -28 | v0.6.2 |
+| Segaris Pioneers | -0.45 | -27 | v0.6.3 |
+| Alliance of the Word | -0.40 | -26 | v0.6 |
+| Holy Order | -0.35 | -25 | v0.6 |
+| Fallen Families | -0.32 | -25 | v0.6.3 |
+| Zyarth Patriarchy (split) | -0.25 | -24 | v0.6.3 |
+| Argon, Antigone, Paranid, Trinity | -0.20 | -23 | v0.6 |
+| Free Families, Boron, OTAS | -0.20 | -23 | v0.6.3 |
+| Hatikvah, Teladi, Ministry | -0.15 | -22 | v0.6 |
+| Court of Curbs | -0.15 | -22 | v0.6.3 |
+| Buccaneers, Scale Plate, Vigor Syndicate, Riptide Rakers | -0.06 | -18 | v0.6.3 |
+| DeadAir EVE factions | -0.18 to -0.22 | -23 | v0.6 |
+
+Reading the scale: at -10 a faction is hostile and will not trade or let you dock, at -20 it attacks your military ships, at -25 it kills on sight. The pirate factions sit just under hostile on purpose: the roadmap wants a fringe faction to be the first one willing to deal. Kha'ak are left on the game default.
+
 ## Does this mod change anything in a non-Rogue start with Research loaded?
 Checked 2026-12-07 against Research's `wares.xml`, `characters.xml` and MD.
 - MD: every cue is scoped to our two gamestart ids. Nothing runs in other starts.
 - Ware tags: where we and Research both set tags the values are identical, and the rest of ours are guarded on `noplayerblueprint`, which Research has already removed. Net change: none.
 - Recipes: ours are added only where a ware has no `xenon` recipe. Research's `default` recipes are untouched. Side effect: wares Research moved to `default` also get a `xenon` recipe from us, which only matters to a player who picks the Xenon method.
 - Build method: exposing `xenon` repeats what Research does. We no longer add a default race (vanilla has it). Only a player whose character race is xenon gets the Xenon method by default, and only our two starts create one.
+- v0.6.3 adds a race, `nezxenon`, and makes it a second default race of the xenon method. No character, faction or job uses that race except the player character of our unrestricted start, so other starts never see it. The vanilla xenon race is not changed.
 - Global leftover to keep an eye on: the CPU hull patch now really applies (v0.6.2), in every start. It only adds `con_nez_*` connections that no vanilla or VRO macro references, so the vanilla CPU ship is unchanged. It does not touch Research.
 - Guarded ware patches are `silent="true"` since v0.6.2, so they no longer log "No matching node" when Research got there first.
