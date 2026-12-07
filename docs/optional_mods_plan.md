@@ -2,7 +2,7 @@
 
 Decided 2026-12-06 (Robert): both mods are **optional** dependencies. Rogue Xenon Expedition must run without them, run cleanly alongside them, and over time stop needing them.
 
-## Today (v0.6)
+## Today (v0.6.x)
 - `content.xml` has commented-out optional dependency lines. Fill in each mod's real `id` (from its own `content.xml`) and uncomment. Optional dependencies only force load order: this mod loads after them, so our patches win.
 - `libraries/wares.xml` adds Xenon-method recipes only where a ware has no `xenon` recipe yet (`[not(production[@method='xenon'])]`). With Research loaded, its recipes win; without it, ours fill the gap.
 - Tag fixes are guarded with `[contains(@tags, 'noplayerblueprint')]`, so they do nothing if Research already unlocked the ware.
@@ -23,9 +23,9 @@ Goal: one mod list for every playthrough. In a Rogue start, our mod switches off
 - There is one Xenon build method: vanilla `xenon`. The custom `xenonlike` method is gone.
 - v1 follows Research (Robert, 2026-12-07): Research keeps most Xenon wares on the `default` method and we do not fight that. Our own xenon recipes are added only where a ware has none.
 - Since v0.6.1 our `wares.xml` exposes the `xenon` method itself (same replace Research does), so it stays selectable without Research.
-- Auto-select: a production method with `<default race="X"/>` is picked for a player whose character macro has `race="X"`. v0.6.1 adds `<default race="xenon"/>` (guarded) and tests it with a xenon-race player character in the **unrestricted** start only (`libraries/character_macros.xml`).
+- Auto-select **works** (confirmed in game 2026-12-07 on the unrestricted start): a production method with `<default race="X"/>` is picked for a player whose character macro has `race="X"`. Vanilla already ships `<default race="xenon"/>` on the `xenon` method, so the only thing needed is a xenon-race player character (`character_player_nez_xenon_macro` in `libraries/character_macros.xml`). Since v0.6.2 **both** starts use it. Our own guarded `<default race="xenon"/>` add never matched and is gone.
 - The Yaki fallback is off the table for now: Reemergence already defines a `yaki` method with `<default race="yaki"/>`, so a Yaki-race player would get Reemergence's Yaki method, not Xenon.
-- If the xenon-race player does not auto-select the method, the next step is finding a real "set player build method" hook in `md.xsd` / the UI Lua. `set_object_build_method` from the old notes is unverified and not used.
+- `set_object_build_method` from the old notes is unverified and not needed.
 - Long term: a real Xenon player character, if the engine allows it (workforce race is an open question).
 
 ## Phase-out order
@@ -50,7 +50,7 @@ Goal: one mod list for every playthrough. In a Rogue start, our mod switches off
   - SE-T docks inside the pier geometry: it is an M hull classed as `ship_l`, so the pier parks it at L distance measured from a tiny hull. Cosmetic.
   - "Neither trade partner has cargo drones" at the build storage is vanilla behaviour for an L ship without drones.
   - No ship had resource probes and none could carry them (no `deployable` capacity). Fixed in v0.6.1.
-  - CPU ship: no cargo hold, no auxiliary orders, M ships cannot dock. The hold, the clamps and the build module all hang off our patch to the Timelines hull, so the leading theory is that the patch does not apply. Needs the debug log or the unpacked hull file to confirm.
+  - CPU ship: no cargo hold, no auxiliary orders, M ships cannot dock. Cause found on 2026-12-07 (see the v0.6.1 session below): the hull patch sat at the wrong path and never loaded.
   - Starting station has no L/XL dock and 18 power arrays: it uses the placeholder plan `xen_power_array`, which is not ours and not Reemergence's. Plan: Robert builds the wanted layout in game, saves the construction plan, and we ship that.
 
 ## v0.6.1 changes (2026-12-07, untested in game)
@@ -63,11 +63,34 @@ Goal: one mod list for every playthrough. In a Rogue start, our mod switches off
 - Unrestricted start: xenon-race player character (experiment) and its own MD file for identity, relations and HQ cleanup.
 - Removed the dead `dockarea_invisible_m_macro.xml` diff (wrong path, wrong selector, never applied).
 
+## In-game results on v0.6.1 (2026-12-07, Robert, story start, with debug log)
+- Unrestricted start begins with the Xenon build method selected. Auto-select is solved.
+- Terran reputation started at -15. Our MD never set it. v0.6.2 sets -0.60 both ways (hostile).
+- CPU ship: accepts "Supply Fleet", but no re-arm or repair orders for other ships, no M/L/XL docking, no cargo hold. An S ship (a T) docks in the hull's physical bays. Encyclopedia: Storage 0, M Docks 0, S Docks 0, Ship Storage 0, Drone Capacity 90.
+  - Cause: `ship_tfm_xl_carrier_02` is a **base game** hull (`assets/units/size_xl/`), not a Timelines file. Our patch lived under `extensions/ego_dlc_timelines/` and the game never loaded it, so the clamps and the build module connections did not exist. The macro also named slots the hull does not have (`con_storage01`, `con_dock_xs_01`, `con_buildmodule_s`) and wired only 4 of the 18 bays with no S ship storage.
+  - "Supply Fleet" showed up because the macro already said auxiliary/resupplier. The supply services need the build module and somewhere to dock, and both were missing.
+- SE-T: drone transfer to or from any other ship still hangs. The log has no error for it. Still unexplained. The SE-T's wiring matches working ships, and `aiscripts/order.trade.wareexchange.ship.xml` is replaced by other mods in the test stack (kuertee, mycu), so the next test is a drone transfer between two other capital ships (H-EB and CPU ship). If that hangs too, it is not the SE-T.
+- SE-T cannot trade with the station without a pier ("cannot dock"). That is vanilla: L and XL ships trade with stations at a pier. Cargo drones only cover build storage and ship-to-ship transfers.
+- Log errors that were ours (all fixed in v0.6.2): `resupply` attribute/element rejected (19 lines), `Invalid workforce race/capacity combination`, `nez_start_init.xml(28): Operator expected` (a doubled quote inside an MD string) which also killed boot message 2, 116 NPC "XEN Raiding Party D" ships offered to the CPU ship as subordinates (`find_ship faction=` is ignored; the filter is `owner=`), `Property lookup failed: faction.damarr / daldari / galdente / mindatar`, two stub MD files with cues that have no conditions, a launch tube diff that never matched, and "No matching node" lines from our guarded ware patches.
+- Log noise that is **not** ours: 43,876 of the 372,937 lines are "'Docking Bay' is not of class destructible" from the workshop mod "Player Owned Immortal Property".
+- The SE-T component logs four "@Artists" warnings about ungrouped connections (two shields, a turret, the engine). Left alone on purpose: grouping them changes what can be shot off the ship.
+
+## v0.6.2 changes (2026-12-07, untested in game)
+- CPU hull patch moved to `assets/units/size_xl/ship_tfm_xl_carrier_02.xml` (the base game path). It adds only `con_nez_*` connections: six M clamp points, a build module slot and a ship trader slot. Checked against the real hull file: the selector matches, no name collisions.
+- CPU macro rewired to the hull's real slot names: cargo on `con_storage_01`, drones on `con_dock_xs` + `con_shipstorage_xs_01`, all 18 physical S bays (`con_launchtube_s_01_a` to `_r`) + `con_shipstorage_s_01` exactly like the vanilla CPU macro, six `dockarea_invisible_m_macro` clamps for M ships, `buildmodule_gen_resupplier_macro` on `con_nez_buildmodule`.
+- Docking design (pending Robert's call): S ships use the physical bays, M ships hang on invisible exterior clamps. Clamp positions are a first guess (x 1000 either side, z 1400 / 900 / 400) and need eyes in game.
+- Removed `<resupply />`, `resupply="1"` and `<workforce capacity>` from the CPU macro.
+- MD: boot message 2 text fixed, escort assignment uses `owner="faction.player"`, optional faction lookups use `@faction.x`, Terran relation -0.60 in both starts, stub files `nez_shared.xml` and `nez_helpers.xml` deleted.
+- `wares.xml`: `silent="true"` on the 110 guarded patches, redundant default-race add removed.
+- Story start now uses the xenon-race player character too.
+- Dead `launchtube_xen_s_01_macro.xml` diff deleted.
+- Version marker is now `v0.6.2.txt`, `content.xml` version 62.
+
 ## Does this mod change anything in a non-Rogue start with Research loaded?
 Checked 2026-12-07 against Research's `wares.xml`, `characters.xml` and MD.
 - MD: every cue is scoped to our two gamestart ids. Nothing runs in other starts.
 - Ware tags: where we and Research both set tags the values are identical, and the rest of ours are guarded on `noplayerblueprint`, which Research has already removed. Net change: none.
 - Recipes: ours are added only where a ware has no `xenon` recipe. Research's `default` recipes are untouched. Side effect: wares Research moved to `default` also get a `xenon` recipe from us, which only matters to a player who picks the Xenon method.
-- Build method: exposing `xenon` repeats what Research does. `<default race="xenon"/>` only affects a player whose character race is xenon, which only our unrestricted start creates.
-- Global leftovers to keep an eye on: the Timelines CPU hull patch (adds unused connections to the vanilla hull) and `launchtube_xen_s_01_macro.xml` (adds `allowunits` to the Xenon S launch tube, if that diff applies at all). Neither touches Research.
-- Our `remove .../production[@method='xenon']/@tags` lines can log "nothing to remove" errors when Research is loaded. Log noise only.
+- Build method: exposing `xenon` repeats what Research does. We no longer add a default race (vanilla has it). Only a player whose character race is xenon gets the Xenon method by default, and only our two starts create one.
+- Global leftover to keep an eye on: the CPU hull patch now really applies (v0.6.2), in every start. It only adds `con_nez_*` connections that no vanilla or VRO macro references, so the vanilla CPU ship is unchanged. It does not touch Research.
+- Guarded ware patches are `silent="true"` since v0.6.2, so they no longer log "No matching node" when Research got there first.

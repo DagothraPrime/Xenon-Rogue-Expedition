@@ -106,22 +106,23 @@
 </add>
 
 
-  <!-- v0.6.1: the ONE Xenon build method is the vanilla "xenon" method.
-       1) Make it player-selectable even when Xenon Ships Research is not loaded. Research does the
-          identical replace, so with Research loaded this line changes nothing.
-       2) Make it the default method for a player whose character race is xenon. This is the same
-          mechanism that gives Terran starts the Terran method. Guarded: skipped if already present.
-          Only the unrestricted start uses a xenon-race player so far (see gamestarts.xml). -->
+  <!-- The ONE Xenon build method is the vanilla "xenon" method.
+       This makes it player-selectable even when Xenon Ships Research is not loaded. Research does
+       the identical replace, so with Research loaded this line changes nothing.
+       Auto-select needs nothing here: vanilla already ties the xenon method to race xenon, and
+       both starts use a xenon-race player character (libraries/character_macros.xml).
+       Confirmed in game 2026-12-07.
+
+       silent="true" on the guarded lines below: they are fallbacks that are SUPPOSED to match
+       nothing when Research (or vanilla) already did the job, and without it each one logs a
+       "No matching node" error. -->
   <replace sel="/wares/production/method[@id='xenon']/@tags"> </replace>
-  <add sel="/wares/production/method[@id='xenon'][not(default[@race='xenon'])]">
-    <default race="xenon"/>
-  </add>
 
   <!-- Xenon build method (v0.6): there is ONE Xenon method, the vanilla "xenon" one.
        Each recipe below is added only when the ware has no xenon recipe yet
        ([not(production[@method='xenon'])]), so vanilla, Reemergence or Xenon Ships Research
        recipes win and nothing is duplicated. A failed match just logs a diff warning. -->
-  <add sel="/wares/ware[@id='module_arg_hab_s_01'][not(production[@method='xenon'])]">
+  <add sel="/wares/ware[@id='module_arg_hab_s_01'][not(production[@method='xenon'])]" silent="true">
     <production time="387" amount="1" method="xenon" name="Xenon" dismantlefactor="3.83">
       <primary>
         <ware ware="energycells" amount="420"/>
@@ -131,7 +132,7 @@
     </production>
   </add>
 
-  <add sel="/wares/ware[@id='module_arg_hab_m_01'][not(production[@method='xenon'])]">
+  <add sel="/wares/ware[@id='module_arg_hab_m_01'][not(production[@method='xenon'])]" silent="true">
     <production time="774" amount="1" method="xenon" name="Xenon" dismantlefactor="3.83">
       <primary>
         <ware ware="energycells" amount="760"/>
@@ -141,7 +142,7 @@
     </production>
   </add>
 
-  <add sel="/wares/ware[@id='module_arg_hab_l_01'][not(production[@method='xenon'])]">
+  <add sel="/wares/ware[@id='module_arg_hab_l_01'][not(production[@method='xenon'])]" silent="true">
     <production time="1160" amount="1" method="xenon" name="Xenon" dismantlefactor="3.83">
       <primary>
         <ware ware="energycells" amount="1180"/>
@@ -151,7 +152,7 @@
     </production>
   </add>
 
-  <add sel="/wares/ware[@id='module_arg_pier_l_01'][not(production[@method='xenon'])]">
+  <add sel="/wares/ware[@id='module_arg_pier_l_01'][not(production[@method='xenon'])]" silent="true">
     <production time="980" amount="1" method="xenon" name="Xenon" dismantlefactor="5.40">
       <primary>
         <ware ware="energycells" amount="980"/>
@@ -161,7 +162,7 @@
     </production>
   </add>
 
-  <add sel="/wares/ware[@id='module_xen_prod_energycells_01'][not(production[@method='xenon'])]">
+  <add sel="/wares/ware[@id='module_xen_prod_energycells_01'][not(production[@method='xenon'])]" silent="true">
     <production time="378" amount="1" method="xenon" name="Xenon" dismantlefactor="18.64">
       <primary>
         <ware ware="energycells" amount="562"/>
@@ -170,7 +171,7 @@
       </primary>
     </production>
   </add>
-  <add sel="/wares/ware[@id='module_xen_dock_m_01'][not(production[@method='xenon'])]">
+  <add sel="/wares/ware[@id='module_xen_dock_m_01'][not(production[@method='xenon'])]" silent="true">
     <production time="1424" amount="1" method="xenon" name="Xenon" dismantlefactor="13.3">
       <primary>
         <ware ware="energycells" amount="363"/>
@@ -179,7 +180,7 @@
       </primary>
     </production>
   </add>
-  <add sel="/wares/ware[@id='module_xen_stor_01'][not(production[@method='xenon'])]">
+  <add sel="/wares/ware[@id='module_xen_stor_01'][not(production[@method='xenon'])]" silent="true">
     <production time="387" amount="1" method="xenon" name="Xenon" dismantlefactor="3.83">
       <primary>
         <ware ware="energycells" amount="1530"/>
@@ -188,7 +189,7 @@
       </primary>
     </production>
   </add>
-  <add sel="/wares/ware[@id='module_xen_build_m_01'][not(production[@method='xenon'])]">
+  <add sel="/wares/ware[@id='module_xen_build_m_01'][not(production[@method='xenon'])]" silent="true">
     <production time="539" amount="1" method="xenon" name="Xenon" dismantlefactor="1.76">
       <primary>
         <ware ware="energycells" amount="2750"/>
@@ -197,7 +198,7 @@
       </primary>
     </production>
   </add>
-  <add sel="/wares/ware[@id='module_xen_build_s_01'][not(production[@method='xenon'])]">
+  <add sel="/wares/ware[@id='module_xen_build_s_01'][not(production[@method='xenon'])]" silent="true">
     <production time="539" amount="1" method="xenon" name="Xenon" dismantlefactor="1.76">
       <primary>
         <ware ware="energycells" amount="2750"/>
@@ -206,7 +207,7 @@
       </primary>
     </production>
   </add>
-  <add sel="/wares/ware[@id='module_xen_build_xl_01'][not(production[@method='xenon'])]">
+  <add sel="/wares/ware[@id='module_xen_build_xl_01'][not(production[@method='xenon'])]" silent="true">
     <production time="954" amount="1" method="xenon" name="Xenon" dismantlefactor="4.24">
       <primary>
         <ware ware="energycells" amount="4866"/>
@@ -215,7 +216,7 @@
       </primary>
     </production>
   </add>
-  <add sel="/wares/ware[@id='module_xen_def_base_01'][not(production[@method='xenon'])]">
+  <add sel="/wares/ware[@id='module_xen_def_base_01'][not(production[@method='xenon'])]" silent="true">
     <production time="2726" amount="1" method="xenon" name="Xenon" dismantlefactor="5.29">
       <primary>
         <ware ware="energycells" amount="1391"/>
@@ -224,7 +225,7 @@
       </primary>
     </production>
   </add>
-  <add sel="/wares/ware[@id='ship_gen_xs_buildingdrone_01_a'][not(production[@method='xenon'])]">
+  <add sel="/wares/ware[@id='ship_gen_xs_buildingdrone_01_a'][not(production[@method='xenon'])]" silent="true">
     <production time="60" amount="1" method="xenon" name="Xenon">
       <primary>
         <ware ware="energycells" amount="14"/>
@@ -233,7 +234,7 @@
       </primary>
     </production>
   </add>
-  <add sel="/wares/ware[@id='ship_gen_xs_cargodrone_empty_01_a'][not(production[@method='xenon'])]">
+  <add sel="/wares/ware[@id='ship_gen_xs_cargodrone_empty_01_a'][not(production[@method='xenon'])]" silent="true">
     <production time="60" amount="1" method="xenon" name="Xenon">
       <primary>
         <ware ware="energycells" amount="14"/>
@@ -242,7 +243,7 @@
       </primary>
     </production>
   </add>
-  <add sel="/wares/ware[@id='ship_gen_xs_repairdrone_01_a'][not(production[@method='xenon'])]">
+  <add sel="/wares/ware[@id='ship_gen_xs_repairdrone_01_a'][not(production[@method='xenon'])]" silent="true">
     <production time="60" amount="1" method="xenon" name="Xenon">
       <primary>
         <ware ware="energycells" amount="14"/>
@@ -251,7 +252,7 @@
       </primary>
     </production>
   </add>
-  <add sel="/wares/ware[@id='ship_xen_s_fightingdrone_01'][not(production[@method='xenon'])]">
+  <add sel="/wares/ware[@id='ship_xen_s_fightingdrone_01'][not(production[@method='xenon'])]" silent="true">
     <production time="90" amount="1" method="xenon" name="Xenon">
       <primary>
         <ware ware="energycells" amount="14"/>
@@ -267,25 +268,25 @@
   <replace sel="/wares/ware[@id='engine_xen_m_travel_01_mk1']/@tags">engine equipment</replace>
   <replace sel="/wares/ware[@id='engine_xen_s_combat_01_mk1']/@tags">engine equipment</replace>
   <replace sel="/wares/ware[@id='engine_xen_xl_allround_01_mk1']/@tags">engine equipment</replace>
-  <add sel="/wares/ware[@id='engine_xen_s_virtual_01_mk1'][not(production[@method='xenon'])]">
+  <add sel="/wares/ware[@id='engine_xen_s_virtual_01_mk1'][not(production[@method='xenon'])]" silent="true">
     <production time="2" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="10"/><ware ware="ore" amount="7"/><ware ware="silicon" amount="7"/></primary></production>
   </add>
-  <add sel="/wares/ware[@id='engine_xen_m_virtual_01_mk1'][not(production[@method='xenon'])]">
+  <add sel="/wares/ware[@id='engine_xen_m_virtual_01_mk1'][not(production[@method='xenon'])]" silent="true">
     <production time="4" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="15"/><ware ware="ore" amount="19"/><ware ware="silicon" amount="19"/></primary></production>
   </add>
-  <add sel="/wares/ware[@id='engine_xen_l_allround_01_mk1'][not(production[@method='xenon'])]">
+  <add sel="/wares/ware[@id='engine_xen_l_allround_01_mk1'][not(production[@method='xenon'])]" silent="true">
     <production time="8" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="25"/><ware ware="ore" amount="411"/><ware ware="silicon" amount="411"/></primary></production>
   </add>
-  <add sel="/wares/ware[@id='engine_xen_m_combat_01_mk1'][not(production[@method='xenon'])]">
+  <add sel="/wares/ware[@id='engine_xen_m_combat_01_mk1'][not(production[@method='xenon'])]" silent="true">
     <production time="4" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="15"/><ware ware="ore" amount="19"/><ware ware="silicon" amount="19"/></primary></production>
   </add>
-  <add sel="/wares/ware[@id='engine_xen_m_travel_01_mk1'][not(production[@method='xenon'])]">
+  <add sel="/wares/ware[@id='engine_xen_m_travel_01_mk1'][not(production[@method='xenon'])]" silent="true">
     <production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="15"/><ware ware="ore" amount="17"/><ware ware="silicon" amount="17"/></primary></production>
   </add>
-  <add sel="/wares/ware[@id='engine_xen_s_combat_01_mk1'][not(production[@method='xenon'])]">
+  <add sel="/wares/ware[@id='engine_xen_s_combat_01_mk1'][not(production[@method='xenon'])]" silent="true">
     <production time="2" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="10"/><ware ware="ore" amount="7"/><ware ware="silicon" amount="7"/></primary></production>
   </add>
-  <add sel="/wares/ware[@id='engine_xen_xl_allround_01_mk1'][not(production[@method='xenon'])]">
+  <add sel="/wares/ware[@id='engine_xen_xl_allround_01_mk1'][not(production[@method='xenon'])]" silent="true">
     <production time="16" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="50"/><ware ware="ore" amount="541"/><ware ware="silicon" amount="541"/></primary></production>
   </add>
 
@@ -298,64 +299,64 @@
   <replace sel="/wares/ware[@id='shield_xen_s_standard_01_mk1']/@tags">equipment shield</replace>
   <replace sel="/wares/ware[@id='shield_xen_s_standard_01_mk2']/@tags">equipment shield</replace>
   <replace sel="/wares/ware[@id='shield_xen_xl_standard_01_mk1']/@tags">equipment shield</replace>
-  <add sel="/wares/ware[@id='shield_xen_l_standard_01_mk1'][not(production[@method='xenon'])]"><production time="20" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="25"/><ware ware="ore" amount="51"/><ware ware="silicon" amount="51"/></primary></production>
+  <add sel="/wares/ware[@id='shield_xen_l_standard_01_mk1'][not(production[@method='xenon'])]" silent="true"><production time="20" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="25"/><ware ware="ore" amount="51"/><ware ware="silicon" amount="51"/></primary></production>
   </add>
-  <add sel="/wares/ware[@id='shield_xen_l_standard_01_mk2'][not(production[@method='xenon'])]"><production time="20" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="50"/><ware ware="ore" amount="138"/><ware ware="silicon" amount="138"/></primary></production>
+  <add sel="/wares/ware[@id='shield_xen_l_standard_01_mk2'][not(production[@method='xenon'])]" silent="true"><production time="20" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="50"/><ware ware="ore" amount="138"/><ware ware="silicon" amount="138"/></primary></production>
   </add>
-  <add sel="/wares/ware[@id='shield_xen_l_standard_02_mk1'][not(production[@method='xenon'])]"><production time="20" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="25"/><ware ware="ore" amount="51"/><ware ware="silicon" amount="51"/></primary></production>
+  <add sel="/wares/ware[@id='shield_xen_l_standard_02_mk1'][not(production[@method='xenon'])]" silent="true"><production time="20" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="25"/><ware ware="ore" amount="51"/><ware ware="silicon" amount="51"/></primary></production>
   </add>
-  <add sel="/wares/ware[@id='shield_xen_l_standard_02_mk2'][not(production[@method='xenon'])]"><production time="20" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="50"/><ware ware="ore" amount="138"/><ware ware="silicon" amount="138"/></primary></production>
+  <add sel="/wares/ware[@id='shield_xen_l_standard_02_mk2'][not(production[@method='xenon'])]" silent="true"><production time="20" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="50"/><ware ware="ore" amount="138"/><ware ware="silicon" amount="138"/></primary></production>
   </add>
-  <add sel="/wares/ware[@id='shield_xen_m_standard_04_mk1'][not(production[@method='xenon'])]"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="15"/><ware ware="ore" amount="16"/><ware ware="silicon" amount="16"/></primary></production>
+  <add sel="/wares/ware[@id='shield_xen_m_standard_04_mk1'][not(production[@method='xenon'])]" silent="true"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="15"/><ware ware="ore" amount="16"/><ware ware="silicon" amount="16"/></primary></production>
   </add>
-  <add sel="/wares/ware[@id='shield_xen_m_virtual_01_mk1'][not(production[@method='xenon'])]"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="15"/><ware ware="ore" amount="16"/><ware ware="silicon" amount="16"/></primary></production>
+  <add sel="/wares/ware[@id='shield_xen_m_virtual_01_mk1'][not(production[@method='xenon'])]" silent="true"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="15"/><ware ware="ore" amount="16"/><ware ware="silicon" amount="16"/></primary></production>
   </add>
-  <add sel="/wares/ware[@id='shield_xen_s_virtual_01_mk1'][not(production[@method='xenon'])]"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="5"/><ware ware="ore" amount="2"/><ware ware="silicon" amount="2"/></primary></production>
+  <add sel="/wares/ware[@id='shield_xen_s_virtual_01_mk1'][not(production[@method='xenon'])]" silent="true"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="5"/><ware ware="ore" amount="2"/><ware ware="silicon" amount="2"/></primary></production>
   </add>
-  <add sel="/wares/ware[@id='shield_xen_m_standard_01_mk1'][not(production[@method='xenon'])]"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="15"/><ware ware="ore" amount="16"/><ware ware="silicon" amount="16"/></primary></production>
+  <add sel="/wares/ware[@id='shield_xen_m_standard_01_mk1'][not(production[@method='xenon'])]" silent="true"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="15"/><ware ware="ore" amount="16"/><ware ware="silicon" amount="16"/></primary></production>
   </add>
-  <add sel="/wares/ware[@id='shield_xen_m_standard_01_mk2'][not(production[@method='xenon'])]"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="20"/><ware ware="ore" amount="34"/><ware ware="silicon" amount="34"/></primary></production>
+  <add sel="/wares/ware[@id='shield_xen_m_standard_01_mk2'][not(production[@method='xenon'])]" silent="true"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="20"/><ware ware="ore" amount="34"/><ware ware="silicon" amount="34"/></primary></production>
   </add>
-  <add sel="/wares/ware[@id='shield_xen_m_standard_02_mk1'][not(production[@method='xenon'])]"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="15"/><ware ware="ore" amount="16"/><ware ware="silicon" amount="16"/></primary></production>
+  <add sel="/wares/ware[@id='shield_xen_m_standard_02_mk1'][not(production[@method='xenon'])]" silent="true"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="15"/><ware ware="ore" amount="16"/><ware ware="silicon" amount="16"/></primary></production>
   </add>
-  <add sel="/wares/ware[@id='shield_xen_m_standard_02_mk2'][not(production[@method='xenon'])]"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="20"/><ware ware="ore" amount="34"/><ware ware="silicon" amount="34"/></primary></production>
+  <add sel="/wares/ware[@id='shield_xen_m_standard_02_mk2'][not(production[@method='xenon'])]" silent="true"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="20"/><ware ware="ore" amount="34"/><ware ware="silicon" amount="34"/></primary></production>
   </add>
-  <add sel="/wares/ware[@id='shield_xen_s_standard_01_mk1'][not(production[@method='xenon'])]"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="5"/><ware ware="ore" amount="2"/><ware ware="silicon" amount="2"/></primary></production>
+  <add sel="/wares/ware[@id='shield_xen_s_standard_01_mk1'][not(production[@method='xenon'])]" silent="true"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="5"/><ware ware="ore" amount="2"/><ware ware="silicon" amount="2"/></primary></production>
   </add>
-  <add sel="/wares/ware[@id='shield_xen_s_standard_01_mk2'][not(production[@method='xenon'])]"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="10"/><ware ware="ore" amount="5"/><ware ware="silicon" amount="5"/></primary></production>
+  <add sel="/wares/ware[@id='shield_xen_s_standard_01_mk2'][not(production[@method='xenon'])]" silent="true"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="10"/><ware ware="ore" amount="5"/><ware ware="silicon" amount="5"/></primary></production>
   </add>
-  <add sel="/wares/ware[@id='shield_xen_xl_standard_01_mk1'][not(production[@method='xenon'])]"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="77"/><ware ware="ore" amount="278"/><ware ware="silicon" amount="278"/></primary></production>
+  <add sel="/wares/ware[@id='shield_xen_xl_standard_01_mk1'][not(production[@method='xenon'])]" silent="true"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="77"/><ware ware="ore" amount="278"/><ware ware="silicon" amount="278"/></primary></production>
   </add>
 
   <replace sel="/wares/ware[@id='turret_xen_l_laser_01_mk1']/@tags">equipment turret</replace>
   <replace sel="/wares/ware[@id='turret_xen_m_beam_02_mk1']/@tags">equipment turret</replace>
   <replace sel="/wares/ware[@id='turret_xen_m_laser_01_mk1']/@tags">equipment turret</replace>
   <replace sel="/wares/ware[@id='turret_xen_m_laser_02_mk1']/@tags">equipment turret</replace>
-  <add sel="/wares/ware[@id='turret_xen_l_plasma_01_mk1'][not(production[@method='xenon'])]"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="50"/><ware ware="ore" amount="30"/><ware ware="silicon" amount="30"/></primary></production>
+  <add sel="/wares/ware[@id='turret_xen_l_plasma_01_mk1'][not(production[@method='xenon'])]" silent="true"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="50"/><ware ware="ore" amount="30"/><ware ware="silicon" amount="30"/></primary></production>
   </add>
-  <add sel="/wares/ware[@id='turret_xen_m_gatling_01_mk1'][not(production[@method='xenon'])]"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="20"/><ware ware="ore" amount="20"/><ware ware="silicon" amount="20"/></primary></production>
+  <add sel="/wares/ware[@id='turret_xen_m_gatling_01_mk1'][not(production[@method='xenon'])]" silent="true"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="20"/><ware ware="ore" amount="20"/><ware ware="silicon" amount="20"/></primary></production>
   </add>
-  <add sel="/wares/ware[@id='turret_xen_m_gatling_02_mk1'][not(production[@method='xenon'])]"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="20"/><ware ware="ore" amount="20"/><ware ware="silicon" amount="20"/></primary></production>
+  <add sel="/wares/ware[@id='turret_xen_m_gatling_02_mk1'][not(production[@method='xenon'])]" silent="true"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="20"/><ware ware="ore" amount="20"/><ware ware="silicon" amount="20"/></primary></production>
   </add>
-  <add sel="/wares/ware[@id='turret_xen_l_laser_01_mk1'][not(production[@method='xenon'])]"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="25"/><ware ware="ore" amount="15"/><ware ware="silicon" amount="15"/></primary></production>
+  <add sel="/wares/ware[@id='turret_xen_l_laser_01_mk1'][not(production[@method='xenon'])]" silent="true"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="25"/><ware ware="ore" amount="15"/><ware ware="silicon" amount="15"/></primary></production>
   </add>
-  <add sel="/wares/ware[@id='turret_xen_m_beam_02_mk1'][not(production[@method='xenon'])]"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="10"/><ware ware="ore" amount="29"/><ware ware="silicon" amount="29"/></primary></production>
+  <add sel="/wares/ware[@id='turret_xen_m_beam_02_mk1'][not(production[@method='xenon'])]" silent="true"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="10"/><ware ware="ore" amount="29"/><ware ware="silicon" amount="29"/></primary></production>
   </add>
-  <add sel="/wares/ware[@id='turret_xen_m_laser_01_mk1'][not(production[@method='xenon'])]"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="10"/><ware ware="ore" amount="29"/><ware ware="silicon" amount="29"/></primary></production>
+  <add sel="/wares/ware[@id='turret_xen_m_laser_01_mk1'][not(production[@method='xenon'])]" silent="true"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="10"/><ware ware="ore" amount="29"/><ware ware="silicon" amount="29"/></primary></production>
   </add>
-  <add sel="/wares/ware[@id='turret_xen_m_laser_02_mk1'][not(production[@method='xenon'])]"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="10"/><ware ware="ore" amount="29"/><ware ware="silicon" amount="29"/></primary></production>
+  <add sel="/wares/ware[@id='turret_xen_m_laser_02_mk1'][not(production[@method='xenon'])]" silent="true"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="10"/><ware ware="ore" amount="29"/><ware ware="silicon" amount="29"/></primary></production>
   </add>
 
   <replace sel="/wares/ware[@id='weapon_xen_m_laser_01_mk1']/@tags">equipment weapon</replace>
   <replace sel="/wares/ware[@id='weapon_xen_m_mining_01_mk1']/@tags">equipment weapon</replace>
   <replace sel="/wares/ware[@id='weapon_xen_s_laser_01_mk1']/@tags">equipment weapon</replace>
-  <add sel="/wares/ware[@id='weapon_xen_m_beam_01_mk1'][not(production[@method='xenon'])]"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="10"/><ware ware="ore" amount="45"/><ware ware="silicon" amount="45"/></primary></production>
+  <add sel="/wares/ware[@id='weapon_xen_m_beam_01_mk1'][not(production[@method='xenon'])]" silent="true"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="10"/><ware ware="ore" amount="45"/><ware ware="silicon" amount="45"/></primary></production>
   </add>
-  <add sel="/wares/ware[@id='weapon_xen_m_laser_02_mk1'][not(production[@method='xenon'])]"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="10"/><ware ware="ore" amount="30"/><ware ware="silicon" amount="30"/></primary></production>
+  <add sel="/wares/ware[@id='weapon_xen_m_laser_02_mk1'][not(production[@method='xenon'])]" silent="true"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="10"/><ware ware="ore" amount="30"/><ware ware="silicon" amount="30"/></primary></production>
   </add>
-  <add sel="/wares/ware[@id='weapon_xen_m_mining_02_mk1'][not(production[@method='xenon'])]"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="10"/><ware ware="ore" amount="30"/><ware ware="silicon" amount="30"/></primary></production>
+  <add sel="/wares/ware[@id='weapon_xen_m_mining_02_mk1'][not(production[@method='xenon'])]" silent="true"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="10"/><ware ware="ore" amount="30"/><ware ware="silicon" amount="30"/></primary></production>
   </add>
-  <add sel="/wares/ware[@id='weapon_xen_s_gatling_01_mk1'][not(production[@method='xenon'])]"><production time="4" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="5"/><ware ware="ore" amount="5"/><ware ware="silicon" amount="5"/></primary></production>
+  <add sel="/wares/ware[@id='weapon_xen_s_gatling_01_mk1'][not(production[@method='xenon'])]" silent="true"><production time="4" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="5"/><ware ware="ore" amount="5"/><ware ware="silicon" amount="5"/></primary></production>
   </add>
 
 
@@ -364,7 +365,7 @@
   <add sel="/wares/ware[@id='ship_xen_m_fighter_01_a']">
     <owner faction="player"/>
   </add>
-  <add sel="/wares/ware[@id='ship_xen_m_fighter_01_a'][not(production[@method='xenon'])]">
+  <add sel="/wares/ware[@id='ship_xen_m_fighter_01_a'][not(production[@method='xenon'])]" silent="true">
     <production time="17" amount="1" method="xenon" name="Xenon">
       <primary>
         <ware ware="energycells" amount="94"/>
@@ -377,7 +378,7 @@
   <add sel="/wares/ware[@id='ship_xen_m_miner_01_a']">
     <owner faction="player"/>
   </add>
-  <add sel="/wares/ware[@id='ship_xen_m_miner_01_a'][not(production[@method='xenon'])]">
+  <add sel="/wares/ware[@id='ship_xen_m_miner_01_a'][not(production[@method='xenon'])]" silent="true">
     <production time="15" amount="1" method="xenon" name="Xenon">
       <primary>
         <ware ware="energycells" amount="85"/>
@@ -390,7 +391,7 @@
   <add sel="/wares/ware[@id='ship_xen_s_scout_01_a']">
     <owner faction="player"/>
   </add>
-  <add sel="/wares/ware[@id='ship_xen_s_scout_01_a'][not(production[@method='xenon'])]">
+  <add sel="/wares/ware[@id='ship_xen_s_scout_01_a'][not(production[@method='xenon'])]" silent="true">
     <production time="6" amount="1" method="xenon" name="Xenon">
       <primary>
         <ware ware="energycells" amount="31"/>
@@ -403,7 +404,7 @@
   <add sel="/wares/ware[@id='ship_xen_m_fighter_d']">
     <owner faction="player"/>
   </add>
-  <add sel="/wares/ware[@id='ship_xen_m_fighter_d'][not(production[@method='xenon'])]">
+  <add sel="/wares/ware[@id='ship_xen_m_fighter_d'][not(production[@method='xenon'])]" silent="true">
     <production time="31" amount="1" method="xenon" name="Xenon">
       <primary>
         <ware ware="energycells" amount="139"/>
@@ -415,102 +416,102 @@
 
 
   <!-- Thruster Xenon-method production cleanup for expedition hull fitting. -->
-  <add sel="/wares/ware[@id='thruster_gen_s_combat_01_mk1'][not(production[@method='xenon'])]"><production time="4" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="4"/><ware ware="ore" amount="3"/><ware ware="silicon" amount="3"/></primary></production>
+  <add sel="/wares/ware[@id='thruster_gen_s_combat_01_mk1'][not(production[@method='xenon'])]" silent="true"><production time="4" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="4"/><ware ware="ore" amount="3"/><ware ware="silicon" amount="3"/></primary></production>
   </add>
-  <add sel="/wares/ware[@id='thruster_gen_s_combat_01_mk2'][not(production[@method='xenon'])]"><production time="4" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="6"/><ware ware="ore" amount="5"/><ware ware="silicon" amount="5"/></primary></production>
+  <add sel="/wares/ware[@id='thruster_gen_s_combat_01_mk2'][not(production[@method='xenon'])]" silent="true"><production time="4" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="6"/><ware ware="ore" amount="5"/><ware ware="silicon" amount="5"/></primary></production>
   </add>
-  <add sel="/wares/ware[@id='thruster_gen_m_allround_01_mk1'][not(production[@method='xenon'])]"><production time="6" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="10"/><ware ware="ore" amount="12"/><ware ware="silicon" amount="12"/></primary></production>
+  <add sel="/wares/ware[@id='thruster_gen_m_allround_01_mk1'][not(production[@method='xenon'])]" silent="true"><production time="6" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="10"/><ware ware="ore" amount="12"/><ware ware="silicon" amount="12"/></primary></production>
   </add>
-  <add sel="/wares/ware[@id='thruster_gen_m_combat_01_mk3'][not(production[@method='xenon'])]"><production time="8" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="18"/><ware ware="ore" amount="22"/><ware ware="silicon" amount="22"/></primary></production>
+  <add sel="/wares/ware[@id='thruster_gen_m_combat_01_mk3'][not(production[@method='xenon'])]" silent="true"><production time="8" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="18"/><ware ware="ore" amount="22"/><ware ware="silicon" amount="22"/></primary></production>
   </add>
-  <add sel="/wares/ware[@id='thruster_gen_l_allround_01_mk1'][not(production[@method='xenon'])]"><production time="12" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="32"/><ware ware="ore" amount="48"/><ware ware="silicon" amount="48"/></primary></production>
+  <add sel="/wares/ware[@id='thruster_gen_l_allround_01_mk1'][not(production[@method='xenon'])]" silent="true"><production time="12" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="32"/><ware ware="ore" amount="48"/><ware ware="silicon" amount="48"/></primary></production>
   </add>
 
-  <remove sel="/wares/ware[@id='ship_gen_xs_buildingdrone_01_a']/production[@method='xenon']/@tags"/>
-  <remove sel="/wares/ware[@id='ship_gen_xs_cargodrone_empty_01_a']/production[@method='xenon']/@tags"/>
-  <remove sel="/wares/ware[@id='ship_gen_xs_repairdrone_01_a']/production[@method='xenon']/@tags"/>
-  <remove sel="/wares/ware[@id='shield_xen_l_standard_01_mk1']/production[@method='xenon']/@tags"/>
-  <remove sel="/wares/ware[@id='shield_xen_l_standard_01_mk2']/production[@method='xenon']/@tags"/>
-  <remove sel="/wares/ware[@id='shield_xen_l_standard_02_mk1']/production[@method='xenon']/@tags"/>
-  <remove sel="/wares/ware[@id='shield_xen_l_standard_02_mk2']/production[@method='xenon']/@tags"/>
-  <remove sel="/wares/ware[@id='shield_xen_m_standard_04_mk1']/production[@method='xenon']/@tags"/>
-  <remove sel="/wares/ware[@id='shield_xen_m_virtual_01_mk1']/production[@method='xenon']/@tags"/>
-  <remove sel="/wares/ware[@id='shield_xen_s_virtual_01_mk1']/production[@method='xenon']/@tags"/>
-  <remove sel="/wares/ware[@id='engine_xen_s_virtual_01_mk1']/production[@method='xenon']/@tags"/>
-  <remove sel="/wares/ware[@id='engine_xen_m_virtual_01_mk1']/production[@method='xenon']/@tags"/>
-  <remove sel="/wares/ware[@id='engine_xen_l_allround_01_mk1']/production[@method='xenon']/@tags"/>
-  <remove sel="/wares/ware[@id='engine_xen_m_combat_01_mk1']/production[@method='xenon']/@tags"/>
-  <remove sel="/wares/ware[@id='engine_xen_m_travel_01_mk1']/production[@method='xenon']/@tags"/>
-  <remove sel="/wares/ware[@id='engine_xen_s_combat_01_mk1']/production[@method='xenon']/@tags"/>
-  <remove sel="/wares/ware[@id='engine_xen_xl_allround_01_mk1']/production[@method='xenon']/@tags"/>
-  <remove sel="/wares/ware[@id='turret_xen_l_plasma_01_mk1']/production[@method='xenon']/@tags"/>
-  <remove sel="/wares/ware[@id='turret_xen_m_gatling_01_mk1']/production[@method='xenon']/@tags"/>
-  <remove sel="/wares/ware[@id='turret_xen_m_gatling_02_mk1']/production[@method='xenon']/@tags"/>
-  <remove sel="/wares/ware[@id='weapon_xen_m_beam_01_mk1']/production[@method='xenon']/@tags"/>
-  <remove sel="/wares/ware[@id='weapon_xen_m_laser_02_mk1']/production[@method='xenon']/@tags"/>
-  <remove sel="/wares/ware[@id='weapon_xen_m_mining_02_mk1']/production[@method='xenon']/@tags"/>
-  <remove sel="/wares/ware[@id='weapon_xen_s_gatling_01_mk1']/production[@method='xenon']/@tags"/>
+  <remove sel="/wares/ware[@id='ship_gen_xs_buildingdrone_01_a']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='ship_gen_xs_cargodrone_empty_01_a']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='ship_gen_xs_repairdrone_01_a']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='shield_xen_l_standard_01_mk1']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='shield_xen_l_standard_01_mk2']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='shield_xen_l_standard_02_mk1']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='shield_xen_l_standard_02_mk2']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='shield_xen_m_standard_04_mk1']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='shield_xen_m_virtual_01_mk1']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='shield_xen_s_virtual_01_mk1']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='engine_xen_s_virtual_01_mk1']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='engine_xen_m_virtual_01_mk1']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='engine_xen_l_allround_01_mk1']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='engine_xen_m_combat_01_mk1']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='engine_xen_m_travel_01_mk1']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='engine_xen_s_combat_01_mk1']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='engine_xen_xl_allround_01_mk1']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='turret_xen_l_plasma_01_mk1']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='turret_xen_m_gatling_01_mk1']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='turret_xen_m_gatling_02_mk1']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='weapon_xen_m_beam_01_mk1']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='weapon_xen_m_laser_02_mk1']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='weapon_xen_m_mining_02_mk1']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='weapon_xen_s_gatling_01_mk1']/production[@method='xenon']/@tags" silent="true"/>
   <!-- dropped: generic drone ship_gen_xs_buildingdrone_01_a : no tag change (removing @tags wiped its whole tag set; re-add a guarded replace only if the vanilla ware really has noplayerblueprint) -->
   <!-- dropped: generic drone ship_gen_xs_cargodrone_empty_01_a : no tag change (removing @tags wiped its whole tag set; re-add a guarded replace only if the vanilla ware really has noplayerblueprint) -->
   <!-- dropped: generic drone ship_gen_xs_repairdrone_01_a : no tag change (removing @tags wiped its whole tag set; re-add a guarded replace only if the vanilla ware really has noplayerblueprint) -->
-  <replace sel="/wares/ware[@id='ship_xen_s_fightingdrone_01'][contains(@tags, 'noplayerblueprint')]/@tags">drone equipment</replace>
+  <replace sel="/wares/ware[@id='ship_xen_s_fightingdrone_01'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">drone equipment</replace>
   <!-- shield_xen_l_standard_01_mk1: tags already replaced above -->
   <!-- shield_xen_l_standard_01_mk2: tags already replaced above -->
-  <replace sel="/wares/ware[@id='shield_xen_l_standard_02_mk1'][contains(@tags, 'noplayerblueprint')]/@tags">equipment shield</replace>
-  <replace sel="/wares/ware[@id='shield_xen_l_standard_02_mk2'][contains(@tags, 'noplayerblueprint')]/@tags">equipment shield</replace>
+  <replace sel="/wares/ware[@id='shield_xen_l_standard_02_mk1'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">equipment shield</replace>
+  <replace sel="/wares/ware[@id='shield_xen_l_standard_02_mk2'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">equipment shield</replace>
   <!-- shield_xen_m_standard_01_mk1: tags already replaced above -->
   <!-- shield_xen_m_standard_01_mk2: tags already replaced above -->
   <!-- shield_xen_m_standard_02_mk1: tags already replaced above -->
   <!-- shield_xen_m_standard_02_mk2: tags already replaced above -->
-  <replace sel="/wares/ware[@id='shield_xen_m_standard_04_mk1'][contains(@tags, 'noplayerblueprint')]/@tags">equipment shield</replace>
-  <replace sel="/wares/ware[@id='shield_xen_m_virtual_01_mk1'][contains(@tags, 'noplayerblueprint')]/@tags">equipment shield</replace>
+  <replace sel="/wares/ware[@id='shield_xen_m_standard_04_mk1'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">equipment shield</replace>
+  <replace sel="/wares/ware[@id='shield_xen_m_virtual_01_mk1'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">equipment shield</replace>
   <!-- shield_xen_s_standard_01_mk1: tags already replaced above -->
   <!-- shield_xen_s_standard_01_mk2: tags already replaced above -->
-  <replace sel="/wares/ware[@id='shield_xen_s_virtual_01_mk1'][contains(@tags, 'noplayerblueprint')]/@tags">equipment shield</replace>
+  <replace sel="/wares/ware[@id='shield_xen_s_virtual_01_mk1'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">equipment shield</replace>
   <!-- shield_xen_xl_standard_01_mk1: tags already replaced above -->
-  <replace sel="/wares/ware[@id='weapon_xen_m_beam_01_mk1'][contains(@tags, 'noplayerblueprint')]/@tags">equipment weapon</replace>
+  <replace sel="/wares/ware[@id='weapon_xen_m_beam_01_mk1'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">equipment weapon</replace>
   <!-- weapon_xen_m_laser_01_mk1: tags already replaced above -->
-  <replace sel="/wares/ware[@id='weapon_xen_m_laser_02_mk1'][contains(@tags, 'noplayerblueprint')]/@tags">equipment weapon</replace>
+  <replace sel="/wares/ware[@id='weapon_xen_m_laser_02_mk1'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">equipment weapon</replace>
   <!-- weapon_xen_m_mining_01_mk1: tags already replaced above -->
-  <replace sel="/wares/ware[@id='weapon_xen_m_mining_02_mk1'][contains(@tags, 'noplayerblueprint')]/@tags">equipment weapon</replace>
-  <replace sel="/wares/ware[@id='weapon_xen_s_gatling_01_mk1'][contains(@tags, 'noplayerblueprint')]/@tags">equipment weapon</replace>
+  <replace sel="/wares/ware[@id='weapon_xen_m_mining_02_mk1'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">equipment weapon</replace>
+  <replace sel="/wares/ware[@id='weapon_xen_s_gatling_01_mk1'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">equipment weapon</replace>
   <!-- weapon_xen_s_laser_01_mk1: tags already replaced above -->
   <!-- turret_xen_l_laser_01_mk1: tags already replaced above -->
-  <replace sel="/wares/ware[@id='turret_xen_l_plasma_01_mk1'][contains(@tags, 'noplayerblueprint')]/@tags">equipment turret</replace>
+  <replace sel="/wares/ware[@id='turret_xen_l_plasma_01_mk1'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">equipment turret</replace>
   <!-- turret_xen_m_beam_02_mk1: tags already replaced above -->
-  <replace sel="/wares/ware[@id='turret_xen_m_gatling_01_mk1'][contains(@tags, 'noplayerblueprint')]/@tags">equipment turret</replace>
-  <replace sel="/wares/ware[@id='turret_xen_m_gatling_02_mk1'][contains(@tags, 'noplayerblueprint')]/@tags">equipment turret</replace>
+  <replace sel="/wares/ware[@id='turret_xen_m_gatling_01_mk1'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">equipment turret</replace>
+  <replace sel="/wares/ware[@id='turret_xen_m_gatling_02_mk1'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">equipment turret</replace>
   <!-- turret_xen_m_laser_01_mk1: tags already replaced above -->
   <!-- turret_xen_m_laser_02_mk1: tags already replaced above -->
-  <replace sel="/wares/ware[@id='weapon_xen_s_plasma'][contains(@tags, 'noplayerblueprint')]/@tags">equipment weapon</replace>
-  <add sel="/wares/ware[@id='weapon_xen_s_plasma'][not(production[@method='xenon'])]"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="6"/><ware ware="ore" amount="8"/><ware ware="silicon" amount="8"/></primary></production>
+  <replace sel="/wares/ware[@id='weapon_xen_s_plasma'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">equipment weapon</replace>
+  <add sel="/wares/ware[@id='weapon_xen_s_plasma'][not(production[@method='xenon'])]" silent="true"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="6"/><ware ware="ore" amount="8"/><ware ware="silicon" amount="8"/></primary></production>
   </add>
-  <replace sel="/wares/ware[@id='weapon_xen_light_launcher'][contains(@tags, 'noplayerblueprint')]/@tags">equipment weapon</replace>
-  <add sel="/wares/ware[@id='weapon_xen_light_launcher'][not(production[@method='xenon'])]"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="8"/><ware ware="ore" amount="12"/><ware ware="silicon" amount="12"/></primary></production>
+  <replace sel="/wares/ware[@id='weapon_xen_light_launcher'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">equipment weapon</replace>
+  <add sel="/wares/ware[@id='weapon_xen_light_launcher'][not(production[@method='xenon'])]" silent="true"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="8"/><ware ware="ore" amount="12"/><ware ware="silicon" amount="12"/></primary></production>
   </add>
-  <replace sel="/wares/ware[@id='turret_xen_m_missile'][contains(@tags, 'noplayerblueprint')]/@tags">equipment turret</replace>
-  <add sel="/wares/ware[@id='turret_xen_m_missile'][not(production[@method='xenon'])]"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="18"/><ware ware="ore" amount="24"/><ware ware="silicon" amount="24"/></primary></production>
+  <replace sel="/wares/ware[@id='turret_xen_m_missile'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">equipment turret</replace>
+  <add sel="/wares/ware[@id='turret_xen_m_missile'][not(production[@method='xenon'])]" silent="true"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="18"/><ware ware="ore" amount="24"/><ware ware="silicon" amount="24"/></primary></production>
   </add>
-  <replace sel="/wares/ware[@id='turret_xen_l_cruise'][contains(@tags, 'noplayerblueprint')]/@tags">equipment turret</replace>
-  <add sel="/wares/ware[@id='turret_xen_l_cruise'][not(production[@method='xenon'])]"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="30"/><ware ware="ore" amount="36"/><ware ware="silicon" amount="36"/></primary></production>
+  <replace sel="/wares/ware[@id='turret_xen_l_cruise'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">equipment turret</replace>
+  <add sel="/wares/ware[@id='turret_xen_l_cruise'][not(production[@method='xenon'])]" silent="true"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="30"/><ware ware="ore" amount="36"/><ware ware="silicon" amount="36"/></primary></production>
   </add>
-  <replace sel="/wares/ware[@id='turret_xen_l_obliterator'][contains(@tags, 'noplayerblueprint')]/@tags">equipment turret</replace>
-  <add sel="/wares/ware[@id='turret_xen_l_obliterator'][not(production[@method='xenon'])]"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="40"/><ware ware="ore" amount="50"/><ware ware="silicon" amount="50"/></primary></production>
+  <replace sel="/wares/ware[@id='turret_xen_l_obliterator'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">equipment turret</replace>
+  <add sel="/wares/ware[@id='turret_xen_l_obliterator'][not(production[@method='xenon'])]" silent="true"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="40"/><ware ware="ore" amount="50"/><ware ware="silicon" amount="50"/></primary></production>
   </add>
-  <replace sel="/wares/ware[@id='turret_xen_l_obliterator_inv'][contains(@tags, 'noplayerblueprint')]/@tags">equipment turret</replace>
-  <add sel="/wares/ware[@id='turret_xen_l_obliterator_inv'][not(production[@method='xenon'])]"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="40"/><ware ware="ore" amount="50"/><ware ware="silicon" amount="50"/></primary></production>
+  <replace sel="/wares/ware[@id='turret_xen_l_obliterator_inv'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">equipment turret</replace>
+  <add sel="/wares/ware[@id='turret_xen_l_obliterator_inv'][not(production[@method='xenon'])]" silent="true"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="40"/><ware ware="ore" amount="50"/><ware ware="silicon" amount="50"/></primary></production>
   </add>
-  <replace sel="/wares/ware[@id='turret_xen_l_xppc'][contains(@tags, 'noplayerblueprint')]/@tags">equipment turret</replace>
-  <add sel="/wares/ware[@id='turret_xen_l_xppc'][not(production[@method='xenon'])]"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="40"/><ware ware="ore" amount="50"/><ware ware="silicon" amount="50"/></primary></production>
+  <replace sel="/wares/ware[@id='turret_xen_l_xppc'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">equipment turret</replace>
+  <add sel="/wares/ware[@id='turret_xen_l_xppc'][not(production[@method='xenon'])]" silent="true"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="40"/><ware ware="ore" amount="50"/><ware ware="silicon" amount="50"/></primary></production>
   </add>
 
   <!-- v0.6.1: deployables on the Xenon method, so a Xenon-method wharf can restock them.
        Guarded like every other recipe here: skipped when the ware already has a xenon recipe
        (Research moves the vanilla one onto the xenon method). -->
-  <add sel="/wares/ware[@id='resourceprobe_01'][not(production[@method='xenon'])]"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="10"/><ware ware="ore" amount="2"/><ware ware="silicon" amount="2"/></primary></production>
+  <add sel="/wares/ware[@id='resourceprobe_01'][not(production[@method='xenon'])]" silent="true"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="10"/><ware ware="ore" amount="2"/><ware ware="silicon" amount="2"/></primary></production>
   </add>
-  <add sel="/wares/ware[@id='satellite_mk1'][not(production[@method='xenon'])]"><production time="15" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="20"/><ware ware="ore" amount="4"/><ware ware="silicon" amount="4"/></primary></production>
+  <add sel="/wares/ware[@id='satellite_mk1'][not(production[@method='xenon'])]" silent="true"><production time="15" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="20"/><ware ware="ore" amount="4"/><ware ware="silicon" amount="4"/></primary></production>
   </add>
-  <add sel="/wares/ware[@id='satellite_mk2'][not(production[@method='xenon'])]"><production time="30" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="60"/><ware ware="ore" amount="12"/><ware ware="silicon" amount="12"/></primary></production>
+  <add sel="/wares/ware[@id='satellite_mk2'][not(production[@method='xenon'])]" silent="true"><production time="30" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="60"/><ware ware="ore" amount="12"/><ware ware="silicon" amount="12"/></primary></production>
   </add>
 </diff>

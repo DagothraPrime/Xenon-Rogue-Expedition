@@ -5,9 +5,9 @@
        nez_rogue_xenon_unrestricted = all blueprints, 5M credits, no token
      v0.6.1: SE-T starts with cargo drones; PE-TM, SE-T and H-EB start with resource probes and
      satellites; both starts get the probe/satellite blueprints.
-     EXPERIMENT (unrestricted start only): the player character is character_player_nez_xenon_macro
-     (race="xenon") to test whether the Xenon build method then auto-selects like Terran does.
-     The story start keeps the vanilla character so it stays the known-good start.
+     Both starts use character_player_nez_xenon_macro (race="xenon"): that is what makes the game
+     pick the Xenon build method by itself. Tested on the unrestricted start 2026-12-07.
+     If the character ever misbehaves, swap back to character_player_fight_macro here.
      MD: story cues use module="nez_rogue_xenon_expedition"; md/nez_start_unrestricted.xml covers
      the unrestricted start. -->
 <diff>
@@ -21,7 +21,7 @@
       <location galaxy="xu_ep2_universe_macro" sector="cluster_rem30_sector001_macro">
         <position x="15500" z="6000"/>
       </location>
-      <player macro="character_player_fight_macro" female="false" name="NEZ-0" money="250000">
+      <player macro="character_player_nez_xenon_macro" female="false" name="NEZ-0" money="250000">
         <inventory>
           <ware ware="inv_timewarp" amount="1"/>
           <ware ware="inv_nez_special_research_token" amount="1"/>
