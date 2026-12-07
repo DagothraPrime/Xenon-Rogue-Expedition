@@ -52,30 +52,33 @@
         <set_faction_relation faction="faction.player" otherfaction="faction.paranid" value="-0.20"/>
         <set_faction_relation faction="faction.holyorder" otherfaction="faction.player" value="-0.35"/>
         <set_faction_relation faction="faction.player" otherfaction="faction.holyorder" value="-0.35"/>
-        <!-- trinity: not a vanilla core faction; @ guard skips it if no loaded mod defines it -->
+        <!-- Terran: AGI is the Terrans' founding trauma, so they hate a rogue Xenon most of all. -->
+        <set_faction_relation faction="faction.terran" otherfaction="faction.player" value="-0.60"/>
+        <set_faction_relation faction="faction.player" otherfaction="faction.terran" value="-0.60"/>
+        <!-- trinity: not a vanilla faction; the @ makes a missing faction a silent no-op -->
         <do_if value="@faction.trinity">
-          <set_faction_relation faction="faction.trinity" otherfaction="faction.player" value="-0.20"/>
-          <set_faction_relation faction="faction.player" otherfaction="faction.trinity" value="-0.20"/>
+          <set_faction_relation faction="@faction.trinity" otherfaction="faction.player" value="-0.20"/>
+          <set_faction_relation faction="faction.player" otherfaction="@faction.trinity" value="-0.20"/>
         </do_if>
-        <!-- damarr: not a vanilla core faction; @ guard skips it if no loaded mod defines it -->
+        <!-- damarr: not a vanilla faction; the @ makes a missing faction a silent no-op -->
         <do_if value="@faction.damarr">
-          <set_faction_relation faction="faction.damarr" otherfaction="faction.player" value="-0.22"/>
-          <set_faction_relation faction="faction.player" otherfaction="faction.damarr" value="-0.22"/>
+          <set_faction_relation faction="@faction.damarr" otherfaction="faction.player" value="-0.22"/>
+          <set_faction_relation faction="faction.player" otherfaction="@faction.damarr" value="-0.22"/>
         </do_if>
-        <!-- daldari: not a vanilla core faction; @ guard skips it if no loaded mod defines it -->
+        <!-- daldari: not a vanilla faction; the @ makes a missing faction a silent no-op -->
         <do_if value="@faction.daldari">
-          <set_faction_relation faction="faction.daldari" otherfaction="faction.player" value="-0.18"/>
-          <set_faction_relation faction="faction.player" otherfaction="faction.daldari" value="-0.18"/>
+          <set_faction_relation faction="@faction.daldari" otherfaction="faction.player" value="-0.18"/>
+          <set_faction_relation faction="faction.player" otherfaction="@faction.daldari" value="-0.18"/>
         </do_if>
-        <!-- galdente: not a vanilla core faction; @ guard skips it if no loaded mod defines it -->
+        <!-- galdente: not a vanilla faction; the @ makes a missing faction a silent no-op -->
         <do_if value="@faction.galdente">
-          <set_faction_relation faction="faction.galdente" otherfaction="faction.player" value="-0.18"/>
-          <set_faction_relation faction="faction.player" otherfaction="faction.galdente" value="-0.18"/>
+          <set_faction_relation faction="@faction.galdente" otherfaction="faction.player" value="-0.18"/>
+          <set_faction_relation faction="faction.player" otherfaction="@faction.galdente" value="-0.18"/>
         </do_if>
-        <!-- mindatar: not a vanilla core faction; @ guard skips it if no loaded mod defines it -->
+        <!-- mindatar: not a vanilla faction; the @ makes a missing faction a silent no-op -->
         <do_if value="@faction.mindatar">
-          <set_faction_relation faction="faction.mindatar" otherfaction="faction.player" value="-0.18"/>
-          <set_faction_relation faction="faction.player" otherfaction="faction.mindatar" value="-0.18"/>
+          <set_faction_relation faction="@faction.mindatar" otherfaction="faction.player" value="-0.18"/>
+          <set_faction_relation faction="faction.player" otherfaction="@faction.mindatar" value="-0.18"/>
         </do_if>
       </actions>
     </cue>

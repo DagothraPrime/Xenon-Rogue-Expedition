@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Patch for the CPU ship hull (ship_tfm_xl_carrier_02).  v0.6.2
+     The hull is a BASE GAME asset (assets/units/size_xl/), not a Timelines DLC file, so this diff
+     sits at the same path inside our extension. VRO patches the same file the same way.
+     (v0.6 and v0.6.1 had it under extensions/ego_dlc_timelines/ and the game never loaded it.)
+
+     The vanilla hull already has: con_storage_01, con_dock_xs, con_shipstorage_xs_01/_s_01/_m_01
+     and 18 S bays (con_launchtube_s_01_a .. _r). Our macro uses those directly.
+     This patch adds only what the hull lacks. Every name is prefixed con_nez_ so it cannot collide
+     with vanilla or VRO connections:
+       - 6 exterior clamp points for M ships, 3 per side, forward of the S bays.
+         Orientation copied from the PE-TM clamps, which are known to work.
+         Positions are a first guess (hull is about 1650 m wide): move them if ships clip.
+       - a build module slot and a ship trader slot, both needed for a resupply ship. -->
+<diff>
+  <add sel="/components/component/connections">
+    <connection name="con_nez_dockarea_m_left_01" tags="dockarea ">
+      <offset>
+        <position x="-1000" y="0" z="1400" />
+        <quaternion qx="0.5" qy="-0.5" qz="-0.5" qw="-0.5" />
+      </offset>
+    </connection>
+    <connection name="con_nez_dockarea_m_left_02" tags="dockarea ">
+      <offset>
+        <position x="-1000" y="0" z="900" />
+        <quaternion qx="0.5" qy="-0.5" qz="-0.5" qw="-0.5" />
+      </offset>
+    </connection>
+    <connection name="con_nez_dockarea_m_left_03" tags="dockarea ">
+      <offset>
+        <position x="-1000" y="0" z="400" />
+        <quaternion qx="0.5" qy="-0.5" qz="-0.5" qw="-0.5" />
+      </offset>
+    </connection>
+    <connection name="con_nez_dockarea_m_right_01" tags="dockarea ">
+      <offset>
+        <position x="1000" y="0" z="1400" />
+        <quaternion qx="0.5" qy="0.5" qz="0.5" qw="-0.5" />
+      </offset>
+    </connection>
+    <connection name="con_nez_dockarea_m_right_02" tags="dockarea ">
+      <offset>
+        <position x="1000" y="0" z="900" />
+        <quaternion qx="0.5" qy="0.5" qz="0.5" qw="-0.5" />
+      </offset>
+    </connection>
+    <connection name="con_nez_dockarea_m_right_03" tags="dockarea ">
+      <offset>
+        <position x="1000" y="0" z="400" />
+        <quaternion qx="0.5" qy="0.5" qz="0.5" qw="-0.5" />
+      </offset>
+    </connection>
+    <connection name="con_nez_buildmodule" tags="buildmodule ">
+      <offset>
+        <position x="0" y="857.4" z="-324.1" />
+      </offset>
+    </connection>
+    <connection name="con_nez_shiptradernpc" value="-1" tags="shiptrader ">
+      <offset>
+        <position x="0" y="857.4" z="-354.1" />
+      </offset>
+    </connection>
+  </add>
+</diff>

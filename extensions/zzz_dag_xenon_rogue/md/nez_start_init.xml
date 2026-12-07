@@ -25,7 +25,7 @@
             <cue name="NEZ_Boot_Message_2">
               <delay exact="210s"/>
               <actions>
-                <show_help duration="18s" force="true" custom="'[NEZ] Expedition ping repeat. TM, escorts, and builder should now be live in Xaar''s Belt I.'"/>
+                <show_help duration="18s" force="true" custom="'[NEZ] Expedition ping repeat. TM, escorts, and builder should now be live in the start sector.'"/>
               </actions>
             </cue>
           </cues>
@@ -34,16 +34,17 @@
     </cue>
 
     <!-- Fallback: re-assign CPU defenders if the gamestart commander= attribute does not stick.
-         UNVERIFIED: order id 'AssignCommander'. If the log shows an unknown order, replace the
-         loop body with the subordinate-assignment action listed in md.xsd / scriptproperties. -->
+         v0.6.2: find_ship filters by owner=, not faction=. With faction= the filter was ignored,
+         every D in the galaxy was found, and 116 NPC Xenon D's were told to join the CPU ship
+         (the game refused each one). The 'AssignCommander' order id itself is real. -->
     <cue name="NEZ_Start_Subordinate_Fixup" module="nez_rogue_xenon_expedition">
       <conditions>
         <event_cue_signalled cue="md.Setup.GameStart"/>
       </conditions>
       <delay exact="30s"/>
       <actions>
-        <find_ship name="$cpuship" faction="faction.player" space="player.galaxy" macro="macro.nez_xen_cpu_factory_01_macro"/>
-        <find_ship groupname="$cpudefenders" faction="faction.player" space="player.galaxy" multiple="true" macro="macro.ship_xen_m_fighter_d_macro"/>
+        <find_ship name="$cpuship" owner="faction.player" space="player.galaxy" macro="macro.nez_xen_cpu_factory_01_macro"/>
+        <find_ship groupname="$cpudefenders" owner="faction.player" space="player.galaxy" multiple="true" macro="macro.ship_xen_m_fighter_d_macro"/>
         <do_if value="$cpuship.exists and $cpudefenders.count gt 0">
           <do_all exact="$cpudefenders.count" counter="$i">
             <create_order id="'AssignCommander'" object="$cpudefenders.{$i}" immediate="true">
