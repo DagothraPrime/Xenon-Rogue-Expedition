@@ -28,7 +28,7 @@
         <angular value="0.5" />
       </jerk>
       <explosiondamage value="500" shield="2500" />
-      <storage missile="36" />
+      <storage missile="36" deployable="30" />
       <hull max="13500" />
       <glow engine="1" />
       <secrecy level="2" />

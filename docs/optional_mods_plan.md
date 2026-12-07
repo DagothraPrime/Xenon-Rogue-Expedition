@@ -21,8 +21,11 @@ Goal: one mod list for every playthrough. In a Rogue start, our mod switches off
 
 ## Build method (decision 3)
 - There is one Xenon build method: vanilla `xenon`. The custom `xenonlike` method is gone.
-- Auto-select works like the Terran starts: a production method with `<default race="X"/>` is picked for a player whose character macro has `race="X"`.
-- v1 fallback (approved): give the player a Yaki-race character with the Xenon name and add `<default race="yaki"/>` to the `xenon` method. Test this after HANDOFF test 1, and check it doesn't collide with Research's own patch to that method.
+- v1 follows Research (Robert, 2026-12-07): Research keeps most Xenon wares on the `default` method and we do not fight that. Our own xenon recipes are added only where a ware has none.
+- Since v0.6.1 our `wares.xml` exposes the `xenon` method itself (same replace Research does), so it stays selectable without Research.
+- Auto-select: a production method with `<default race="X"/>` is picked for a player whose character macro has `race="X"`. v0.6.1 adds `<default race="xenon"/>` (guarded) and tests it with a xenon-race player character in the **unrestricted** start only (`libraries/character_macros.xml`).
+- The Yaki fallback is off the table for now: Reemergence already defines a `yaki` method with `<default race="yaki"/>`, so a Yaki-race player would get Reemergence's Yaki method, not Xenon.
+- If the xenon-race player does not auto-select the method, the next step is finding a real "set player build method" hook in `md.xsd` / the UI Lua. `set_object_build_method` from the old notes is unverified and not used.
 - Long term: a real Xenon player character, if the engine allows it (workforce race is an open question).
 
 ## Phase-out order
@@ -39,3 +42,32 @@ Goal: one mod list for every playthrough. In a Rogue start, our mod switches off
 
 ## In-game results
 - 2026-12-06, first load of v0.6 (Robert): no crash to menu or desktop. N fighters docked at the PE-TM (S+M clamp works for S). H-EB accepted the builder role and flew toward the station; build completion not yet observed.
+- 2026-12-07, second session on v0.6 (Robert), story start:
+  - Works: boot notifications fire with no visible errors, miners fill the build storage, H-EB builds (a pier completed), SE-T trades energy cells at the pier.
+  - Station drones wanted Smart Chips and Drone Components until the station was switched to the Xenon method by hand. Cause: the station starts on the `default` method. Fix path: build method auto-select (above).
+  - SE-T had no cargo drones: the gamestart gave it none. Fixed in v0.6.1 (20 cargo drones at start).
+  - Drone transfer into the SE-T never completes, from the H-EB or from the station. Not explained yet. The SE-T's drone wiring (`con_dock_xs`, `con_shipstorage_xs_01`, `storage unit`) matches Reemergence's L ships and our H-EB, which does use drones. The drone wares sitting in the station's cargo are plain cargo, not usable units. Retest after v0.6.1 now that the SE-T owns drones.
+  - SE-T docks inside the pier geometry: it is an M hull classed as `ship_l`, so the pier parks it at L distance measured from a tiny hull. Cosmetic.
+  - "Neither trade partner has cargo drones" at the build storage is vanilla behaviour for an L ship without drones.
+  - No ship had resource probes and none could carry them (no `deployable` capacity). Fixed in v0.6.1.
+  - CPU ship: no cargo hold, no auxiliary orders, M ships cannot dock. The hold, the clamps and the build module all hang off our patch to the Timelines hull, so the leading theory is that the patch does not apply. Needs the debug log or the unpacked hull file to confirm.
+  - Starting station has no L/XL dock and 18 power arrays: it uses the placeholder plan `xen_power_array`, which is not ours and not Reemergence's. Plan: Robert builds the wanted layout in game, saves the construction plan, and we ship that.
+
+## v0.6.1 changes (2026-12-07, untested in game)
+- Gamestarts: SE-T starts with 20 cargo drones and 5 resource probes; PE-TM with 10 probes and 5 satellites; H-EB with 5 of each; CPU ship with 20 cargo and 10 repair drones. Both starts get blueprints `resourceprobe_01`, `satellite_mk1`, `satellite_mk2`.
+- Ship macros: `deployable` capacity on PE-TM (30), SE-T (20), H-EB (40), CPU ship (100). Bogus `<dockingbay allowunits="1"/>` removed from the SE-T.
+- CPU ship is now an auxiliary: `purpose primary="auxiliary"`, `ship type="resupplier"`, `buildmodule_gen_resupplier_macro` on `con_buildmodule_s`, XS drone storage. Pattern copied from Reemergence's Genthus.
+- Dock test built in: two CPU clamps (`front_left_01`, `front_right_01`) use Reemergence's M-only `dockarea_invisible_m_macro`. If M ships dock only there, the dual `dock_m dock_s` tag does not work for M.
+- Hull patch tidied to the form Research uses on its Timelines hull patch.
+- `wares.xml`: exposes the `xenon` method, guarded `<default race="xenon"/>`, guarded xenon recipes for the three deployables, fighting drone tags now match Research (`drone equipment`).
+- Unrestricted start: xenon-race player character (experiment) and its own MD file for identity, relations and HQ cleanup.
+- Removed the dead `dockarea_invisible_m_macro.xml` diff (wrong path, wrong selector, never applied).
+
+## Does this mod change anything in a non-Rogue start with Research loaded?
+Checked 2026-12-07 against Research's `wares.xml`, `characters.xml` and MD.
+- MD: every cue is scoped to our two gamestart ids. Nothing runs in other starts.
+- Ware tags: where we and Research both set tags the values are identical, and the rest of ours are guarded on `noplayerblueprint`, which Research has already removed. Net change: none.
+- Recipes: ours are added only where a ware has no `xenon` recipe. Research's `default` recipes are untouched. Side effect: wares Research moved to `default` also get a `xenon` recipe from us, which only matters to a player who picks the Xenon method.
+- Build method: exposing `xenon` repeats what Research does. `<default race="xenon"/>` only affects a player whose character race is xenon, which only our unrestricted start creates.
+- Global leftovers to keep an eye on: the Timelines CPU hull patch (adds unused connections to the vanilla hull) and `launchtube_xen_s_01_macro.xml` (adds `allowunits` to the Xenon S launch tube, if that diff applies at all). Neither touches Research.
+- Our `remove .../production[@method='xenon']/@tags` lines can log "nothing to remove" errors when Research is loaded. Log noise only.

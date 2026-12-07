@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- libraries/character_macros.xml  (v0.6.1, EXPERIMENT)
+     Player character whose race is "xenon", used only by the unrestricted start.
+     Purpose: test whether the game then auto-selects the Xenon build method, the way a
+     terran-race player gets the Terran method (method/default[@race] in wares.xml).
+     Body is a helmeted Argon marine model as a stand-in; real Xenon characters are a long-term goal.
+     Same macro shape as the player macro in the Xenon Warrior gamestart mod, with race swapped.
+     If this start misbehaves (crew, spacesuit, dialogue), switch the unrestricted start back to
+     character_player_fight_macro in gamestarts.xml; nothing else depends on this file. -->
+<diff>
+  <add sel="/macros">
+    <macro name="character_player_nez_xenon_macro" class="player">
+      <component ref="character_player_argon_male_01" />
+      <properties>
+        <identification name="NEZ-0" race="xenon" faction="player" female="false" />
+        <bonemods>
+          <bonemod type="Legs" exact="1.0">
+            <bones>
+              <bone name="Bip01 Pelvis" />
+            </bones>
+          </bonemod>
+        </bonemods>
+        <spacesuit macro="ship_arg_xs_spacesuit_01_a_macro" />
+        <models>
+          <model type="head" ref="assets/characters/argon/heads/char_arg_m_helmet_marine_01" />
+          <model type="torso" ref="assets/characters/argon/bodies/char_arg_m_body_marine_01" />
+        </models>
+      </properties>
+      <connections>
+        <connection ref="computer">
+          <macro ref="entity_betty_macro" connection="player" />
+        </connection>
+      </connections>
+    </macro>
+  </add>
+</diff>

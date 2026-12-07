@@ -106,6 +106,17 @@
 </add>
 
 
+  <!-- v0.6.1: the ONE Xenon build method is the vanilla "xenon" method.
+       1) Make it player-selectable even when Xenon Ships Research is not loaded. Research does the
+          identical replace, so with Research loaded this line changes nothing.
+       2) Make it the default method for a player whose character race is xenon. This is the same
+          mechanism that gives Terran starts the Terran method. Guarded: skipped if already present.
+          Only the unrestricted start uses a xenon-race player so far (see gamestarts.xml). -->
+  <replace sel="/wares/production/method[@id='xenon']/@tags"> </replace>
+  <add sel="/wares/production/method[@id='xenon'][not(default[@race='xenon'])]">
+    <default race="xenon"/>
+  </add>
+
   <!-- Xenon build method (v0.6): there is ONE Xenon method, the vanilla "xenon" one.
        Each recipe below is added only when the ware has no xenon recipe yet
        ([not(production[@method='xenon'])]), so vanilla, Reemergence or Xenon Ships Research
@@ -442,7 +453,7 @@
   <!-- dropped: generic drone ship_gen_xs_buildingdrone_01_a : no tag change (removing @tags wiped its whole tag set; re-add a guarded replace only if the vanilla ware really has noplayerblueprint) -->
   <!-- dropped: generic drone ship_gen_xs_cargodrone_empty_01_a : no tag change (removing @tags wiped its whole tag set; re-add a guarded replace only if the vanilla ware really has noplayerblueprint) -->
   <!-- dropped: generic drone ship_gen_xs_repairdrone_01_a : no tag change (removing @tags wiped its whole tag set; re-add a guarded replace only if the vanilla ware really has noplayerblueprint) -->
-  <replace sel="/wares/ware[@id='ship_xen_s_fightingdrone_01'][contains(@tags, 'noplayerblueprint')]/@tags">ship</replace>
+  <replace sel="/wares/ware[@id='ship_xen_s_fightingdrone_01'][contains(@tags, 'noplayerblueprint')]/@tags">drone equipment</replace>
   <!-- shield_xen_l_standard_01_mk1: tags already replaced above -->
   <!-- shield_xen_l_standard_01_mk2: tags already replaced above -->
   <replace sel="/wares/ware[@id='shield_xen_l_standard_02_mk1'][contains(@tags, 'noplayerblueprint')]/@tags">equipment shield</replace>
@@ -491,5 +502,15 @@
   </add>
   <replace sel="/wares/ware[@id='turret_xen_l_xppc'][contains(@tags, 'noplayerblueprint')]/@tags">equipment turret</replace>
   <add sel="/wares/ware[@id='turret_xen_l_xppc'][not(production[@method='xenon'])]"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="40"/><ware ware="ore" amount="50"/><ware ware="silicon" amount="50"/></primary></production>
+  </add>
+
+  <!-- v0.6.1: deployables on the Xenon method, so a Xenon-method wharf can restock them.
+       Guarded like every other recipe here: skipped when the ware already has a xenon recipe
+       (Research moves the vanilla one onto the xenon method). -->
+  <add sel="/wares/ware[@id='resourceprobe_01'][not(production[@method='xenon'])]"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="10"/><ware ware="ore" amount="2"/><ware ware="silicon" amount="2"/></primary></production>
+  </add>
+  <add sel="/wares/ware[@id='satellite_mk1'][not(production[@method='xenon'])]"><production time="15" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="20"/><ware ware="ore" amount="4"/><ware ware="silicon" amount="4"/></primary></production>
+  </add>
+  <add sel="/wares/ware[@id='satellite_mk2'][not(production[@method='xenon'])]"><production time="30" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="60"/><ware ware="ore" amount="12"/><ware ware="silicon" amount="12"/></primary></production>
   </add>
 </diff>

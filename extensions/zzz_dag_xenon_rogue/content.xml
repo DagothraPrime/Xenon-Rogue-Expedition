@@ -3,7 +3,7 @@
          name="Rogue Xenon Expedition"
          description="A playable rogue Xenon start: expedition fleet, Xenon ships and Xenon build paths."
          author="DagothraPrime"
-         version="60"
+         version="61"
          date="2026-12-06"
          save="1"
          enabled="1">

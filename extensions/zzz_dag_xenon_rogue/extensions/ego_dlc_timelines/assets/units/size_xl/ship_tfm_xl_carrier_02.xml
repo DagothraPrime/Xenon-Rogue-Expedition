@@ -1,25 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Patch for the Timelines CPU hull (ship_tfm_xl_carrier_02).
-     v0.6: moved under extensions/ego_dlc_timelines/ so it patches the DLC's file
-     (a diff only applies to a file at the same relative path; the old location matched nothing).
-     VERIFY: the hull really lives at extensions/ego_dlc_timelines/assets/units/size_xl/ in the DLC.
-     The traffic <waypoints> block used to sit inside <connections>, which is invalid.
-     It is parked below, commented out, until we know where the hull's waypoints live. -->
+     Lives under extensions/ego_dlc_timelines/ so it patches the DLC's file, the same way
+     Xenon Ships Research patches the Timelines mothership hull.
+     v0.6.1: selector matches the form Research uses, comments moved out of the <add>,
+     zero quaternion on con_dock_xs_01 removed, con_nez_shipstorage_xs_01 added.
+     Adds: con_storage01, 18 clamp dockareas, con_dock_xs_01, 4 S launch tubes,
+           con_nez_shipstorage_xs_01, con_buildmodule_s/m, con_shiptradernpc.
+     STILL UNVERIFIED: that the hull file really sits at
+     extensions/ego_dlc_timelines/assets/units/size_xl/ship_tfm_xl_carrier_02.xml in the DLC.
+     If the CPU ship has no cargo hold in game this patch is not applying; the debug log says why.
+     Long-term fix: ship our own copy of the hull component (as SE-T / PE-TM / H-EB do) instead of
+     patching the DLC. -->
 <diff>
-  <add sel="//components/component/connections">
-    <!-- Phase 3 ghost utility cluster.
-         Intent:
-         - six forward exterior S dock test clamps using the red-circle zone as a visual guide
-         - one conservative rear L/XL transfer berth
-         - retain hybrid storage and auxiliary scaffolding -->
-
-	<connection name="con_storage01" tags="storage ">
+  <add sel="/components/component/connections">
+    <connection name="con_storage01" tags="storage ">
       <offset>
         <position x="0" y="0" z="-120" />
       </offset>
     </connection>
-<!-- Invisible TM Clamps -->
-    <connection name="con_dockingarea_front_left_01" tags="dockarea ">
+<connection name="con_dockingarea_front_left_01" tags="dockarea ">
       <offset>
         <position x="-1000" y="600" z="1500" />
         <quaternion qx="0.5" qy="0.5" qz="0.5" qw="-0.5" />
@@ -127,11 +126,9 @@
         <quaternion qx="0.5" qy="0.5" qz="0.5" qw="-0.5" />
       </offset>
     </connection>
-<!-- Drone Handling -->
-	<connection name="con_dock_xs_01" tags="dock_xs ">
+<connection name="con_dock_xs_01" tags="dock_xs ">
         <offset>
           <position x="0" y="1000" z="500" />
-          <quaternion qx="0" qy="0" qz="0" qw="0" />
         </offset>
 	</connection>
 	<connection name="con_launchtube_s_01_a" tags="launchtube">
@@ -158,8 +155,10 @@
 			<quaternion qx="0.7071068" qy="0" qz="0" qw="-0.7071068"/>
 		</offset>
 	</connection>
-<!-- Carrier Stuff -->
-    <connection name="con_buildmodule_s" tags="buildmodule">
+<connection name="con_nez_shipstorage_xs_01" tags="dockingbay ">
+  <offset><position x="0" y="900" z="500" /></offset>
+</connection>
+<connection name="con_buildmodule_s" tags="buildmodule">
       <offset><position x="-1000" y="600" z="1500" /></offset>
     </connection>
     <connection name="con_buildmodule_m" tags="buildmodule">

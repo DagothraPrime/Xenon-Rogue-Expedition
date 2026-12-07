@@ -4,7 +4,7 @@
      - con_dock_xs restored (slot exists in component, tags dock_xs; vanilla attaches dock_gen_xs_ship_01_macro)
      - con_unit_launcher_01 left empty on purpose (component slot tags="unit", no macro goes there)
      - thruster tags back to "medium": engine slots are medium and the gamestart loads an M thruster
-     - storage unit 36, trademk2 compatible
+     - storage unit 36 + deployable 20, trademk2 compatible
      NOTE: component has NO weapon slot, so this ship cannot mine as built. -->
 <macros>
   <macro name="ship_xen_m_transport_se_01_macro" class="ship_l">
@@ -42,10 +42,10 @@
         <point position="3" value="0.15" />
       </steeringcurve>
       <purpose primary="trade" />
-      <!-- unit = cargo drone carry capacity. 36 is appropriate for a small L freighter. -->
-      <storage unit="36" />
-      <!-- allowunits="1" enables cargo drone use via con_cargotube_01 in component. -->
-      <dockingbay allowunits="1" />
+      <!-- unit = cargo drone capacity; deployable = resource probes / satellites.
+           v0.6.1: removed <dockingbay allowunits="1"/>. That element belongs to dockingbay/launchtube
+           macros, not ship properties, so here it did nothing at best. -->
+      <storage unit="36" deployable="20" />
       <people capacity="4" />
       <physics mass="48.750">
         <inertia pitch="7.35" yaw="7.35" roll="5.90" />
