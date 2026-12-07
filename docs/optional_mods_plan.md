@@ -30,3 +30,12 @@ Goal: one mod list for every playthrough. In a Rogue start, our mod switches off
 2. Move the needed recipes and unlocks into our `wares.xml`.
 3. Test a Rogue start with Research disabled.
 4. Downgrade Research to "compatible, not used".
+
+## Findings from the installed mods (2026-12-06)
+- Ids: `xenonshipsresearch` (folder is `xenonshipresearch`), `lc4hunter_xenon_overhaul`, `lc4hunter_xenon_overhaul_vro`, `reemergence` (v188).
+- Research's `wares.xml` exposes the `xenon` method in the UI (`/wares/production/method[@id='xenon']/@tags` set to a space) and re-points recipes: 37 Xenon wares move to the `default` method, 49 others move to `xenon`. So with Research loaded, most Xenon ships and modules build with the **default** method, and our guarded `xenon` recipes are added alongside. Without Research, only ours exist.
+- This is the main thing to settle for "one Xenon build method": either follow Research (Xenon wares on `default`) or override it back to `xenon` in a Rogue start.
+- Research patches these wares, so the ids exist: `ship_xen_s_fighter_02_a`, `ship_xen_s_heavyfighter_01_a`, `ship_xen_m_corvette_01_a`, `ship_xen_m_corvette_02_a`, `ship_xen_m_miner_solid_01_a`, `ship_xen_xl_destroyer_01_a`, `ship_xen_xl_carrier_01_a`, `turret_xen_l_xppc`, `turret_xen_l_obliterator`. `research_equipment_xenon` and `research_warp_hq_02` are real research wares too.
+
+## In-game results
+- 2026-12-06, first load of v0.6 (Robert): no crash to menu or desktop. N fighters docked at the PE-TM (S+M clamp works for S). H-EB accepted the builder role and flew toward the station; build completion not yet observed.
