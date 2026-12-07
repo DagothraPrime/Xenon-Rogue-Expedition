@@ -577,7 +577,12 @@
        missile_xen_cruise and missile_tomahawk already carry a xenon recipe in VRO. -->
   <add sel="/wares/ware[@id='missile_xen_xn101'][not(production[@method='xenon'])]" silent="true"><production time="1" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="1"/><ware ware="silicon" amount="1"/></primary></production>
   </add>
-  <replace sel="/wares/ware[@id='weapon_gen_s_xentorp'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">equipment turret</replace>
+  <!-- v0.6.8: the torpedo launcher's tags become "equipment weapon" (v0.6.7 kept VRO's
+       "equipment turret"). VRO tags every other weapon-slot item "weapon" and every turret-slot
+       item "turret"; this launcher only ever sits in weapon slots (LX slot 5, Y slots 2 and 3,
+       slot tag "xentorp") and is the one exception. Robert, v0.6.7 test: those two Y slots
+       offered nothing. Not yet confirmed that the tag is the cause. -->
+  <replace sel="/wares/ware[@id='weapon_gen_s_xentorp'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">equipment weapon</replace>
   <add sel="/wares/ware[@id='weapon_gen_s_xentorp'][not(production[@method='xenon'])]" silent="true"><production time="5" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="5"/><ware ware="ore" amount="5"/><ware ware="silicon" amount="5"/></primary></production>
   </add>
   <add sel="/wares/ware[@id='weapon_xen_m_plasmabomb'][not(production[@method='xenon'])]" silent="true"><production time="6" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="65"/><ware ware="ore" amount="11"/></primary></production>

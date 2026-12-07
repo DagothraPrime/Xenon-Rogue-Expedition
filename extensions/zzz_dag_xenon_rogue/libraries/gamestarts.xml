@@ -661,6 +661,10 @@
           <ware ware="missile_xen_xn101"/>
           <ware ware="missile_xen_cruise"/>
           <ware ware="missile_tomahawk"/>
+          <!-- v0.6.8: the torpedo launcher fires missiles tagged "hguided" (VRO: hornet, hammerhead,
+               starburst, tempest, thunderbolt). The tomahawk the LX and Y carry by default is tagged
+               "htorpedo". missile_hornet is the launcher's own default and has a xenon recipe in VRO. -->
+          <ware ware="missile_hornet"/>
           <ware ware="weapon_gen_s_xentorp"/>
           <ware ware="weapon_xen_m_plasmabomb"/>
           <ware ware="shield_xen_m_standard_04_mk1"/>
