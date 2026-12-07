@@ -78,7 +78,7 @@ Goal: one mod list for every playthrough. In a Rogue start, our mod switches off
 ## v0.6.2 changes (2026-12-07, untested in game)
 - CPU hull patch moved to `assets/units/size_xl/ship_tfm_xl_carrier_02.xml` (the base game path). It adds only `con_nez_*` connections: six M clamp points, a build module slot and a ship trader slot. Checked against the real hull file: the selector matches, no name collisions.
 - CPU macro rewired to the hull's real slot names: cargo on `con_storage_01`, drones on `con_dock_xs` + `con_shipstorage_xs_01`, all 18 physical S bays (`con_launchtube_s_01_a` to `_r`) + `con_shipstorage_s_01` exactly like the vanilla CPU macro, six `dockarea_invisible_m_macro` clamps for M ships, `buildmodule_gen_resupplier_macro` on `con_nez_buildmodule`.
-- Docking design (pending Robert's call): S ships use the physical bays, M ships hang on invisible exterior clamps. Clamp positions are a first guess (x 1000 either side, z 1400 / 900 / 400) and need eyes in game.
+- Docking design (decided by Robert, 2026-12-07): S ships use the physical bays, M ships hang on invisible exterior clamps. Clamp positions are a first guess (x 1000 either side, z 1400 / 900 / 400) and need eyes in game.
 - Removed `<resupply />`, `resupply="1"` and `<workforce capacity>` from the CPU macro.
 - MD: boot message 2 text fixed, escort assignment uses `owner="faction.player"`, optional faction lookups use `@faction.x`, Terran relation -0.60 in both starts, stub files `nez_shared.xml` and `nez_helpers.xml` deleted.
 - `wares.xml`: `silent="true"` on the 110 guarded patches, redundant default-race add removed.
