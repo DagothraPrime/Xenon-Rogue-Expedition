@@ -15,11 +15,9 @@
     <entry name="storage_nez_xen_cpu_factory_01_macro" value="extensions\zzz_dag_xenon_rogue\assets\units\size_xl\macros\storage_nez_xen_cpu_factory_01_macro" />
 	<!-- PE-TM ship macro -->
 	<entry name="ship_xen_m_tm_pe_01_macro" 		   value="extensions\zzz_dag_xenon_rogue\assets\units\size_m\macros\ship_xen_m_tm_pe_01_macro" />
-	<!-- SE-T ship and storage macro -->
+	<!-- SE-T ship and storage macro (M class on the vanilla SE hull since v0.6.7) -->
     <entry name="storage_xen_m_transport_01_macro" 	   value="extensions\zzz_dag_xenon_rogue\assets\units\size_m\macros\storage_xen_m_transport_01_macro" />
     <entry name="ship_xen_m_transport_se_01_macro" 	   value="extensions\zzz_dag_xenon_rogue\assets\units\size_m\macros\ship_xen_m_transport_se_01_macro" />
-    <!-- v0.6.4 TEST: M-class twin of the SE-T (unrestricted start only) -->
-    <entry name="ship_xen_m_transport_se_02_macro"     value="extensions\zzz_dag_xenon_rogue\assets\units\size_m\macros\ship_xen_m_transport_se_02_macro" />
 	<!-- H-EB ship macro -->
     <entry name="ship_xen_xl_builder_heb_01_macro" 	   value="extensions\zzz_dag_xenon_rogue\assets\units\size_l\macros\ship_xen_xl_builder_heb_01_macro" />
   </add>

@@ -202,7 +202,7 @@ How that matches what Robert saw at the CPU ship: pushing at the hull is step 2,
 - Robert saved a station layout in game, `XenonTestStation`: Xenon S, M and XL yards, an Argon pier, two dock areas, three storage modules, two solar panels. It is in the root `constructionplans.xml` of his X4 user folder (twice, once as "Xenon Test Station").
 - Log: 15 "Duplicate or reserved gamestart player property id" lines, as before. 13,581 "no path possible" lines come from one VRO Scale Plate patrol ship, not from us.
 
-## v0.6.6 changes (2026-12-07, untested in game)
+## v0.6.6 changes (2026-12-07, tested, see results below)
 - New `libraries/constructionplans.xml`: plan `nez_xenon_test_station`, copied entry for entry from Robert's `XenonTestStation`. Both starting stations use it instead of `xen_power_array`.
   - Every module is a base game macro: `dockarea_xen_m_station_01`, `xenon_small_station_01_base` / `_storage_01` / `_solarpanel_01`, `buildmodule_xen_ships_s` / `_m` / `_xl`, `pier_arg_harbor_01`. Research only patches them (build sets so the player can build them, and the XL yard's builder classes), so the station does not need Research.
   - Research sets the XL yard to build `ship_xl ship_l`. Without Research the yard keeps the base game value, which I have not read (ship_xl only is my inference). If so, the L-class SE-T can only be built with Research loaded; an M-class SE-T would use the M yard.
@@ -212,6 +212,55 @@ How that matches what Robert saw at the CPU ship: pushing at the hull is step 2,
   - M-class SE-T twin: `storage unit="20"` on its macro and 10 cargo drones at start. Question: can an M-class ship hold drones and hand them over while docked? No M ship in the files I could read has unit storage, so this may be refused.
   - More cargo drones for capital transfers: CPU ship 60 (was 20), H-EB 40 (was 10), L-class SE-T 36 (was 20, 36 is its full unit storage). The story start keeps the old numbers. If transfers in the unrestricted start are much faster, drone count is the limit.
 - Open decision for Robert: SE-T as M class (docks, quick transfers, M yard) or L class (parks, slow drone transfers, pier at stations). Reverses decision 5 if M.
+
+## In-game results on v0.6.6 (2026-12-07, Robert, with debug log)
+- Station: spawned from our plan `nez_xenon_test_station`, and it has a Ship Trader. A gamestart station does get its ship traders.
+- M-class SE-T twin: docks and hands drones over without trouble. As an M-class ship it never uses them (it flies to drops itself). Robert's call: the SE-T becomes an M-class ship, the drone launch parts go, a little drone storage stays so it can ferry spares.
+- L-class SE-T in the build menu: no engine and no turret blueprint offered. Not chased, the L version is gone in v0.6.7.
+- Build menu, missing blueprints. Cause found by comparing each ship's default fit with both blueprint lists: the menu flags every part of a ship's default fit that has no blueprint.
+  - VRO puts an internal shield (`ishield_xen_*` on `con_ishield_01`) and flares on every Xenon ship. Neither start granted any.
+  - Thrusters: the M (`ship_xen_s_fighter_02_a`) wants `thruster_gen_s_combat_01_mk3`, the B wants `thruster_gen_m_allround_01_mk3`, the K `thruster_gen_l_allround_01_mk3`. We granted 5 of the 18 generic thrusters (6 in the unrestricted start). There are no Xenon thrusters, so the "plain" ones Robert saw on the S and the SE are correct.
+  - The P's launcher (`weapon_xen_light_launcher`, VRO) fires `missile_xen_xn101`. No missile blueprint was granted.
+  - Consumables granted so far: probe and both satellites. Not granted: flares, mines, nav beacon, laser towers.
+- Ships listed at the wharf without a blueprint, and where they come from:
+  - Base game: H (`ship_xen_l_terraformer_01_a`), M0 (Timelines mothership, ware `ship_xen_xl_mothership_01`).
+  - VRO: LX (`ship_xen_s_fighter_lx`), missile destroyer (`ship_xen_xl_mdestroyer_01_a`, probably the "V").
+  - Reemergence: Y (`ship_xen_m_fighter_y`), IX (`ship_xen_xl_reclaimer`).
+  - Xenon Fleet Overhaul (optional): NX (`ship_xen_s_fighter_lc4_01`), SX (`ship_xen_m_miner_lc4_01`), PX (`ship_xen_m_fighter_lc4_01`), Q (`ship_xen_l_destroyer_lc4_01`), G (`ship_xen_xl_destroyer_gx_01_a` and `_b`), second K (`ship_xen_xl_destroyer_01_b`), second I (`ship_xen_xl_carrier_01_b`).
+  - Research's own tree unlocks N, M, T, F, SE, PE, B, H, K, I and M0. Nothing in any mod unlocks the VRO, Reemergence or Overhaul extras for a player.
+- Log:
+  - New: `The key name "unlockpaintthemes" is not recognized in lookup 'GameStartXML'`, once per start. Our attribute, removed in v0.6.7.
+  - No error for any ware in our blueprint lists. Wares tagged `noplayerblueprint` are granted and usable all the same (the P shows VRO's launcher).
+  - Research's M0 unlock is broken in 8.00: its `wares.xml` patches `ship_xen_xl_mothership_01_a` (no such ware, two "No matching node" errors) and its MD looks up `ware.engine_xen_xl_mothership_01_allround_01_mk1` ("Property lookup failed"; the ware is `engine_xen_xl_mothership_01_allround_mk1`).
+  - Research's patches on all 18 thrusters, flares, the three mines, the nav beacon and both laser towers applied cleanly, so those ware ids exist and each already has a production named `{20206,601}`.
+  - 15 "Duplicate or reserved gamestart player property id" lines, as before.
+- Not reported: whether the extra cargo drones (CPU 60, H-EB 40) made capital transfers faster.
+- Side note from Robert: a droid mod (`z_kosh_droid_habitat`, for Star Wars Interworlds) might help with Xenon crew. First look, see "Xenon crew: what the droid mod shows" below.
+
+## v0.6.7 changes (2026-12-07, untested in game)
+- SE-T is an M-class ship in both starts. Reverses decision 5 (2026-12-06), on Robert's word after the v0.6.6 test.
+  - `ship_xen_m_transport_se_01_macro` is now `class="ship_m"` on the vanilla SE hull `ship_xen_m_miner_solid_01`. The twin macro `_02`, its test ship and our L-class hull copy `ship_xen_m_transport_se_01.xml` are deleted (that copy caused the "@Artists" warnings).
+  - No XS dock and no XS storage wired, so it cannot launch or recover drones. `storage unit="20"` stays; it starts with 10 cargo drones as freight.
+  - Not tested without the XS dock: whether it can still take drones on and hand them over. If not, the two connections go back in (they are listed in the macro's header comment).
+- Blueprints, story start (gamestart list and the research token list in `md/nez_start_research.xml`): the default-fit parts of the ships it already grants. 5 internal shields, `missile_xen_xn101`, `countermeasure_flares_01`. No new ships.
+- Blueprints, unrestricted start:
+  - In `gamestarts.xml`: the other 12 generic thrusters; ships H, LX, Y, missile destroyer, IX; all 11 VRO and Reemergence internal shields; `missile_xen_xn101`, `missile_xen_cruise`, `missile_tomahawk`; `weapon_gen_s_xentorp`, `weapon_xen_m_plasmabomb`; `shield_xen_m_standard_04_mk1`; flares, 3 mines, nav beacon, 2 laser towers.
+  - In `md/nez_start_unrestricted.xml`, cue `NEZ_Unrestricted_Init`: the 8 Overhaul ships, 2 engines, 1 weapon, 1 turret and 4 internal shields, each inside `<do_if value="@ware.x">`, because those wares only exist when the optional mod is loaded. Same form as the `@faction.x` blocks in that file, which work.
+  - Left out: M0. Research's unlock for it is broken (above) and no file I could read has its recipe. Also left out: the CPU ship's `engine_tfm_xl_carrier_02_allround_01_mk1` and `shield_xen_xl_standard_02_mk1`, whose ware ids I could not confirm.
+- `libraries/wares.xml`: for every newly granted ware, a guarded, silent `xenon` recipe; for ships also a guarded drop of `noplayerblueprint`, the player as owner, and removal of a `noplayerbuild` tag on the `xenon` recipe. Mod wares copy their own default amounts, base game wares use the Xenon Start mod's amounts. The Overhaul ships need this: their only recipe is tagged `noplayerbuild`.
+- Both `<gamestart>` elements lose `unlockpaintthemes="0"`.
+- Still open: the capital transfer speed test (60 and 40 cargo drones stay in the unrestricted start), the "Duplicate or reserved" lines, crew.
+
+## Xenon crew: what the droid mod shows (first look, 2026-12-07)
+`z_kosh_droid_habitat` v002 by K.O.S.H., made for Star Wars Interworlds. Data only, no scripts. It is a complete, small example of a custom crew race:
+- `libraries/races.xml`: a race with `tags="workforce"`.
+- `libraries/characters.xml`: three characters (service, marine, pilot) with `<category tags="[crew, service, ..., recruitable]" faction="[..., faction.player]" race="droid"/>`, skills and an owner list.
+- `libraries/charactergroups.xml`: groups `droid.service`, `droid.marine`, `droid.pilot`, each selecting one character macro.
+- `libraries/character_macros.xml`: `class="npc"` macros on the base game skeleton `character_argon_male_01`, with head and torso models from the mod's own files (3 robot bodies, 1 head, own textures).
+- A habitat module with `<workforce race="droid" capacity="1000"/>`.
+- A names page for the race, and a patch of text page 10203 id 0 that lists the race for voices.
+What ties it to Star Wars Interworlds: the factions `hoersh` and `commerceguild`, the icon `race_imperial`, `makerrace="imperial"`. The models themselves do not depend on that mod.
+For us: the structure is exactly what our `nezxenon` race lacks (we have the race and a player macro, no crew characters, which is why crew cannot be hired). The models are K.O.S.H.'s work: use them through an optional dependency on the droid mod or with the author's permission, not by copying them into this repo.
 
 ## Does this mod change anything in a non-Rogue start with Research loaded?
 Checked 2026-12-07 against Research's `wares.xml`, `characters.xml` and MD.
@@ -224,3 +273,5 @@ Checked 2026-12-07 against Research's `wares.xml`, `characters.xml` and MD.
 - v0.6.3 adds a race, `nezxenon`, and makes it a second default race of the xenon method. No character, faction or job uses that race except the player character of our unrestricted start, so other starts never see it. The vanilla xenon race is not changed.
 - Global leftover to keep an eye on: the CPU hull patch now really applies (v0.6.2), in every start. It only adds `con_nez_*` connections that no vanilla or VRO macro references, so the vanilla CPU ship is unchanged. It does not touch Research.
 - Guarded ware patches are `silent="true"` since v0.6.2, so they no longer log "No matching node" when Research got there first.
+- v0.6.7 wares: every new line is guarded. New `xenon` recipes go only on wares without one and copy the ware's own default amounts where a mod defines them; default recipes are untouched. The `noplayerblueprint` drop is guarded on 20 ship wares and 5 equipment wares; in the mod files I read, 11 of those ships (VRO, Reemergence, Overhaul) and all 5 parts carry the tag, the 8 base game ships I could not read. Those ships also list the player as an owner. No start other than ours grants those blueprints, so nothing becomes buildable elsewhere. The Overhaul blueprints are granted by a cue scoped to the unrestricted start.
+- v0.6.7 SE-T: only our own macro, ware and index entries change.

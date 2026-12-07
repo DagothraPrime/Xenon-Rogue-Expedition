@@ -4,7 +4,9 @@
      start got no identity, no relations baseline and no HQ intro cleanup. This file gives the
      unrestricted start the same three things. The action lists are copies of the ones in
      nez_start_init.xml / nez_start_hq.xml / nez_start_relations.xml: change both when you change one.
-     No research token logic here: the unrestricted start has every blueprint from gamestarts.xml. -->
+     No research token logic here: the unrestricted start has every blueprint from gamestarts.xml.
+     v0.6.7: plus the blueprints of the optional Xenon Fleet Overhaul, granted in
+     NEZ_Unrestricted_Init when that mod's wares exist. -->
 <mdscript name="nez_start_unrestricted" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="md.xsd">
   <cues>
 
@@ -16,6 +18,59 @@
         <set_faction_identity faction="faction.player" prefixname="'{20203,1101}'" name="'Rogue Xenon'"/>
         <!-- v0.6.6: the parking lane switch global.$nez_cpu_park_override that v0.6.5 set here is gone.
              The lane beside the CPU ship is now always on, in both starts (aiscripts/move.park.xml). -->
+        <!-- v0.6.7: blueprints of the optional Xenon Fleet Overhaul (and its VRO patch): NX, SX, PX,
+             Q, both G, the second K and I, their engines, weapons and internal shields.
+             They cannot sit in gamestarts.xml, because the wares only exist when that mod is
+             loaded. Same pattern as the faction lookups below: the @ makes a missing ware a
+             silent no-op. Recipes for them: libraries/wares.xml. -->
+        <do_if value="@ware.ship_xen_s_fighter_lc4_01">
+          <add_blueprints wares="@ware.ship_xen_s_fighter_lc4_01"/>
+        </do_if>
+        <do_if value="@ware.ship_xen_m_miner_lc4_01">
+          <add_blueprints wares="@ware.ship_xen_m_miner_lc4_01"/>
+        </do_if>
+        <do_if value="@ware.ship_xen_m_fighter_lc4_01">
+          <add_blueprints wares="@ware.ship_xen_m_fighter_lc4_01"/>
+        </do_if>
+        <do_if value="@ware.ship_xen_l_destroyer_lc4_01">
+          <add_blueprints wares="@ware.ship_xen_l_destroyer_lc4_01"/>
+        </do_if>
+        <do_if value="@ware.ship_xen_xl_destroyer_gx_01_a">
+          <add_blueprints wares="@ware.ship_xen_xl_destroyer_gx_01_a"/>
+        </do_if>
+        <do_if value="@ware.ship_xen_xl_destroyer_gx_01_b">
+          <add_blueprints wares="@ware.ship_xen_xl_destroyer_gx_01_b"/>
+        </do_if>
+        <do_if value="@ware.ship_xen_xl_destroyer_01_b">
+          <add_blueprints wares="@ware.ship_xen_xl_destroyer_01_b"/>
+        </do_if>
+        <do_if value="@ware.ship_xen_xl_carrier_01_b">
+          <add_blueprints wares="@ware.ship_xen_xl_carrier_01_b"/>
+        </do_if>
+        <do_if value="@ware.engine_xen_m_combat_lc4_01_mk1">
+          <add_blueprints wares="@ware.engine_xen_m_combat_lc4_01_mk1"/>
+        </do_if>
+        <do_if value="@ware.engine_xen_l_combat_lc4_01_mk1">
+          <add_blueprints wares="@ware.engine_xen_l_combat_lc4_01_mk1"/>
+        </do_if>
+        <do_if value="@ware.weapon_xen_l_laser_lc4_01_mk1">
+          <add_blueprints wares="@ware.weapon_xen_l_laser_lc4_01_mk1"/>
+        </do_if>
+        <do_if value="@ware.turret_xen_l_beam_lc4_01_mk1">
+          <add_blueprints wares="@ware.turret_xen_l_beam_lc4_01_mk1"/>
+        </do_if>
+        <do_if value="@ware.ishield_xen_s_fighter_lc4">
+          <add_blueprints wares="@ware.ishield_xen_s_fighter_lc4"/>
+        </do_if>
+        <do_if value="@ware.ishield_xen_m_miner_lc4">
+          <add_blueprints wares="@ware.ishield_xen_m_miner_lc4"/>
+        </do_if>
+        <do_if value="@ware.ishield_xen_l_destroyer_lc4">
+          <add_blueprints wares="@ware.ishield_xen_l_destroyer_lc4"/>
+        </do_if>
+        <do_if value="@ware.ishield_xen_xl_destroyer_gx">
+          <add_blueprints wares="@ware.ishield_xen_xl_destroyer_gx"/>
+        </do_if>
         <cancel_cue cue="md.Terraforming.Boso_Intro"/>
         <cancel_cue cue="md.Terraforming.Activate_Immediately"/>
         <cancel_cue cue="md.Terraforming.Wait_For_HQ_Warp"/>
