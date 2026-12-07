@@ -16,7 +16,7 @@
     <t id="201">A Xenon SE hull stripped of its mining gear and rebuilt as an expeditionary freighter with extended cargo-drone support.</t>
     <!-- SE-T, M-class twin (v0.6.4 test) -->
     <t id="210">SE-T Deep Space Transport (M test)</t>
-    <t id="211">Test build of the SE-T as an M-class ship. It carries no cargo drones and docks to move cargo: at the CPU ship and PE-TM clamps and at station M pads.</t>
+    <t id="211">Test build of the SE-T as an M-class ship. It docks to move cargo: at the CPU ship and PE-TM clamps and at station M pads. It has room for 20 drones.</t>
     <!-- PE-TM -->
     <t id="300">PE-TM Expeditionary Escort</t>
     <t id="301">A PE derivative fitted with compact subcraft support capability for expeditionary operations.</t>

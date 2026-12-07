@@ -8,7 +8,12 @@
      cargo while docked.
      Uses the VANILLA SE hull component ship_xen_m_miner_solid_01 (class ship_m) and the same
      connections as the vanilla SE miner macro, with our container storage instead of the ore bay.
-     No cargo drones (M ships do not use them). Numbers copied from the SE-T macro. -->
+     Numbers copied from the SE-T macro.
+     v0.6.5 result (Robert): docks at the CPU ship clamps and moves cargo both ways without trouble,
+     but could not hold or hand over drones, because v0.6.4 gave it no unit storage.
+     v0.6.6 TEST: storage unit="20", so it can carry drones as units. The vanilla SE hull already
+     wires the XS drone dock and XS storage. Whether an M-class ship accepts units is not verified
+     (no M ship in the files I could read has unit storage); if the game refuses, the log says so. -->
 <macros>
   <macro name="ship_xen_m_transport_se_02_macro" class="ship_m">
     <component ref="ship_xen_m_miner_solid_01" />
@@ -45,7 +50,7 @@
         <point position="3" value="0.15" />
       </steeringcurve>
       <purpose primary="trade" />
-      <storage deployable="20" />
+      <storage unit="20" deployable="20" />
       <people capacity="4" />
       <physics mass="48.750">
         <inertia pitch="7.35" yaw="7.35" roll="5.90" />

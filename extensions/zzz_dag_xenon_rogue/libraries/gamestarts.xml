@@ -377,12 +377,15 @@
             <people fillpercent="100"/>
           </ship>
 
-          <!-- headquarters="true" is UNTESTED; construction ref xen_power_array is a placeholder whose source mod is unknown -->
+          <!-- v0.6.6: the station is built from our own plan nez_xenon_test_station
+               (libraries/constructionplans.xml), Robert's in-game layout with Xenon S, M and XL yards,
+               a pier and two dock areas. It replaces the placeholder plan xen_power_array.
+               headquarters="true" was never checked on its own in game. -->
           <station id="nez_expedition_station" macro="station_pla_headquarters_base_01_macro" headquarters="true">
             <location sector="cluster_rem30_sector001_macro">
               <position x="47000" z="0"/>
             </location>
-            <construction ref="xen_power_array"/>
+            <construction ref="nez_xenon_test_station"/>
             <cargo>
               <ware ware="energycells" amount="12000"/>
               <ware ware="ore" amount="2200"/>
@@ -697,7 +700,8 @@
                 <turret macro="turret_xen_m_laser_01_mk1_macro" path="../con_turret_m_01"/>
               </macros>
               <ammunition>
-                <unit macro="ship_gen_xs_cargodrone_empty_01_a_macro" exact="20"/>
+                <!-- v0.6.6 TEST (this start only): 36 cargo drones instead of 20, see the CPU ship below -->
+                <unit macro="ship_gen_xs_cargodrone_empty_01_a_macro" exact="36"/>
                 <ammunition macro="eq_arg_resourceprobe_01_macro" exact="5"/>
               </ammunition>
               <software>
@@ -721,8 +725,11 @@
           </ship>
 
           <!-- v0.6.4 TEST (this start only): M-class twin of the SE-T on the vanilla SE hull.
-               No cargo drones: an M ship docks to move cargo (CPU ship clamps, PE-TM clamps, station
-               M pads). Compare it with the L-class SE-T above, then keep one. -->
+               An M ship docks to move cargo (CPU ship clamps, PE-TM clamps, station M pads).
+               Compare it with the L-class SE-T above, then keep one.
+               v0.6.5 result: docking and cargo transfer at the CPU ship work.
+               v0.6.6 TEST: the macro now has unit storage (20) and the ship starts with 10 cargo
+               drones, to see whether an M-class ship can hold drones and hand them over. -->
           <ship id="nezu_transport_m_test" count="1" macro="ship_xen_m_transport_se_02_macro">
             <location sector="cluster_rem30_sector001_macro">
               <position x="37000" z="8000"/>
@@ -734,6 +741,7 @@
                 <turret macro="turret_xen_m_laser_01_mk1_macro" path="../con_turret_m_01"/>
               </macros>
               <ammunition>
+                <unit macro="ship_gen_xs_cargodrone_empty_01_a_macro" exact="10"/>
                 <ammunition macro="eq_arg_resourceprobe_01_macro" exact="5"/>
               </ammunition>
               <software>
@@ -805,7 +813,9 @@
               </macros>
               <ammunition>
                 <unit macro="ship_gen_xs_buildingdrone_01_a_macro" exact="30"/>
-                <unit macro="ship_gen_xs_cargodrone_empty_01_a_macro" exact="10"/>
+                <!-- v0.6.6 TEST (this start only): 40 cargo drones instead of 10, see the CPU ship below.
+                     Unit storage 96: 30 building + 40 cargo + 10 repair + 10 fighting = 90. -->
+                <unit macro="ship_gen_xs_cargodrone_empty_01_a_macro" exact="40"/>
                 <unit macro="ship_gen_xs_repairdrone_01_a_macro" exact="10"/>
                 <unit macro="ship_xen_s_fightingdrone_01_macro" exact="10"/>
                 <ammunition macro="eq_arg_resourceprobe_01_macro" exact="5"/>
@@ -900,11 +910,12 @@
             <people fillpercent="100"/>
           </ship>
 
+          <!-- v0.6.6: same test station plan as the story start (see the comment there) -->
           <station id="nezu_expedition_station" macro="station_pla_headquarters_base_01_macro" headquarters="true">
             <location sector="cluster_rem30_sector001_macro">
               <position x="47000" z="0"/>
             </location>
-            <construction ref="xen_power_array"/>
+            <construction ref="nez_xenon_test_station"/>
             <cargo>
               <ware ware="energycells" amount="12000"/>
               <ware ware="ore" amount="2200"/>
@@ -955,7 +966,12 @@
                 <turrets macro="turret_xen_m_gatling_02_mk1_macro" group="group_top_right" exact="10"/>
               </groups>
               <ammunition>
-                <unit macro="ship_gen_xs_cargodrone_empty_01_a_macro" exact="20"/>
+                <!-- v0.6.6 TEST (this start only): 60 cargo drones instead of 20 (unit storage 90).
+                     Ship to ship transfers between two capital ships run on cargo drones and were
+                     very slow on v0.6.5. This start raises the drones on the CPU ship (60), the H-EB (40)
+                     and the L-class SE-T (36); the story start keeps the old numbers for comparison.
+                     Whether drone count is the bottleneck is not known yet. -->
+                <unit macro="ship_gen_xs_cargodrone_empty_01_a_macro" exact="60"/>
                 <unit macro="ship_gen_xs_repairdrone_01_a_macro" exact="10"/>
               </ammunition>
               <software>

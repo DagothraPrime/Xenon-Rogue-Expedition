@@ -51,7 +51,7 @@ Goal: one mod list for every playthrough. In a Rogue start, our mod switches off
   - "Neither trade partner has cargo drones" at the build storage is vanilla behaviour for an L ship without drones.
   - No ship had resource probes and none could carry them (no `deployable` capacity). Fixed in v0.6.1.
   - CPU ship: no cargo hold, no auxiliary orders, M ships cannot dock. Cause found on 2026-12-07 (see the v0.6.1 session below): the hull patch sat at the wrong path and never loaded.
-  - Starting station has no L/XL dock and 18 power arrays: it uses the placeholder plan `xen_power_array`, which is not ours and not Reemergence's. Plan: Robert builds the wanted layout in game, saves the construction plan, and we ship that.
+  - Starting station has no L/XL dock and 18 power arrays: it uses the placeholder plan `xen_power_array`, which is not ours and not Reemergence's. Plan: Robert builds the wanted layout in game, saves the construction plan, and we ship that. Done in v0.6.6 (`nez_xenon_test_station`).
 
 ## v0.6.1 changes (2026-12-07, untested in game)
 - Gamestarts: SE-T starts with 20 cargo drones and 5 resource probes; PE-TM with 10 probes and 5 satellites; H-EB with 5 of each; CPU ship with 20 cargo and 10 repair drones. Both starts get blueprints `resourceprobe_01`, `satellite_mk1`, `satellite_mk2`.
@@ -184,16 +184,40 @@ Both positions come from the game engine. The script holds no numbers and prints
 
 How that matches what Robert saw at the CPU ship: pushing at the hull is step 2, sliding through the hull is step 4, and being thrown to open space is what step 5 would do if the parking position lies inside the hull. That last link is inferred, not measured. v0.6.5 measures it.
 
-## v0.6.5 changes (2026-12-07, untested in game)
+## v0.6.5 changes (2026-12-07, tested, see results below)
 - New `aiscripts/move.park.xml`, a diff patch that only acts when the parking target is our CPU ship.
   - Both starts: logs the game's approach position, parking position, rotation, quadrant, the slot's component and both ship sizes. Search the log for `[NEZ parking]`.
   - Unrestricted start only (`global.$nez_cpu_park_override`, set in `md/nez_start_unrestricted.xml`): replaces both positions with a lane beside the hull at z -900, y 0, on the side the ship is already on. Park x = 826 + 250 + size/4, approach x = park x + size/2 + 300. Quadrant forced to left or right so the last leg is a strafe.
 - Not known yet: whether the trade still runs when the ship is not at the game's own parking position, and how the ship leaves (vanilla `move.unpark` not read).
 
+## In-game results on v0.6.5 (2026-12-07, Robert, unrestricted start, with debug log)
+- Parking lane: works. H-EB and L-class SE-T both park beside the CPU ship and the transfer finishes, for cargo and for drones.
+- What the game itself wanted (the `[NEZ parking]` lines):
+  - H-EB (size 1235): approach and parking position both (241, 0, -1) relative to the CPU ship, quadrant left. That is inside the hull (half-width 826 m). The v0.6.3 guess was right.
+  - SE-T L (size 150): approach and parking position both (0, 0, 0), quadrant none. The game found no position at all, which explains why that ship never settled.
+  - Our lane put the H-EB at x -1385 and the SE-T at x -1113, both at y 0, z -900.
+- Capital to capital transfers are still very slow (H-EB slow, SE-T slower). Robert: "ship <> ship works, but I really shouldn't ever do it". The cargo is moved by the game's drone traffic inside `execute_trade`; no script step sets the speed. Not known: whether drone count, the 1.3 to 1.6 km flight from the lane to the CPU ship's one drone dock on top of the hull, or the single drone dock on each ship is the limit.
+- Leaving: both ships move apart in open space after the transfer. Looks odd, harmless. `move.unpark` still not read.
+- M-class SE-T twin: docks at a CPU clamp and moves cargo both ways without trouble. It could not hold or hand over drones (v0.6.4 gave it no unit storage).
+- Robert saved a station layout in game, `XenonTestStation`: Xenon S, M and XL yards, an Argon pier, two dock areas, three storage modules, two solar panels. It is in the root `constructionplans.xml` of his X4 user folder (twice, once as "Xenon Test Station").
+- Log: 15 "Duplicate or reserved gamestart player property id" lines, as before. 13,581 "no path possible" lines come from one VRO Scale Plate patrol ship, not from us.
+
+## v0.6.6 changes (2026-12-07, untested in game)
+- New `libraries/constructionplans.xml`: plan `nez_xenon_test_station`, copied entry for entry from Robert's `XenonTestStation`. Both starting stations use it instead of `xen_power_array`.
+  - Every module is a base game macro: `dockarea_xen_m_station_01`, `xenon_small_station_01_base` / `_storage_01` / `_solarpanel_01`, `buildmodule_xen_ships_s` / `_m` / `_xl`, `pier_arg_harbor_01`. Research only patches them (build sets so the player can build them, and the XL yard's builder classes), so the station does not need Research.
+  - Research sets the XL yard to build `ship_xl ship_l`. Without Research the yard keeps the base game value, which I have not read (ship_xl only is my inference). If so, the L-class SE-T can only be built with Research loaded; an M-class SE-T would use the M yard.
+  - Not known: whether a station spawned by a gamestart gets its ship traders the way a player-built yard does.
+- Parking lane is now always on, in both starts. The switch `global.$nez_cpu_park_override` is gone from `aiscripts/move.park.xml` and `md/nez_start_unrestricted.xml`. The log lines stay.
+- Unrestricted start only, two tests:
+  - M-class SE-T twin: `storage unit="20"` on its macro and 10 cargo drones at start. Question: can an M-class ship hold drones and hand them over while docked? No M ship in the files I could read has unit storage, so this may be refused.
+  - More cargo drones for capital transfers: CPU ship 60 (was 20), H-EB 40 (was 10), L-class SE-T 36 (was 20, 36 is its full unit storage). The story start keeps the old numbers. If transfers in the unrestricted start are much faster, drone count is the limit.
+- Open decision for Robert: SE-T as M class (docks, quick transfers, M yard) or L class (parks, slow drone transfers, pier at stations). Reverses decision 5 if M.
+
 ## Does this mod change anything in a non-Rogue start with Research loaded?
 Checked 2026-12-07 against Research's `wares.xml`, `characters.xml` and MD.
 - MD: every cue is scoped to our two gamestart ids. Nothing runs in other starts.
 - AI scripts (since v0.6.5): the `move.park` patch adds two blocks that run only when the parking target is our CPU ship macro. For any other target the vanilla script is unchanged.
+- Construction plans (since v0.6.6): one new plan id, `nez_xenon_test_station`. Only our two gamestarts reference it. No existing plan or module macro is changed.
 - Ware tags: where we and Research both set tags the values are identical, and the rest of ours are guarded on `noplayerblueprint`, which Research has already removed. Net change: none.
 - Recipes: ours are added only where a ware has no `xenon` recipe. Research's `default` recipes are untouched. Side effect: wares Research moved to `default` also get a `xenon` recipe from us, which only matters to a player who picks the Xenon method.
 - Build method: exposing `xenon` repeats what Research does. We no longer add a default race (vanilla has it). Only a player whose character race is xenon gets the Xenon method by default, and only our two starts create one.
