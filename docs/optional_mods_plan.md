@@ -100,7 +100,7 @@ Goal: one mod list for every playthrough. In a Rogue start, our mod switches off
 - Log, 14 lines, also present in the v0.6.1 log: "Duplicate or reserved gamestart player property id" for all seven ship ids in both starts. Cause unknown. Both starts used the same ids, so v0.6.3 gives the unrestricted start its own.
 - Log noise that is not ours: 121,506 of 698,350 lines from "Player Owned Immortal Property".
 
-## v0.6.3 changes (2026-12-07, untested in game)
+## v0.6.3 changes (2026-12-07, tested, see results below)
 Fixes, both starts:
 - CPU ship gamestart loadout is complete: engine, 4 XL shields, 38 M shields, 64 M turrets, thruster, drones.
 - T scouts: both engine slots filled with the hull's default engine (`engine_xen_s_combat_01_mk1`).
@@ -132,6 +132,37 @@ Starting relations (both starts, set by MD 20 seconds after game start):
 | DeadAir EVE factions | -0.18 to -0.22 | -23 | v0.6 |
 
 Reading the scale: at -10 a faction is hostile and will not trade or let you dock, at -20 it attacks your military ships, at -25 it kills on sight. The pirate factions sit just under hostile on purpose: the roadmap wants a fringe faction to be the first one willing to deal. Kha'ak are left on the game default.
+
+## In-game results on v0.6.3 (2026-12-07, Robert, both starts, with debug log)
+Works:
+- CPU ship flies (both starts). The complete gamestart loadout was the fix.
+- Unrestricted start, `nezxenon` player: Xenon method preselected AND the player can leave the seat.
+- Unrestricted start: H-EB with `engine_xen_l_allround_02_mk1` "looks MUCH better".
+
+Still broken:
+- Story start (race `xenon` player): cannot leave the seat. Expected, it was the control group.
+- Transfers at the CPU ship for L and XL ships. The H-EB (XL) pushes against the hull for about a minute, slides through it, then snaps to a parking spot in open space next to the hull. The SE-T (L class, 132 m M-size hull) bounces around the hull and never settles, so SE-T to CPU transfers could not be tested, and neither could the moved SE-T drone dock.
+- Log: "Duplicate or reserved gamestart player property id" is still printed for all 7 `<property>` ships of BOTH starts, including the `nezu_` ids. Sharing ids between the two starts was therefore not the cause. Open.
+
+What we know about the parking problem, and what we do not:
+- Not our wiring: the vanilla Terran auxiliary keeps its build module and ship trader on the hull spine exactly as our CPU patch does (checked in VRO's copy of `ship_ter_xl_resupplier_01.xml`), so those connections are not parking spots.
+- Other mods are not involved: KUDA AI tweaks only adds debug lines to `move.park` and `order.dock`; VRO and Reemergence ship no parking scripts.
+- The log has no script error for the transfer orders.
+- The CPU hull is a hollow shell around the red core (1,640 m wide, 1,600 m tall, 3,670 m long). Ships already tried to fly through the core when docking on v0.6.2.
+- Unknown: how the game picks the parking spot. That is in the vanilla scripts `aiscripts/order.trade.wareexchange.ship.xml` and `aiscripts/move.park.xml`, which we cannot read from here. Robert to upload them.
+
+## v0.6.4 changes (2026-12-07, untested in game)
+Promoted to both starts:
+- Player character is `character_player_nez_rogue_macro` (race `nezxenon`). The `race="xenon"` macro is removed.
+- H-EB fits `engine_xen_l_allround_02_mk1`. The ware gets a guarded `xenon` recipe like the other engines (vanilla already tags it as equipment; Research moves its recipe to the xenon method), and the story research cue grants its blueprint.
+
+Experiment, unrestricted start only:
+- `nezu_transport_m_test`: an M-class twin of the SE-T (`ship_xen_m_transport_se_02_macro`) on the vanilla SE hull component, with the SE-T's container storage and numbers, and no cargo drones. Reason: every SE-T failure so far is L-ship behaviour (needs a pier at stations, parks alongside other ships, depends on cargo drones docking). An M ship docks instead. To check: it docks at a CPU ship clamp and transfers cargo while docked; it trades at a station without a pier; it collects drops.
+- If the twin behaves, the decision for Robert is whether the SE-T becomes M class (reverses decision 5 of 2026-12-06).
+
+Zero-change tests worth running on the existing ships:
+- Reverse the transfer: select the CPU ship and order IT to transfer with the SE-T or H-EB, so the big ship parks next to the small one.
+- SE-T with H-EB transfer: tests the moved SE-T drone dock without the CPU hull in the way.
 
 ## Does this mod change anything in a non-Rogue start with Research loaded?
 Checked 2026-12-07 against Research's `wares.xml`, `characters.xml` and MD.
