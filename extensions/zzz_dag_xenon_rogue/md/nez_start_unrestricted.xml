@@ -14,9 +14,8 @@
       </conditions>
       <actions>
         <set_faction_identity faction="faction.player" prefixname="'{20203,1101}'" name="'Rogue Xenon'"/>
-        <!-- v0.6.5 TEST: switches on our own parking lane beside the CPU ship (aiscripts/move.park.xml).
-             Only this start sets it, so the story start keeps the game's own parking for comparison. -->
-        <set_value name="global.$nez_cpu_park_override" exact="true"/>
+        <!-- v0.6.6: the parking lane switch global.$nez_cpu_park_override that v0.6.5 set here is gone.
+             The lane beside the CPU ship is now always on, in both starts (aiscripts/move.park.xml). -->
         <cancel_cue cue="md.Terraforming.Boso_Intro"/>
         <cancel_cue cue="md.Terraforming.Activate_Immediately"/>
         <cancel_cue cue="md.Terraforming.Wait_For_HQ_Warp"/>
