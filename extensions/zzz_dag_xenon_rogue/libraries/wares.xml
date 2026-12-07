@@ -118,8 +118,9 @@
        "No matching node" error. -->
   <replace sel="/wares/production/method[@id='xenon']/@tags"> </replace>
 
-  <!-- v0.6.3 TEST: our own player race (libraries/races.xml) also defaults to the Xenon method.
-       Vanilla already has <default race="xenon"/> here; a method can list several default races. -->
+  <!-- Our own player race (libraries/races.xml) also defaults to the Xenon method. Confirmed in
+       game on v0.6.3. Vanilla already has <default race="xenon"/> here; a method can list several
+       default races, and this line changes nothing for any other race. -->
   <add sel="/wares/production/method[@id='xenon']">
     <default race="nezxenon"/>
   </add>
@@ -281,6 +282,12 @@
     <production time="4" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="15"/><ware ware="ore" amount="19"/><ware ware="silicon" amount="19"/></primary></production>
   </add>
   <add sel="/wares/ware[@id='engine_xen_l_allround_01_mk1'][not(production[@method='xenon'])]" silent="true">
+    <production time="8" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="25"/><ware ware="ore" amount="411"/><ware ware="silicon" amount="411"/></primary></production>
+  </add>
+  <!-- v0.6.4: the H-EB now fits the second Xenon L engine model in both starts. Vanilla already
+       tags that ware as equipment and gives it a default recipe; Research moves that recipe to
+       the xenon method. Same guard as the lines around it: add a xenon recipe only if none exists. -->
+  <add sel="/wares/ware[@id='engine_xen_l_allround_02_mk1'][not(production[@method='xenon'])]" silent="true">
     <production time="8" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="25"/><ware ware="ore" amount="411"/><ware ware="silicon" amount="411"/></primary></production>
   </add>
   <add sel="/wares/ware[@id='engine_xen_m_combat_01_mk1'][not(production[@method='xenon'])]" silent="true">
@@ -446,6 +453,7 @@
   <remove sel="/wares/ware[@id='engine_xen_s_virtual_01_mk1']/production[@method='xenon']/@tags" silent="true"/>
   <remove sel="/wares/ware[@id='engine_xen_m_virtual_01_mk1']/production[@method='xenon']/@tags" silent="true"/>
   <remove sel="/wares/ware[@id='engine_xen_l_allround_01_mk1']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='engine_xen_l_allround_02_mk1']/production[@method='xenon']/@tags" silent="true"/>
   <remove sel="/wares/ware[@id='engine_xen_m_combat_01_mk1']/production[@method='xenon']/@tags" silent="true"/>
   <remove sel="/wares/ware[@id='engine_xen_m_travel_01_mk1']/production[@method='xenon']/@tags" silent="true"/>
   <remove sel="/wares/ware[@id='engine_xen_s_combat_01_mk1']/production[@method='xenon']/@tags" silent="true"/>
