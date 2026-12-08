@@ -14,6 +14,12 @@
   the base game value (not read; ship_xl only is my inference), so an L-class hull may need Research.
 
   Format confirmed against Reemergence 1.88-hf8 libraries/constructionplans.xml (diff, add sel="/plans").
+
+  v0.7.1, known gap: the Xenon S and M ship build modules in this plan (entries 6 and 14) cannot
+  build. They have build processors but no docking bay for the hull; NPC Xenon yards use the
+  standard S/M Ship Fabrication (buildmodule_gen_ships_m_dockarea_01_macro) instead. Both starts
+  now grant that module's blueprint, but this plan does not contain it yet: it will be swapped
+  for a plan Robert saves in game once the bay is confirmed to work. See docs/optional_mods_plan.md.
 -->
 <diff>
   <add sel="/plans">

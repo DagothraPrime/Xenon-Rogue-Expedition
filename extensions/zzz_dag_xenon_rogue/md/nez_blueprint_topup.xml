@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- md/nez_blueprint_topup.xml  (v0.7.1)
+     Blueprints a later version adds to the starts never reach a save made before it: the
+     <blueprints> list in gamestarts.xml and the md.Setup.GameStart cues only run for a new game.
+     These two cues run on every load and on a new game, one per start, and hand out what was
+     added since. add_blueprints on a blueprint the player already owns does nothing.
+
+     Form copied from Xenon Ships Research, md/XenShipsResearch.xml (cues CheckXenEquipmentResearch
+     and XenonShipUnlockFinished, which run in Robert's 8.00 game): a root cue with
+     instantiate="true", check_any of event_cue_signalled md.Setup.Start and event_game_loaded,
+     a 1ms delay, then add_blueprints. The module attribute is the one our other start cues use.
+
+     v0.7.1: module_gen_build_dockarea_m_01, the S/M Ship Fabrication. See libraries/wares.xml for
+     why the Xenon S and M fabrication modules of the start station never build anything.
+
+     When a version adds blueprints to gamestarts.xml, add the same wares to BOTH cues here. -->
+<mdscript name="nez_blueprint_topup" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="md.xsd">
+  <cues>
+
+    <cue name="NEZ_Blueprint_Topup_Unrestricted" module="nez_rogue_xenon_unrestricted" instantiate="true">
+      <conditions>
+        <check_any>
+          <event_cue_signalled cue="md.Setup.Start"/>
+          <event_game_loaded/>
+        </check_any>
+      </conditions>
+      <delay exact="1ms"/>
+      <actions>
+        <add_blueprints wares="ware.module_gen_build_dockarea_m_01"/>
+      </actions>
+    </cue>
+
+    <cue name="NEZ_Blueprint_Topup_Story" module="nez_rogue_xenon_expedition" instantiate="true">
+      <conditions>
+        <check_any>
+          <event_cue_signalled cue="md.Setup.Start"/>
+          <event_game_loaded/>
+        </check_any>
+      </conditions>
+      <delay exact="1ms"/>
+      <actions>
+        <add_blueprints wares="ware.module_gen_build_dockarea_m_01"/>
+      </actions>
+    </cue>
+
+  </cues>
+</mdscript>
