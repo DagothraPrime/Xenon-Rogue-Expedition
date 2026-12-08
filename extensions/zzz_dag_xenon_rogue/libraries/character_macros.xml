@@ -35,5 +35,87 @@
         </connection>
       </connections>
     </macro>
+
+    <!-- v0.6.8: Xenon crew bodies.
+         Shape copied from the droid mod's own npc macros (z_kosh_droid_habitat by K.O.S.H.,
+         libraries/character_macros.xml): base game skeleton character_argon_male_01, head and
+         torso meshes from the droid mod. The meshes, textures and materials are NOT in this
+         repo: the refs below point into the droid mod, so it has to be enabled (it is an
+         optional dependency in content.xml). Without it these characters have no body.
+         Differences from the droid mod's macros: race nezxenon, no faction attribute and no
+         voice page. Vanilla 8.00 npc macros read <identification name="@random" race=".."
+         female=".."/> with no faction (only class="player" macros carry faction="player"); the
+         droid mod's faction="droid" is its own addition. Theirs also name voice page 10203,
+         which they patch to list their race. Ours are silent.
+         Do NOT copy the droid mod's meshes or textures into this repo: the repo is public, and
+         the droid mod's own material library carries its author's note that the robot textures
+         come from a purchased model and are not for publishing. Robert chose "in place" on
+         2026-12-07. -->
+    <!-- service crew, also used for managers -->
+    <macro name="character_nez_xen_service_macro" class="npc">
+      <component ref="character_argon_male_01" />
+      <properties>
+        <identification name="@random" race="nezxenon" female="false" />
+        <bonemods>
+          <bonemod type="Legs" exact="1.0">
+            <bones>
+              <bone name="Bip01 Pelvis" />
+            </bones>
+          </bonemod>
+        </bonemods>
+        <models>
+          <model type="head" selection="random">
+            <select index="1" ref="extensions/z_kosh_droid_habitat/assets/characters/kombre/heads/ch_kombre_m_head_punkt_01" />
+          </model>
+          <model type="torso" selection="random">
+            <select index="1" ref="extensions/z_kosh_droid_habitat/assets/characters/kombre/bodies/ch_kombre_m_body_robot_01" />
+          </model>
+        </models>
+      </properties>
+    </macro>
+    <!-- pilots -->
+    <macro name="character_nez_xen_pilot_macro" class="npc">
+      <component ref="character_argon_male_01" />
+      <properties>
+        <identification name="@random" race="nezxenon" female="false" />
+        <bonemods>
+          <bonemod type="Legs" exact="1.0">
+            <bones>
+              <bone name="Bip01 Pelvis" />
+            </bones>
+          </bonemod>
+        </bonemods>
+        <models>
+          <model type="head" selection="random">
+            <select index="1" ref="extensions/z_kosh_droid_habitat/assets/characters/kombre/heads/ch_kombre_m_head_punkt_01" />
+          </model>
+          <model type="torso" selection="random">
+            <select index="1" ref="extensions/z_kosh_droid_habitat/assets/characters/kombre/bodies/ch_kombre_m_body_robot_02" />
+          </model>
+        </models>
+      </properties>
+    </macro>
+    <!-- marines -->
+    <macro name="character_nez_xen_marine_macro" class="npc">
+      <component ref="character_argon_male_01" />
+      <properties>
+        <identification name="@random" race="nezxenon" female="false" />
+        <bonemods>
+          <bonemod type="Legs" exact="1.0">
+            <bones>
+              <bone name="Bip01 Pelvis" />
+            </bones>
+          </bonemod>
+        </bonemods>
+        <models>
+          <model type="head" selection="random">
+            <select index="1" ref="extensions/z_kosh_droid_habitat/assets/characters/kombre/heads/ch_kombre_m_head_punkt_01" />
+          </model>
+          <model type="torso" selection="random">
+            <select index="1" ref="extensions/z_kosh_droid_habitat/assets/characters/kombre/bodies/ch_kombre_m_body_soldier_01" />
+          </model>
+        </models>
+      </properties>
+    </macro>
   </add>
 </diff>

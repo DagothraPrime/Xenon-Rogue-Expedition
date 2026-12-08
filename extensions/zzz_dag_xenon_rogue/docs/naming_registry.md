@@ -6,6 +6,7 @@
 ## Text page IDs
 - 9905001 = NEZ core text (ships, wares, shared systems)
 - 9905002 = NEZ gamestart text
+- 9905003 = names page of the race nezxenon (unit designations, v0.6.8)
 
 ## Gamestart IDs
 - nez_rogue_xenon_expedition (story start)
@@ -18,3 +19,8 @@
 - ship_xen_xl_builder_heb_01_macro (H-EB, ship_xl macro on L hull, deliberate)
 - nez_xen_cpu_factory_01_macro (CPU carrier, auxiliary)
 - dockarea_dag_invisible_ms_macro / dockingbay_dag_invisible_ms_macro
+- Race: nezxenon (workforce race since v0.6.8)
+- Crew characters (v0.6.8): 15 ids copied from the vanilla Argon crew set with argon replaced by nez_xenon, for example service_nez_xenon_random, marine_nez_xenon_random_veteran, fighter_nez_xenon_regular_random, manager_nez_xenon_random, trader_nez_xenon_random
+- Character groups (v0.6.8): nezxenon.service, nezxenon.marine, nezxenon.pilot, nezxenon.manager
+- Crew body macros (v0.6.8): character_nez_xen_service_macro, character_nez_xen_pilot_macro, character_nez_xen_marine_macro (meshes live in the droid mod z_kosh_droid_habitat, optional dependency)
+- Habitat modules (v0.6.8): hab_nez_xen_s_01_macro, hab_nez_xen_m_01_macro, hab_nez_xen_l_01_macro; wares module_nez_xen_hab_s_01, module_nez_xen_hab_m_01, module_nez_xen_hab_l_01

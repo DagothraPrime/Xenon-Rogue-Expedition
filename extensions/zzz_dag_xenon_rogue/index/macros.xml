@@ -20,5 +20,9 @@
     <entry name="ship_xen_m_transport_se_01_macro" 	   value="extensions\zzz_dag_xenon_rogue\assets\units\size_m\macros\ship_xen_m_transport_se_01_macro" />
 	<!-- H-EB ship macro -->
     <entry name="ship_xen_xl_builder_heb_01_macro" 	   value="extensions\zzz_dag_xenon_rogue\assets\units\size_l\macros\ship_xen_xl_builder_heb_01_macro" />
+    <!-- v0.6.8: Protectyon Habitat Nodes (housing for nezxenon workforce) -->
+    <entry name="hab_nez_xen_s_01_macro" value="extensions\zzz_dag_xenon_rogue\assets\structures\habitat\macros\hab_nez_xen_s_01_macro" />
+    <entry name="hab_nez_xen_m_01_macro" value="extensions\zzz_dag_xenon_rogue\assets\structures\habitat\macros\hab_nez_xen_m_01_macro" />
+    <entry name="hab_nez_xen_l_01_macro" value="extensions\zzz_dag_xenon_rogue\assets\structures\habitat\macros\hab_nez_xen_l_01_macro" />
   </add>
 </diff>

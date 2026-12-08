@@ -2,7 +2,8 @@
 <!-- t/0001-L044.xml
      Merged translation file for zzz_dag_xenon_rogue (combined core + start mod).
      page 9905001 = Core assets (ships, wares, shared systems)
-     page 9905002 = Gamestart UI strings -->
+     page 9905002 = Gamestart UI strings
+     page 9905003 = Names of our race (unit designations) -->
 <language id="44">
 
   <page id="9905001" title="New Era Xenon - Core">
@@ -33,6 +34,11 @@
     <!-- Protectyon Habitat Node S (new) -->
     <t id="510">Protectyon Habitat Node S</t>
     <t id="511">A compact machine-body housing lattice repurposed from organic habitation architecture. Consumes raw substrate and power in place of biological necessities. Provides baseline population capacity for Xenon expeditionary operations.</t>
+    <!-- Protectyon Habitat Node M and L (v0.6.8) -->
+    <t id="520">Protectyon Habitat Node M</t>
+    <t id="521">A mid-size machine-body housing lattice repurposed from organic habitation architecture. Consumes raw substrate and power in place of biological necessities.</t>
+    <t id="530">Protectyon Habitat Node L</t>
+    <t id="531">A large machine-body housing lattice repurposed from organic habitation architecture. Consumes raw substrate and power in place of biological necessities.</t>
   </page>
 
   <page id="9905002" title="New Era Xenon - Rogue Start">
@@ -50,6 +56,36 @@
     <!-- Info panel entries (unrestricted start) -->
     <t id="202">Starting Sector: Xaar's Belt I</t>
     <t id="203">All Xenon blueprints, the full expedition fleet and 5M credits. No story gating.</t>
+  </page>
+
+  <!-- Names page of our race nezxenon (libraries/races.xml names="9905003"), v0.6.8.
+       Structure copied from the droid mod's names page 756801: a format line, the two index
+       lines, two name lists that hold digits. Result: unit designations such as NEZ-4821. -->
+  <page id="9905003" title="New Era Xenon - unit designations" descr="0" voice="no">
+    <t id="1">NEZ-$P$P$P$P(Formatting)</t>
+    <t id="2">10(Personal name index)</t>
+    <t id="6">11(Numeral index)</t>
+    <t id="10">10(Names)</t>
+    <t id="11">9(Names)</t>
+    <t id="1000">0</t>
+    <t id="1001">1</t>
+    <t id="1002">2</t>
+    <t id="1003">3</t>
+    <t id="1004">4</t>
+    <t id="1005">5</t>
+    <t id="1006">6</t>
+    <t id="1007">7</t>
+    <t id="1008">8</t>
+    <t id="1009">9</t>
+    <t id="1100">1</t>
+    <t id="1101">2</t>
+    <t id="1102">3</t>
+    <t id="1103">4</t>
+    <t id="1104">5</t>
+    <t id="1105">6</t>
+    <t id="1106">7</t>
+    <t id="1107">8</t>
+    <t id="1108">9</t>
   </page>
 
 </language>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- hab_nez_xen_l_01_macro.xml  (v0.6.8)
+     Protectyon Habitat Node L: housing for workforce of our race nezxenon.
+     Same form as Reemergence's hab_sca_l_01_macro: a habitation macro on the BASE GAME component
+     hab_arg_l_01, with its own workforce race. Hull and capacity are Reemergence's numbers for
+     that size. Build sets factory and headquarters_player are the two Xenon Ships Research adds
+     to the Xenon station modules so the player can build them. -->
+<macros>
+  <macro name="hab_nez_xen_l_01_macro" class="habitation">
+    <component ref="hab_arg_l_01" />
+    <properties>
+      <identification name="{9905001,530}" shortname="{9905001,500}" makerrace="xenon" size="large" description="{9905001,531}" />
+      <build>
+        <sets>
+          <set ref="factory" />
+          <set ref="headquarters_player" />
+        </sets>
+      </build>
+      <explosiondamage value="100000" />
+      <hull max="178582" />
+      <secrecy level="3" />
+      <workforce race="nezxenon" capacity="1000" />
+    </properties>
+  </macro>
+</macros>
