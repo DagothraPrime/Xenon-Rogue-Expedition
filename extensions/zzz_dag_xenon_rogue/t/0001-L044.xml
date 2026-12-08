@@ -15,6 +15,12 @@
     <!-- SE-T -->
     <t id="200">SE-T Deep Space Transport</t>
     <t id="201">A Xenon SE hull stripped of its mining gear and rebuilt as an expeditionary freighter. It docks to move cargo, at the CPU ship and at station pads. It hauls spare drones for the fleet but has no bay to launch its own.</t>
+    <!-- SE-TG salvage tug (v0.7.3) -->
+    <t id="250">SE-TG Salvage Tug</t>
+    <t id="251">A Xenon SE hull with the mining gear torn out and a tow beam bolted where the turret used to be. It drags wrecks home to be eaten. One engine, no weapons, no shame.</t>
+    <!-- NEZ Scrap Reclaimer (v0.7.3) -->
+    <t id="260">NEZ Scrap Reclaimer</t>
+    <t id="261">A scrap recycler rebuilt to Xenon taste. It breaks scrap metal back down into Ore and Silicon, the raw substrate every Xenon hull and module is grown from. Other species make Hull Parts with theirs, which says a lot about other species.</t>
     <!-- PE-TM -->
     <t id="300">PE-TM Expeditionary Escort</t>
     <t id="301">A PE derivative fitted with compact subcraft support capability for expeditionary operations.</t>

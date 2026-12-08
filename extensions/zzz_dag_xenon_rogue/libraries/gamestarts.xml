@@ -590,6 +590,13 @@
           <ware ware="module_nez_xen_hab_s_01"/>
           <ware ware="module_nez_xen_hab_m_01"/>
           <ware ware="module_nez_xen_hab_l_01"/>
+          <!-- v0.7.3 TEST (this start only): salvage. The tug, its tow beam, the base game's
+               Scrap Processor (raw scrap to scrap metal) and our Scrap Reclaimer (scrap metal
+               to Ore and Silicon). Recipes: libraries/wares.xml. -->
+          <ware ware="ship_xen_m_tug_se_01"/>
+          <ware ware="turret_gen_m_scrapbeam_01_mk1"/>
+          <ware ware="module_gen_proc_scrapworks"/>
+          <ware ware="module_nez_xen_prod_scrap_recycler_01"/>
           <!-- Drones -->
           <ware ware="ship_gen_xs_cargodrone_empty_01_a"/>
           <ware ware="ship_gen_xs_buildingdrone_01_a"/>
@@ -934,6 +941,50 @@
                 <skill type="management" value="3"/>
                 <skill type="morale" value="6"/>
                 <skill type="piloting" value="6"/>
+              </skills>
+            </pilot>
+            <people fillpercent="100"/>
+          </ship>
+
+          <!-- v0.7.3 TEST (this start only): one SE-TG salvage tug, so towing can be tried in the
+               first minutes without building anything. Loadout is the SE-T's (same hull, same
+               slot names) with the tow beam in the turret slot, the only part that slot takes.
+               Pilot at 8 / 8: order.salvage.routine asks for skill 40, and its range is the
+               pilot's piloting skill (or the commander's manager) divided by 3.
+               No commander on purpose: which assignment the game gives a tug under a station
+               in a gamestart is not known. Assign it by hand once the yard has a Scrap
+               Processor. -->
+          <ship id="nezu_tug_alpha" count="1" macro="ship_xen_m_tug_se_01_macro">
+            <location sector="cluster_rem30_sector001_macro">
+              <position x="36500" z="9000"/>
+            </location>
+            <loadout>
+              <macros>
+                <engine macro="engine_xen_m_virtual_01_mk1_macro" path="../con_engine_01"/>
+                <shield macro="shield_xen_m_virtual_01_mk1_macro" path="../con_shield_01"/>
+                <turret macro="turret_gen_m_scrapbeam_01_mk1_macro" path="../con_turret_m_01"/>
+              </macros>
+              <software>
+                <software ware="software_flightassistmk1"/>
+                <software ware="software_scannerlongrangemk1"/>
+                <software ware="software_scannerobjectmk1"/>
+                <software ware="software_trademk1"/>
+              </software>
+              <virtualmacros>
+                <thruster macro="thruster_gen_m_allround_01_mk1_macro"/>
+              </virtualmacros>
+              <crew>
+                <crew role="marine" exact="0"/>
+                <crew role="service" exact="4"/>
+              </crew>
+            </loadout>
+            <pilot race="nezxenon">
+              <skills>
+                <skill type="boarding" value="3"/>
+                <skill type="engineering" value="3"/>
+                <skill type="management" value="3"/>
+                <skill type="morale" value="8"/>
+                <skill type="piloting" value="8"/>
               </skills>
             </pilot>
             <people fillpercent="100"/>

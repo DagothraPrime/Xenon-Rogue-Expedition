@@ -18,11 +18,15 @@
 	<!-- SE-T ship and storage macro (M class on the vanilla SE hull since v0.6.7) -->
     <entry name="storage_xen_m_transport_01_macro" 	   value="extensions\zzz_dag_xenon_rogue\assets\units\size_m\macros\storage_xen_m_transport_01_macro" />
     <entry name="ship_xen_m_transport_se_01_macro" 	   value="extensions\zzz_dag_xenon_rogue\assets\units\size_m\macros\ship_xen_m_transport_se_01_macro" />
+    <!-- v0.7.3: SE-TG salvage tug (its hold is the base game's storage_gen_m_tugboat_01_a_macro) -->
+    <entry name="ship_xen_m_tug_se_01_macro" 	   value="extensions\zzz_dag_xenon_rogue\assets\units\size_m\macros\ship_xen_m_tug_se_01_macro" />
 	<!-- H-EB ship macro -->
     <entry name="ship_xen_xl_builder_heb_01_macro" 	   value="extensions\zzz_dag_xenon_rogue\assets\units\size_l\macros\ship_xen_xl_builder_heb_01_macro" />
     <!-- v0.6.8: Protectyon Habitat Nodes (housing for nezxenon workforce) -->
     <entry name="hab_nez_xen_s_01_macro" value="extensions\zzz_dag_xenon_rogue\assets\structures\habitat\macros\hab_nez_xen_s_01_macro" />
     <entry name="hab_nez_xen_m_01_macro" value="extensions\zzz_dag_xenon_rogue\assets\structures\habitat\macros\hab_nez_xen_m_01_macro" />
     <entry name="hab_nez_xen_l_01_macro" value="extensions\zzz_dag_xenon_rogue\assets\structures\habitat\macros\hab_nez_xen_l_01_macro" />
+    <!-- v0.7.3: NEZ Scrap Reclaimer (the base game's Scrap Recycler making Ore and Silicon) -->
+    <entry name="prod_nez_xen_scrap_recycler_01_macro" value="extensions\zzz_dag_xenon_rogue\assets\structures\production\macros\prod_nez_xen_scrap_recycler_01_macro" />
   </add>
 </diff>

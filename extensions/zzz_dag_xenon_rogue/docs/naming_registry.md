@@ -16,6 +16,8 @@
 - inv_nez_special_research_token
 - ship_xen_m_transport_se_01_macro (SE-T, ship_m freighter on the vanilla SE hull since v0.6.7)
 - ship_xen_m_tm_pe_01_macro (PE-TM)
+- ship_xen_m_tug_se_01_macro (SE-TG salvage tug, v0.7.3; hull component ship_xen_m_tug_se_01, ware ship_xen_m_tug_se_01, texts 9905001 ids 250/251)
+- prod_nez_xen_scrap_recycler_01_macro (NEZ Scrap Reclaimer, v0.7.3; ware module_nez_xen_prod_scrap_recycler_01, texts 9905001 ids 260/261)
 - ship_xen_xl_builder_heb_01_macro (H-EB, ship_xl macro on L hull, deliberate)
 - nez_xen_cpu_factory_01_macro (CPU carrier, auxiliary)
 - dockarea_dag_invisible_ms_macro / dockingbay_dag_invisible_ms_macro
