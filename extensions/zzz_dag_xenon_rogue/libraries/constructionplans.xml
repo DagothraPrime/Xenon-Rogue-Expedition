@@ -2,11 +2,18 @@
 <!--
   Construction plans shipped by this mod.
 
-  nez_xenon_test_station (v0.6.6): Robert's in-game plan "XenonTestStation", saved 2026-12-07 and
-  copied entry for entry from his constructionplans.xml. It replaces the placeholder plan
-  xen_power_array as the starting station of both gamestarts.
-  Layout: 2 M/S dock areas, 3 storage modules, 3 base modules, 2 solar panels, Xenon S, M and XL
-  ship build modules and one Argon pier (pier_arg_harbor_01_macro) for L/XL ships.
+  nez_xenon_test_station: Robert's in-game plan "XenonTestStation", copied entry for entry from
+  his constructionplans.xml. It is the starting station of both gamestarts.
+  v0.6.6: first copy (saved 2026-12-07 morning), with the Xenon S, M and XL ship build modules.
+  v0.7.2: second copy (his plan as saved 2026-12-07, 9:33 PM). He removed the Xenon S and M
+  build modules and added the standard S/M Ship Fabrication (buildmodule_gen_ships_m_dockarea_01),
+  the module Xenon S and M ships are really built in. The two Xenon modules have build processors
+  but no docking bay for a hull and never built anything (docs/optional_mods_plan.md).
+  The same 13 modules, in the same order, stand in his save of 10:40 PM.
+
+  Layout: 2 M/S dock areas, 3 storage modules, 3 base modules, 2 solar panels, the Xenon XL ship
+  build module (L and XL hulls), the S/M Ship Fabrication and one Argon pier
+  (pier_arg_harbor_01_macro) for L/XL ships.
 
   Every module macro is BASE GAME. Xenon Ships Research only patches these macros (build sets, and
   the XL yard's builder classes), so the station spawns with or without Research.
@@ -14,16 +21,10 @@
   the base game value (not read; ship_xl only is my inference), so an L-class hull may need Research.
 
   Format confirmed against Reemergence 1.88-hf8 libraries/constructionplans.xml (diff, add sel="/plans").
-
-  v0.7.1, known gap: the Xenon S and M ship build modules in this plan (entries 6 and 14) cannot
-  build. They have build processors but no docking bay for the hull; NPC Xenon yards use the
-  standard S/M Ship Fabrication (buildmodule_gen_ships_m_dockarea_01_macro) instead. Both starts
-  now grant that module's blueprint, but this plan does not contain it yet: it will be swapped
-  for a plan Robert saves in game once the bay is confirmed to work. See docs/optional_mods_plan.md.
 -->
 <diff>
   <add sel="/plans">
-    <plan id="nez_xenon_test_station" name="Xenon Test Station" description="">
+  <plan id="nez_xenon_test_station" name="Xenon Test Station" description="">
       <entry index="1" macro="dockarea_xen_m_station_01_macro">
         <offset>
           <position x="-1670.475" y="0.007812" z="-98.756"/>
@@ -39,14 +40,14 @@
         <predecessor index="2" connection="connectionsnap001"/>
         <offset>
           <position x="-1335.391" y="-94.803" z="2282.304"/>
-          <rotation yaw="179.99998"/>
+          <rotation yaw="179.99992"/>
         </offset>
       </entry>
       <entry index="4" macro="xenon_small_station_01_solarpanel_01_macro" connection="connectionsnap001">
         <predecessor index="3" connection="connectionsnap002"/>
         <offset>
           <position x="-3173.314" y="-170.423" z="1905.422"/>
-          <rotation yaw="89.99999"/>
+          <rotation yaw="89.99995"/>
         </offset>
       </entry>
       <entry index="5" macro="xenon_small_station_01_base_macro" connection="connectionsnap003">
@@ -55,64 +56,57 @@
           <position x="439.076" y="-94.803" z="3135.779"/>
         </offset>
       </entry>
-      <entry index="6" macro="buildmodule_xen_ships_m_macro" connection="connectionsnap001">
-        <predecessor index="5" connection="connectionsnap002"/>
-        <offset>
-          <position x="1276.999" y="29.577" z="3212.661"/>
-          <rotation roll="90"/>
-        </offset>
-      </entry>
-      <entry index="7" macro="xenon_small_station_01_base_macro" connection="connectionsnap001">
+      <entry index="6" macro="xenon_small_station_01_base_macro" connection="connectionsnap001">
         <predecessor index="5" connection="connectionsnap001"/>
         <offset>
           <position x="868.971" y="335.093" z="5097.899"/>
-          <rotation yaw="179.99998" roll="89.99999"/>
+          <rotation yaw="179.99992" roll="89.99995"/>
         </offset>
       </entry>
-      <entry index="8" macro="pier_arg_harbor_01_macro" connection="connectionsnap001">
-        <predecessor index="7" connection="connectionsnap003"/>
+      <entry index="7" macro="pier_arg_harbor_01_macro" connection="connectionsnap001">
+        <predecessor index="6" connection="connectionsnap003"/>
         <offset>
           <position x="956.997" y="1607.999" z="5065.009"/>
-          <rotation yaw="-91.12584" pitch="-1.34137" roll="40.0132"/>
+          <rotation yaw="-91.1258" pitch="-1.34137" roll="40.0132"/>
         </offset>
       </entry>
-      <entry index="9" macro="xenon_small_station_01_storage_01_macro" connection="connectionsnap001">
+      <entry index="8" macro="xenon_small_station_01_storage_01_macro" connection="connectionsnap001">
         <predecessor index="1" connection="connectionsnap002"/>
         <offset>
           <position x="-1670.475" y="0.007778" z="-1098.756"/>
         </offset>
       </entry>
-      <entry index="10" macro="dockarea_xen_m_station_01_macro" connection="connectionsnap001">
-        <predecessor index="9" connection="connectionsnap002"/>
+      <entry index="9" macro="dockarea_xen_m_station_01_macro" connection="connectionsnap001">
+        <predecessor index="8" connection="connectionsnap002"/>
         <offset>
           <position x="-1670.476" y="0.00769" z="-2098.756"/>
         </offset>
       </entry>
-      <entry index="11" macro="xenon_small_station_01_storage_01_macro" connection="connectionsnap001">
-        <predecessor index="10" connection="connectionsnap002"/>
+      <entry index="10" macro="xenon_small_station_01_storage_01_macro" connection="connectionsnap001">
+        <predecessor index="9" connection="connectionsnap002"/>
         <offset>
           <position x="-1670.477" y="0.007568" z="-3098.756"/>
         </offset>
       </entry>
-      <entry index="12" macro="buildmodule_xen_ships_xl_macro" connection="connectionsnap002">
-        <predecessor index="11" connection="connectionsnap002"/>
+      <entry index="11" macro="buildmodule_xen_ships_xl_macro" connection="connectionsnap002">
+        <predecessor index="10" connection="connectionsnap002"/>
         <offset>
           <position x="-1670.478" y="0.007183" z="-5298.756"/>
-          <rotation yaw="90.00002"/>
+          <rotation yaw="90.00001"/>
         </offset>
       </entry>
-      <entry index="13" macro="xenon_small_station_01_solarpanel_01_macro" connection="connectionsnap001">
+      <entry index="12" macro="xenon_small_station_01_solarpanel_01_macro" connection="connectionsnap001">
         <predecessor index="4" connection="connectionsnap002"/>
         <offset>
           <position x="-5573.314" y="-170.423" z="1905.422"/>
           <rotation yaw="90.00001"/>
         </offset>
       </entry>
-      <entry index="14" macro="buildmodule_xen_ships_s_macro" connection="connection01">
-        <predecessor index="13" connection="connectionsnap002"/>
+      <entry index="13" macro="buildmodule_gen_ships_m_dockarea_01_macro" connection="connectionsnap004">
+        <predecessor index="12" connection="connectionsnap002"/>
         <offset>
-          <position x="-6973.314" y="29.577" z="1805.422"/>
-          <rotation roll="-90"/>
+          <position x="-7173.314" y="-170.423" z="2005.423"/>
+          <rotation yaw="90.00002"/>
         </offset>
       </entry>
     </plan>
