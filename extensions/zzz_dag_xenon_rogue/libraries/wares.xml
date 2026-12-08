@@ -966,4 +966,23 @@
        The base game already gives it a Xenon recipe (6620 energy cells, 6952 ore, 4062 silicon),
        tagged noplayerbuild. Clear the tag so a Xenon station pays in Xenon wares. -->
   <remove sel="/wares/ware[@id='module_gen_build_dockarea_m_01']/production[@method='xenon']/@tags" silent="true"/>
+
+  <!-- v0.7.2: Recycle Module of the optional mod "Recycle Ships and Stations" (iforgotmysocks,
+       extension id RecycleShipsAndStations, ware module_recyclemodule_01, read from the mod's
+       own libraries/wares.xml on 2026-12-07). The mod gives it a standard and a Terran recipe,
+       so a Xenon station could only build it from Claytronics and Hull Parts.
+       Its standard recipe (98 Claytronics, 196 Energy Cells, 359 Hull Parts) is exactly the base
+       game's module_arg_def_disc_01, and the base game's own Xenon recipe for that module is
+       196 Energy Cells, 496 Ore, 290 Silicon. Same numbers here; the time is the mod's own 300.
+       Guarded and silent: nothing happens when the mod is not loaded or brings its own Xenon
+       recipe one day. The mod hands out the blueprint itself (its config, on by default). -->
+  <add sel="/wares/ware[@id='module_recyclemodule_01'][not(production[@method='xenon'])]" silent="true">
+    <production time="300" amount="1" method="xenon" name="Xenon">
+      <primary>
+        <ware ware="energycells" amount="196"/>
+        <ware ware="ore" amount="496"/>
+        <ware ware="silicon" amount="290"/>
+      </primary>
+    </production>
+  </add>
 </diff>

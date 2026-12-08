@@ -51,11 +51,11 @@
           <ware ware="module_xen_stor_01"/>
           <ware ware="module_xen_prod_energycells_01"/>
           <ware ware="module_xen_def_base_01"/>
-          <ware ware="module_xen_build_m_01"/>
-          <ware ware="module_xen_build_s_01"/>
           <ware ware="module_xen_build_xl_01"/>
           <!-- v0.7.1: S/M Ship Fabrication, the bay Xenon S and M ships are really built in.
-               module_xen_build_s_01 / _m_01 above have no bay for a hull and never build. -->
+               v0.7.2: module_xen_build_s_01 / _m_01 are no longer granted. They have no bay for
+               a hull and never build; Robert took them off his station (confirmed in game:
+               the standard bay builds, the two Xenon ones never did). -->
           <ware ware="module_gen_build_dockarea_m_01"/>
           <ware ware="ship_gen_xs_cargodrone_empty_01_a"/>
           <ware ware="ship_gen_xs_buildingdrone_01_a"/>
@@ -401,8 +401,9 @@
           </ship>
 
           <!-- v0.6.6: the station is built from our own plan nez_xenon_test_station
-               (libraries/constructionplans.xml), Robert's in-game layout with Xenon S, M and XL yards,
-               a pier and two dock areas. It replaces the placeholder plan xen_power_array.
+               (libraries/constructionplans.xml), Robert's in-game layout: the Xenon XL yard, the
+               standard S/M Ship Fabrication (since v0.7.2, in place of the Xenon S and M build
+               modules, which never built), a pier and two dock areas.
                headquarters="true" was never checked on its own in game. -->
           <station id="nez_expedition_station" macro="station_pla_headquarters_base_01_macro" headquarters="true">
             <location sector="cluster_rem30_sector001_macro">
@@ -522,11 +523,11 @@
           <ware ware="module_xen_stor_01"/>
           <ware ware="module_xen_prod_energycells_01"/>
           <ware ware="module_xen_def_base_01"/>
-          <ware ware="module_xen_build_m_01"/>
-          <ware ware="module_xen_build_s_01"/>
           <ware ware="module_xen_build_xl_01"/>
           <!-- v0.7.1: S/M Ship Fabrication, the bay Xenon S and M ships are really built in.
-               module_xen_build_s_01 / _m_01 above have no bay for a hull and never build. -->
+               v0.7.2: module_xen_build_s_01 / _m_01 are no longer granted. They have no bay for
+               a hull and never build; Robert took them off his station (confirmed in game:
+               the standard bay builds, the two Xenon ones never did). -->
           <ware ware="module_gen_build_dockarea_m_01"/>
           <!-- Argon hab bridge (still useful for logistics) -->
           <ware ware="module_arg_hab_s_01"/>
@@ -946,7 +947,13 @@
                 <thruster macro="thruster_gen_s_combat_01_mk2_macro"/>
               </virtualmacros>
             </loadout>
-            <pilot race="xenon">
+            <!-- v0.7.2, experiment (unrestricted start only): race "nezxenon" instead of "xenon".
+                 race="xenon" gave the three N fighters the base game Xenon computer pilot
+                 (character_xenon_generic_01_macro): no name ("Unknown"), no comm, no body.
+                 Read from Robert's saves of 2026-12-07. With "nezxenon" the pick should fall on
+                 one of our NEZ pilot characters. If these three come out as droids, the other
+                 start ships and the story start get the same attribute. -->
+            <pilot race="nezxenon">
               <skills>
                 <skill type="boarding" value="3"/>
                 <skill type="engineering" value="3"/>

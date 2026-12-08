@@ -18,8 +18,6 @@
             ware.module_xen_stor_01,
             ware.module_xen_prod_energycells_01,
             ware.module_xen_def_base_01,
-            ware.module_xen_build_m_01,
-            ware.module_xen_build_s_01,
             ware.module_xen_build_xl_01,
             ware.module_gen_build_dockarea_m_01,
             ware.module_arg_hab_s_01,
