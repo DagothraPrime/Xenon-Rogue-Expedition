@@ -3,7 +3,7 @@
          name="Rogue Xenon Expedition"
          description="A playable rogue Xenon start: expedition fleet, Xenon ships and Xenon build paths."
          author="DagothraPrime"
-         version="71"
+         version="72"
          date="2026-12-07"
          save="1"
          enabled="1">
@@ -28,4 +28,8 @@
        nothing of it is copied into this mod. Id read from its content.xml on 2026-12-07.
        Without it the mod still loads, but Xenon crew have no body. -->
   <dependency id="z_kosh_droid_habitat" optional="true" name="Droid Habitat"/>
+  <!-- Optional, v0.7.2, load-order only: Recycle Ships and Stations by iforgotmysocks. We add a
+       Xenon recipe to its Recycle Module (libraries/wares.xml), so we must load after it.
+       Id read from its content.xml on 2026-12-07 (folder name: recycleshipsandstations). -->
+  <dependency id="RecycleShipsAndStations" optional="true" name="Recycle Ships And Stations"/>
 </content>

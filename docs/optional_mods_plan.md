@@ -390,6 +390,21 @@ From the v0.7.0 test.
 - Not changed: the "Unknown" captain. Nothing verified to change yet; what decides the captain of a ship built at a player yard is engine behaviour I have not seen. Open questions: is it the zero crew seats, or the yard having no workforce? Test: build a ship that has seats (an H has 16) and look at its captain.
 - To check in game: after loading the old save the build menu of the station offers "S/M Ship Fabrication"; it costs energy cells, ore and silicon; once it stands, the queued T scout (or a new S or M order) builds. Then: what captain an H gets, and whether a NEZ pilot shows a robot in the comm window (call one of the three T scouts).
 
+## In-game results on v0.7.1 (2026-12-07, Robert, first reports)
+- The Xenon people are real: a NEZ service crew member on the PE-TM, promoted to pilot, walks around as a droid, and the three T scout pilots show a droid in the comm window. So the droid mod's meshes load through our macros, on foot and in comm.
+- S/M Ship Fabrication: Robert is setting it up; result owed.
+
+## v0.7.2 changes (2026-12-07, untested in game)
+Robert asked for a Xenon recipe on the Recycle Module so a Xenon station can carry it.
+- The module comes from the mod "Recycle Ships and Stations" by iforgotmysocks (extension id `RecycleShipsAndStations`, folder `recycleshipsandstations`, packed). Ware `module_recyclemodule_01`, macro `recyclemodule_macro`, class `connectionmodule`. The mod defines a standard recipe (98 Claytronics, 196 Energy Cells, 359 Hull Parts) and a Terran one.
+- `libraries/wares.xml`: one guarded silent line adds a Xenon recipe: 196 Energy Cells, 496 Ore, 290 Silicon, time 300. The numbers are the base game's own Xenon recipe for `module_arg_def_disc_01`, whose standard recipe is identical to the Recycle Module's.
+- `content.xml`: optional dependency on `RecycleShipsAndStations`, load order only.
+- No blueprint grant: the mod unlocks the blueprint itself on game start and on load (its config `$unlockRecycleModuleBlueprint`, on by default), and it is in Robert's save.
+- What recycling pays out, read from the mod's `md/recycleship.xml`, not seen in game: it adds up `ware.resources` of the hull and every fitted part, which I take to be each ware's standard recipe. Xenon hulls and Xenon engines, shields and weapons have Xenon wares there (energy cells, ore, silicon). The generic thrusters do not: their standard recipe is Antimatter Converters and Engine Parts, so a little of those will land in the station's storage.
+- The same script lets any station recycle that is a wharf, a shipyard or carries the Recycle Module (`$station.iswharf or $station.isshipyard or $moduleExists`). Robert's station has ship build modules, so it may recycle already; the module is what a station without them needs.
+- The same script can unlock blueprints of recycled ships and parts unless the ware is tagged `noplayerblueprint`. Worth a look for the story start, which has no unlock path for the mod ships yet.
+- To check in game: the Recycle Module shows a price in energy cells, ore and silicon on the Xenon station; after recycling a ship, what lands in storage.
+
 ## Does this mod change anything in a non-Rogue start with Research loaded?
 Checked 2026-12-07 against Research's `wares.xml`, `characters.xml` and MD.
 - MD: every cue is scoped to our two gamestart ids. Nothing runs in other starts.
@@ -413,3 +428,4 @@ Checked 2026-12-07 against Research's `wares.xml`, `characters.xml` and MD.
 - v0.7.0 LX preset: applies in every start (VRO is always loaded). NPC LX ships gain the internal shield of the M fighter (1918 points), like every other VRO Xenon ship has one. This is the one v0.7.0 change that alters NPC ships. To undo it, delete `extensions/vro/assets/units/size_s/macros/ship_xen_s_fighter_lx_macro.xml` from this mod; the player's LX then has an empty internal slot again.
 - v0.7.1 S/M Ship Fabrication recipe: the tag change applies in every start. It matters only on the Xenon build method. Research hands out this very module as its "Xenon Wharf"; a Research player on the Xenon method now pays for it in energy cells, ore and silicon, where the tagged recipe would have sent them to the standard one (Claytronics, Hull Parts). The standard recipe and NPC stations are unchanged.
 - v0.7.1 blueprint top-up cues: scoped to our two starts by the cue's `module` attribute, like every other cue of ours. Other starts never run them.
+- v0.7.2 Recycle Module recipe: applies in every start where that mod is loaded, and only on the Xenon build method. The standard and Terran recipes are untouched. Nothing of Research is patched.
