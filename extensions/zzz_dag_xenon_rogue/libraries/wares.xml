@@ -1090,23 +1090,29 @@
     </production>
   </add>
 
-  <!-- v0.7.3: research a Xenon can pay for, tier 1 of Robert's hybrid plan (2026-12-08):
-       "simple" research is brute-forced with Xenon wares, the rest stays on wares that have to
-       be taken from feral Xenon or from the other races (docs/optional_mods_plan.md,
-       "Research tiers").
-       Teleportation: 2000 Energy Cells, 1000 Ore, 500 Silicon in place of 100 Advanced
-       Electronics and 2000 Energy Cells. About the same price tag at average prices (147k Cr
-       against 133k Cr). Solid wares are legal research inputs: the base game asks for Nividium
-       (range upgrade 2) and every Xenon Ships Research item asks for Ore and Silicon.
-       GLOBAL: a research ware has exactly one recipe (the research menu reads one "resources"
-       list, there is no build method on it), so this is the cost in EVERY start while this mod
-       is loaded. Same form and same reach as Xenon Ships Research's own change to
-       research_warp_hq_02 (its wares.xml, line 14). The three range upgrades are untouched. -->
-  <replace sel="/wares/ware[@id='research_teleportation']/research/primary">
-    <primary>
-      <ware ware="energycells" amount="2000"/>
-      <ware ware="ore" amount="1000"/>
-      <ware ware="silicon" amount="500"/>
-    </primary>
-  </replace>
+  <!-- v0.7.3: NEZ Teleportation, our own research item (Robert's call, 2026-12-08: copies of
+       our own, seen only in the NEZ starts, vanilla research left alone).
+       - Cost: 2000 Energy Cells, 1000 Ore, 500 Silicon. Vanilla Teleportation is 100 Advanced
+         Electronics and 2000 Energy Cells; at average prices that is 147k Cr against 133k Cr.
+         Solid wares are legal research inputs: the base game asks for Nividium, and every
+         Xenon Ships Research item asks for Ore and Silicon.
+       - Same ware form as Xenon Ships Research's own items (research_xen_blueprint_f).
+       - Seen only in our starts: the research menu lists a research ware only once its
+         encyclopedia entry is known, and only md/nez_research.xml makes this one known.
+       - Finishing it completes vanilla research_teleportation by script (md/nez_research.xml),
+         because the teleport itself is wired to the vanilla item.
+       The vanilla item and its cost are NOT changed. (An earlier commit of this version
+       replaced the vanilla cost for every start; that is gone.) -->
+  <add sel="/wares">
+    <ware id="research_nez_teleportation" name="{9905001,800}" description="{9905001,801}" transport="research" volume="1" tags="research" sortorder="101">
+      <price min="1" average="1" max="1"/>
+      <research time="600">
+        <primary>
+          <ware ware="energycells" amount="2000"/>
+          <ware ware="ore" amount="1000"/>
+          <ware ware="silicon" amount="500"/>
+        </primary>
+      </research>
+    </ware>
+  </add>
 </diff>
