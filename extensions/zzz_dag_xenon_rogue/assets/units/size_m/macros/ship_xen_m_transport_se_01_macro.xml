@@ -1,34 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- ship_xen_m_transport_se_01_macro.xml
-     SE-T: M-class freighter on the VANILLA SE miner hull (component ship_xen_m_miner_solid_01).
+     SE-T: M-class freighter on the SE miner hull.
      History: until v0.6.6 this macro was class="ship_l" on our own copy of the hull, so that the
      ship could use cargo drones. Everything that failed on it was L-ship behaviour: it needed a
      pier, parked beside other ships and moved cargo by slow drone traffic. An M-class twin
      (ship_xen_m_transport_se_02_macro) was tested in v0.6.4 to v0.6.6: it docks at the CPU ship
      and PE-TM clamps and at station M pads, moves cargo while docked, and can hold drones and
      hand them over. Robert's call after the v0.6.6 test: the SE-T is an M-class ship.
-     v0.6.7: this macro IS the M version now; the twin and our hull copy are deleted.
+     v0.6.7: this macro IS the M version; the twin and our L-class hull copy were deleted and the
+     macro pointed at the vanilla hull component ship_xen_m_miner_solid_01.
      - An M-class ship never uses cargo drones, so the drone launch and recovery parts are not
        wired: no XS dock on con_dock_xs and no XS storage on con_shipstorage_xs_01.
      - storage unit="20" stays, so it can still carry spare drones for other ships.
-       NOT YET TESTED without the XS dock: v0.6.6 tested holding and handing over drones with the
-       dock wired. If drones can no longer be loaded or handed over, put these two connections
-       back (they are the vanilla SE miner's own):
+       If drones can no longer be loaded or handed over, put these two connections back (they
+       are the vanilla SE miner's own):
          <connection ref="con_dock_xs"><macro ref="dock_gen_xs_ship_01_macro" connection="Connection_component" /></connection>
          <connection ref="con_shipstorage_xs_01"><macro ref="shipstorage_gen_xs_01_macro" connection="object" /></connection>
-     - One M turret, one M shield, one M engine.
-     - v0.6.9 correction: the hull DOES have a weapon slot. Robert's v0.6.8 test: the build menu
-       offers the mining drill there. The ship still cannot mine, because this macro is a
-       freighter (purpose trade, container storage, type freighter). Robert wants the slot gone.
-       It sits on the vanilla hull component that the real SE miner shares, so a diff on that
-       component would disarm the miner too. Removing it for the SE-T alone needs our own copy of
-       the hull (vanilla assets/units/size_m/ship_xen_m_miner_solid_01.xml) without that
-       connection. Open until we have the vanilla file. -->
+     - One M turret, one M shield, one M engine, VRO's internal shield slot.
+     v0.7.0: no more mining gear. Robert's v0.6.8 test: the vanilla hull has a weapon slot and the
+     build menu offered the mining drill in it, on a ship that cannot mine (purpose trade,
+     freighter). The macro now points at our own hull component ship_xen_m_transport_se_01
+     (assets/units/size_m/ship_xen_m_transport_se_01.xml): the vanilla 8.00 SE hull without
+     con_weapon_01. A drill fitted to an SE-T in an older save is dropped on load.
+     The icon changes from the miner's (ship_m_miner_01) to the M freighter icon the base game
+     transporters use (ship_m_trade_01).
+     This macro has no default loadout on purpose: the build menu offers ONLY the preset's parts
+     on a ship that has one (see docs/optional_mods_plan.md, v0.7.0), and without one it offers
+     every part that fits. -->
 <macros>
   <macro name="ship_xen_m_transport_se_01_macro" class="ship_m">
-    <component ref="ship_xen_m_miner_solid_01" />
+    <component ref="ship_xen_m_transport_se_01" />
     <properties>
-      <identification name="{9905001,200}" basename="{9905001,200}" description="{9905001,201}" makerrace="xenon" icon="ship_m_miner_01" />
+      <identification name="{9905001,200}" basename="{9905001,200}" description="{9905001,201}" makerrace="xenon" icon="ship_m_trade_01" />
       <software>
         <software ware="software_dockmk2" compatible="1" />
         <software ware="software_flightassistmk1" default="1" />

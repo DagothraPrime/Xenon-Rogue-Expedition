@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Patch of a file of VRO (extension folder "vro"; required by Reemergence, so always loaded
+     before this mod). The path below our folder mirrors VRO's own path. Reemergence patches VRO
+     ship macros the same way (extensions/reemergence/extensions/vro/assets/units/..., seen in
+     Robert's log).
+
+     v0.7.0: the LX gets its internal shield.
+     Robert's v0.6.8 test: the LX shows an internal shield slot in the build menu, with nothing
+     to put in it.
+     Cause: VRO's LX hull has the slot (con_ishield_01, tagged for ishield_xen_s_fighter_02_a,
+     the M fighter's internal shield), but the LX preset does not name a part for it. On a ship
+     whose macro carries a default loadout the build menu offers ONLY the parts that loadout
+     names (8.00 UI script menu_ship_configuration: menu.checkCompatibility returns
+     menu.defaultLoadoutMacros[macro] when menu.hasDefaultLoadout is set). Owning the blueprint
+     is not enough.
+     Fix: the preset names the part, written the way VRO writes it for the M fighter
+     (ship_xen_s_fighter_02_a_macro, same slot tag, same part).
+     Effect in every start: NPC LX ships carry the internal shield too (1918 points, as on the
+     M). Every other VRO Xenon ship already has one; the LX was the odd one out.
+     NOT YET TESTED in game. -->
+<diff>
+  <add sel="/macros/macro[@name='ship_xen_s_fighter_lx_macro']/properties/loadouts/loadout[@id='default']/macros">
+    <shield macro="ishield_xen_s_fighter_02_a_macro" path="../con_ishield_01" optional="1" />
+  </add>
+</diff>
