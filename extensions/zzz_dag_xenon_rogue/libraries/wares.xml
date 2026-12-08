@@ -871,4 +871,85 @@
       </primary>
     </production>
   </add>
+
+  <!-- v0.6.9: every part a Rogue Xenon player can build needs a Xenon recipe the PLAYER may use.
+       Found in Robert's v0.6.8 save (2026-12-07): an SX and a Y sat in the build queue for half an
+       hour with 91k energy cells, 4k ore and 4k silicon on the station, while the station's build
+       shortage list asked for Engine Parts, Antimatter Converters and other standard wares.
+       Cause: in 8.00 a production tagged noplayerbuild cannot be used by a player-owned builder.
+       - Where a ware has a standard recipe and a tagged Xenon one (all 18 thrusters, flares, mines,
+         satellites, the probe, the nav beacon, laser towers, the base game missiles), the build
+         falls back to the standard recipe.
+       - Where the tagged recipe is the only one (N hull, S laser, M laser, M mining laser), the
+         player has no usable recipe at all. Vanilla 8.00 keeps those on method "default" with the
+         tag, and Research's re-pointing to "default" changes nothing there any more.
+       Until v0.6.8 this file cleared the tag only on some engines, shields, weapons, turrets, three
+       drones and the ship hulls.
+       Scope: these lines unlock the Xenon recipe for a player on the Xenon method in every start.
+       NPC builds and every standard recipe are untouched. Research does the same thing on purpose
+       (it points these recipes at the xenon method), so this cannot break it.
+       How to re-check: merge vanilla wares.xml with the mods' diffs in load order and resolve each
+       blueprint ware as "untagged xenon, else untagged default" (docs/optional_mods_plan.md). -->
+  <!-- N fighter: no line of ours touched it before; it relied on Research for its tags. -->
+  <replace sel="/wares/ware[@id='ship_xen_s_fighter_01_a'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">ship</replace>
+  <add sel="/wares/ware[@id='ship_xen_s_fighter_01_a'][not(owner[@faction='player'])]" silent="true"><owner faction="player"/></add>
+  <add sel="/wares/ware[@id='ship_xen_s_fighter_01_a'][not(production[@method='xenon'])]" silent="true"><production time="7" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="41"/><ware ware="ore" amount="34"/><ware ware="silicon" amount="35"/></primary></production>
+  </add>
+  <!-- The three basic Xenon lasers. Amounts are the vanilla 8.00 amounts of their tagged recipe. -->
+  <add sel="/wares/ware[@id='weapon_xen_s_laser_01_mk1'][not(production[@method='xenon'])]" silent="true"><production time="4" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="5"/><ware ware="ore" amount="2"/></primary></production>
+  </add>
+  <add sel="/wares/ware[@id='weapon_xen_m_laser_01_mk1'][not(production[@method='xenon'])]" silent="true"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="10"/><ware ware="ore" amount="30"/><ware ware="silicon" amount="30"/></primary></production>
+  </add>
+  <add sel="/wares/ware[@id='weapon_xen_m_mining_01_mk1'][not(production[@method='xenon'])]" silent="true"><production time="10" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="10"/><ware ware="ore" amount="30"/><ware ware="silicon" amount="30"/></primary></production>
+  </add>
+  <!-- Xenon recipes that exist already but carry the tag: clear it, one ware per line. -->
+  <remove sel="/wares/ware[@id='thruster_gen_l_allround_01_mk1']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='thruster_gen_l_allround_01_mk2']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='thruster_gen_l_allround_01_mk3']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='thruster_gen_m_allround_01_mk1']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='thruster_gen_m_allround_01_mk2']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='thruster_gen_m_allround_01_mk3']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='thruster_gen_m_combat_01_mk1']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='thruster_gen_m_combat_01_mk2']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='thruster_gen_m_combat_01_mk3']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='thruster_gen_s_allround_01_mk1']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='thruster_gen_s_allround_01_mk2']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='thruster_gen_s_allround_01_mk3']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='thruster_gen_s_combat_01_mk1']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='thruster_gen_s_combat_01_mk2']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='thruster_gen_s_combat_01_mk3']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='thruster_gen_xl_allround_01_mk1']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='thruster_gen_xl_allround_01_mk2']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='thruster_gen_xl_allround_01_mk3']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='countermeasure_flares_01']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='missile_cluster_heavy_mk1']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='missile_cluster_light_mk1']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='missile_dumbfire_heavy_mk1']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='missile_dumbfire_heavy_mk2']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='missile_dumbfire_light_mk1']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='missile_dumbfire_light_mk2']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='missile_emp_mk1']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='missile_guided_heavy_mk1']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='missile_guided_light_mk1']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='missile_heatseeker_heavy_mk1']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='missile_heatseeker_light_mk1']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='missile_smart_heavy_mk1']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='missile_smart_light_mk1']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='missile_swarm_heavy_mk1']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='missile_swarm_light_mk1']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='missile_torpedo_heavy_mk1']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='missile_torpedo_light_mk1']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='weapon_gen_mine_01']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='weapon_gen_mine_02']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='weapon_gen_mine_03']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='satellite_mk1']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='satellite_mk2']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='resourceprobe_01']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='waypointmarker_01']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='ship_gen_s_lasertower_01_a']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='ship_gen_s_miningdrone_liquid_01_a']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='ship_gen_s_miningdrone_solid_01_a']/production[@method='xenon']/@tags" silent="true"/>
+  <remove sel="/wares/ware[@id='ship_gen_xs_lasertower_01_a']/production[@method='xenon']/@tags" silent="true"/>
+  <!-- VRO's Xenon defence drone: its only recipe is a tagged xenon one unless Research is loaded. -->
+  <remove sel="/wares/ware[@id='ship_xen_s_fightingdrone_01']/production[@method='xenon']/@tags" silent="true"/>
 </diff>

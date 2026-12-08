@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Patch of a file of the optional Xenon Fleet Overhaul (extension id lc4hunter_xenon_overhaul).
+     It only loads when that mod is installed.
+
+     v0.7.0: the Q's six engines become one engine group.
+     Robert's v0.6.8 test: the build menu has no engine entry for the Q at all, so a Q ordered by
+     the player would be built without engines.
+     Cause: the Overhaul's Q hull lists its six engine connections without a group attribute. The
+     game says so on every load:
+       'ship_xen_l_destroyer_lc4_01' has ungrouped engine connection 'con_engine_l_engine_05'! @Artists
+     For a capital ship (macro class ship_l or ship_xl) the build menu has no plain "Engines"
+     entry, only "Engine Groups", and that list is filled from the hull's named groups (8.00 UI
+     script menu_ship_configuration: leftBar entries with iscapship, menu.setupGroupData). No
+     group, no entry. NPC Q ships never noticed: their preset names each engine by connection.
+     Fix: each engine connection is replaced by itself plus group="group_engines". That is how
+     the base game's own Xenon L hull (the H, ship_xen_l_terraformer_01) carries its six engines,
+     and the Overhaul's G does the same with a group per engine while its preset still names the
+     engines by connection, exactly as the Q's preset does. Names, tags, positions and rotations
+     are the Overhaul's, unchanged.
+     Form: whole-connection replace, the way VRO patches hull connections
+     (extensions/ego_dlc_split/assets/units/size_l/ship_spl_l_destroyer_01.xml in VRO).
+     Effect in every start: none for NPC Q ships beyond the log error going away.
+     NOT YET TESTED in game. -->
+<diff>
+  <replace sel="/components/component[@name='ship_xen_l_destroyer_lc4_01']/connections/connection[@name='con_engine_l_engine_01']">
+    <connection name="con_engine_l_engine_01" group="group_engines" tags="engine large standard">
+      <offset>
+        <position x="-205.02880000000002" y="-11.2573" z="-62.5754"/>
+        <quaternion qw="-0.7071068967259818" qx="-0.0" qy="0.0" qz="-0.7071066656470943"/>
+      </offset>
+    </connection>
+  </replace>
+  <replace sel="/components/component[@name='ship_xen_l_destroyer_lc4_01']/connections/connection[@name='con_engine_l_engine_02']">
+    <connection name="con_engine_l_engine_02" group="group_engines" tags="engine large standard">
+      <offset>
+        <position x="205.02880000000002" y="-11.2573" z="-62.5754"/>
+        <quaternion qw="-0.7071068967259818" qx="-0.0" qy="0.0" qz="0.7071066656470943"/>
+      </offset>
+    </connection>
+  </replace>
+  <replace sel="/components/component[@name='ship_xen_l_destroyer_lc4_01']/connections/connection[@name='con_engine_l_engine_03']">
+    <connection name="con_engine_l_engine_03" group="group_engines" tags="engine large standard">
+      <offset>
+        <position x="-60.5206" y="88.0694" z="-373.0498"/>
+        <quaternion qw="-0.7071068967259818" qx="-0.0" qy="0.0" qz="-0.7071066656470943"/>
+      </offset>
+    </connection>
+  </replace>
+  <replace sel="/components/component[@name='ship_xen_l_destroyer_lc4_01']/connections/connection[@name='con_engine_l_engine_04']">
+    <connection name="con_engine_l_engine_04" group="group_engines" tags="engine large standard">
+      <offset>
+        <position x="60.5206" y="88.0694" z="-373.0498"/>
+        <quaternion qw="-0.7071068967259818" qx="-0.0" qy="0.0" qz="0.7071066656470943"/>
+      </offset>
+    </connection>
+  </replace>
+  <replace sel="/components/component[@name='ship_xen_l_destroyer_lc4_01']/connections/connection[@name='con_engine_l_engine_05']">
+    <connection name="con_engine_l_engine_05" group="group_engines" tags="engine large standard">
+      <offset>
+        <position x="-145.64870000000002" y="-44.1528" z="-339.4659"/>
+        <quaternion qw="-0.7071068967259818" qx="-0.0" qy="0.0" qz="-0.7071066656470943"/>
+      </offset>
+    </connection>
+  </replace>
+  <replace sel="/components/component[@name='ship_xen_l_destroyer_lc4_01']/connections/connection[@name='con_engine_l_engine_06']">
+    <connection name="con_engine_l_engine_06" group="group_engines" tags="engine large standard">
+      <offset>
+        <position x="145.64870000000002" y="-44.1528" z="-339.4659"/>
+        <quaternion qw="-0.7071068967259818" qx="-0.0" qy="0.0" qz="0.7071066656470943"/>
+      </offset>
+    </connection>
+  </replace>
+</diff>

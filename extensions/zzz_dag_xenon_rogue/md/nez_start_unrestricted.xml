@@ -19,7 +19,13 @@
         <!-- v0.6.6: the parking lane switch global.$nez_cpu_park_override that v0.6.5 set here is gone.
              The lane beside the CPU ship is now always on, in both starts (aiscripts/move.park.xml). -->
         <!-- v0.6.7: blueprints of the optional Xenon Fleet Overhaul (and its VRO patch): NX, SX, PX,
-             Q, both G, the second K and I, their engines, weapons and internal shields.
+             Q, G, their engines, weapons and internal shields.
+             v0.6.9: the "_b" twins of the G, K and I are no longer granted (Robert, 2026-12-07).
+             Each twin is the SAME hull with the same hull points, mass and drag as its "_a" ship;
+             only the preset turret and shield fit differs, and every turret of those presets
+             (including the Overhaul beam turret below) stays available on the "_a" ship. The K
+             twin also names an XL thruster on a hull that takes L thrusters, which is why it
+             showed "missing thrusters".
              They cannot sit in gamestarts.xml, because the wares only exist when that mod is
              loaded. Same pattern as the faction lookups below: the @ makes a missing ware a
              silent no-op. Recipes for them: libraries/wares.xml. -->
@@ -37,15 +43,6 @@
         </do_if>
         <do_if value="@ware.ship_xen_xl_destroyer_gx_01_a">
           <add_blueprints wares="@ware.ship_xen_xl_destroyer_gx_01_a"/>
-        </do_if>
-        <do_if value="@ware.ship_xen_xl_destroyer_gx_01_b">
-          <add_blueprints wares="@ware.ship_xen_xl_destroyer_gx_01_b"/>
-        </do_if>
-        <do_if value="@ware.ship_xen_xl_destroyer_01_b">
-          <add_blueprints wares="@ware.ship_xen_xl_destroyer_01_b"/>
-        </do_if>
-        <do_if value="@ware.ship_xen_xl_carrier_01_b">
-          <add_blueprints wares="@ware.ship_xen_xl_carrier_01_b"/>
         </do_if>
         <do_if value="@ware.engine_xen_m_combat_lc4_01_mk1">
           <add_blueprints wares="@ware.engine_xen_m_combat_lc4_01_mk1"/>
