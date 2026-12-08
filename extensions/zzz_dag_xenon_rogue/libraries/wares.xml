@@ -1089,4 +1089,24 @@
       </primary>
     </production>
   </add>
+
+  <!-- v0.7.3: research a Xenon can pay for, tier 1 of Robert's hybrid plan (2026-12-08):
+       "simple" research is brute-forced with Xenon wares, the rest stays on wares that have to
+       be taken from feral Xenon or from the other races (docs/optional_mods_plan.md,
+       "Research tiers").
+       Teleportation: 2000 Energy Cells, 1000 Ore, 500 Silicon in place of 100 Advanced
+       Electronics and 2000 Energy Cells. About the same price tag at average prices (147k Cr
+       against 133k Cr). Solid wares are legal research inputs: the base game asks for Nividium
+       (range upgrade 2) and every Xenon Ships Research item asks for Ore and Silicon.
+       GLOBAL: a research ware has exactly one recipe (the research menu reads one "resources"
+       list, there is no build method on it), so this is the cost in EVERY start while this mod
+       is loaded. Same form and same reach as Xenon Ships Research's own change to
+       research_warp_hq_02 (its wares.xml, line 14). The three range upgrades are untouched. -->
+  <replace sel="/wares/ware[@id='research_teleportation']/research/primary">
+    <primary>
+      <ware ware="energycells" amount="2000"/>
+      <ware ware="ore" amount="1000"/>
+      <ware ware="silicon" amount="500"/>
+    </primary>
+  </replace>
 </diff>

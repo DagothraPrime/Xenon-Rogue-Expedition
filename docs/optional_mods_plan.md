@@ -451,8 +451,23 @@ From Robert's notes on the clean run.
 - Ventures station modules, every start: the eight modules in his blueprint list (`module_gen_conn_venturerbase_01` to `_03`, `module_gen_conn_venturercross_01`, `module_gen_conn_venturervertical_01` and `_02`, `module_gen_dock_m_venturer_01`, `module_gen_ventureplatform_cross_01`) get a Xenon recipe by the base game's module ratio (E Energy Cells, 2.53 E Ore, 1.48 E Silicon).
 - HQ and research, unrestricted start: a real player HQ 60 km from the yard (`x=47000 z=60000`), in the exact form the game's own Custom Gamestart editor writes: station id `player_HQ_<number>`, macro `station_pla_headquarters_base_01_macro`, plan `x4ep1_playerheadquarters_with_dock`, and `<stories><story ref="story_hq_boso" state="1"/></stories>` in `<universe>`. Read from the editor's UI code (`customgame.xpl`: picking that story adds the HQ, and research can only be chosen with it) and from the Xenon Start export. Boso Ta comes with the HQ. Robert's "Completed Headquarters" mod replaces that plan, so the HQ will look the way that mod builds it.
 - Yard, unrestricted start: base macro `station_gen_factory_base_01_macro` (what every ordinary player station uses, and what the editor gives every station that is not the HQ) in place of the HQ base macro; `headquarters="true"` removed.
-- Research costs are untouched (they are the same for every build method, and changing them would change every other start): Teleportation 100 Advanced Electronics and 2000 Energy Cells; range 1: 200 Advanced Electronics, 300 Antimatter Converters, 5000 Energy Cells; range 2: 300 Advanced Electronics, 7000 Energy Cells, 50 Nividium, 750 Plasma Conductors; range 3: 1500 Advanced Electronics, 25000 Energy Cells, 2500 Field Coils, 2000 Nividium, 7500 Superfluid Coolant. One recycled PE paid 74 Advanced Electronics and 288 Antimatter Converters, so two recycled PE cover Teleportation. How research should be fed in the long run is Robert's call (asked 2026-12-08).
+- Teleportation research, every start: 2000 Energy Cells, 1000 Ore, 500 Silicon in place of 100 Advanced Electronics and 2000 Energy Cells (about the same price tag: 147k Cr against 133k Cr at average prices). Tier 1 of Robert's hybrid plan, see "Research tiers" below. The other research costs are untouched.
 - Not changed: the story start keeps its station, has no HQ and still gets the Timelines blueprints. Those three changes go there once the unrestricted start has proven them.
+
+## Research tiers (Robert's call, 2026-12-08)
+Asked how a Xenon should pay for research, Robert chose a hybrid: simple research is brute-forced with Xenon wares; the rest needs wares taken from feral Xenon or taken (or, on a friendlier path, traded) from the other races. The tiers are meant to carry the later story paths (military, economy, redemption in `NEZ_Story_Roadmap.md`).
+What the game allows:
+- A research ware has exactly one recipe. The research menu reads one `resources` list per ware and there is no build method on research. So a changed cost is the cost in every start while this mod is loaded. Xenon Ships Research does the same to `research_warp_hq_02` (480000 Energy Cells, 36000 Ore, 40000 Silicon in place of the standard wares), with the same `replace` on `/research/primary` we use.
+- Research inputs must be wares a station can store. Solids are fine (the base game asks for Nividium). Inventory items cannot be research inputs.
+- A start-scoped alternative exists in principle: our own research ware behind a `missiononly` precursor that only our starts grant, which then hands out the vanilla research. It needs the MD action that completes a research, and no mod on Robert's PC uses one, so its name is not verified. One vanilla file would settle it (`libraries\md.xsd`, or `md\story_research_welfare_1.xml`).
+
+| Tier | Research | Paid with | State |
+|---|---|---|---|
+| 1. Brute force | Teleportation | Energy Cells, Ore, Silicon | v0.7.3 |
+| 2. Feral Xenon | Teleportation range 1 (200 Advanced Electronics, 300 Antimatter Converters, 5000 Energy Cells) | What a recycled Xenon ship pays out: one PE gave 74 Advanced Electronics and 288 Antimatter Converters. Capture feral ships and recycle them, or recycle your own. | Works today through the Recycle mod, unchanged. A dedicated "feral core" ware dropped by feral Xenon is story work for later. |
+| 3. Other races | Range 2 (300 Advanced Electronics, 7000 Energy Cells, 50 Nividium, 750 Plasma Conductors), range 3 (1500 Advanced Electronics, 25000 Energy Cells, 2500 Field Coils, 2000 Nividium, 7500 Superfluid Coolant), HQ warp 1 | Standard wares: stolen (boarding, piracy, recycling captured ships) or traded once someone tolerates you | Vanilla, unchanged |
+
+Open for Robert: which other research belongs in tier 1, and whether tier 1 should be scoped to the Rogue starts once the MD action is verified.
 
 ## Test list for v0.7.3 (NEW unrestricted game; items 6 and 7 also work on the 9:30 AM save)
 1. Start pilots: every start ship has a NEZ pilot. The T scouts take the explore order that wants two stars; the others take the usual one star orders.
@@ -462,7 +477,8 @@ From Robert's notes on the clean run.
 5. Yard: still 13 modules, still builds S, M and XL, still recycles.
 6. CPU ship: no Smart Chips or Missile Components on its shopping list (on the old save too, after the next resupply check).
 7. The eight Ventures modules are priced in Energy Cells, Ore and Silicon.
-8. Log: no new error naming `nez_`, `zzz_dag_xenon_rogue`, `Vroinstall` or `player_HQ`.
+8. Teleportation research asks for 2000 Energy Cells, 1000 Ore and 500 Silicon, and the HQ takes delivery of the Ore and Silicon.
+9. Log: no new error naming `nez_`, `zzz_dag_xenon_rogue`, `Vroinstall` or `player_HQ`.
 
 ## Does this mod change anything in a non-Rogue start with Research loaded?
 Checked 2026-12-07 against Research's `wares.xml`, `characters.xml` and MD.
@@ -491,4 +507,5 @@ Checked 2026-12-07 against Research's `wares.xml`, `characters.xml` and MD.
 - v0.7.3 pilots and cargo: gamestart entries of our two starts only.
 - v0.7.3 VRO cue: the cancel lives in a sub-cue of a cue scoped to the unrestricted start. In every other start VRO's cue runs untouched and hands out its blueprints as before. No VRO file is patched.
 - v0.7.3 HQ: a gamestart entry and a story state of the unrestricted start only.
-- v0.7.3 recipes: the two Sapporo missiles and the eight Ventures modules gain a Xenon recipe in every start, guarded on having none. It matters only on the Xenon build method. Standard recipes are untouched. Research costs are untouched.
+- v0.7.3 recipes: the two Sapporo missiles and the eight Ventures modules gain a Xenon recipe in every start, guarded on having none. It matters only on the Xenon build method. Standard recipes are untouched.
+- v0.7.3 Teleportation research: THIS ONE CHANGES OTHER STARTS. Every start pays 2000 Energy Cells, 1000 Ore, 500 Silicon for Teleportation while this mod is loaded, at about the vanilla price tag. Robert chose the recipe change on 2026-12-08. It does not touch any Research file; Research changes `research_warp_hq_02` the same way on its own. To undo it, delete the last `<replace>` in `libraries/wares.xml`.
