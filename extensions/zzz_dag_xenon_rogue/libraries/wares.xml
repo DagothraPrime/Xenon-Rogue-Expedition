@@ -952,4 +952,18 @@
   <remove sel="/wares/ware[@id='ship_gen_xs_lasertower_01_a']/production[@method='xenon']/@tags" silent="true"/>
   <!-- VRO's Xenon defence drone: its only recipe is a tagged xenon one unless Research is loaded. -->
   <remove sel="/wares/ware[@id='ship_xen_s_fightingdrone_01']/production[@method='xenon']/@tags" silent="true"/>
+
+  <!-- v0.7.1: the S/M Ship Fabrication (module_gen_build_dockarea_m_01, macro
+       buildmodule_gen_ships_m_dockarea_01_macro) is the module Xenon stations really build their S
+       and M ships in. Read from Robert's save of 2026-12-07: 51 Xenon S and M ships under
+       construction sit on a docking bay of that module (5 more wait their turn in a dock area's
+       ship storage), and no NPC station in the game owns a buildmodule_xen_ships_s or _m.
+       Those two have build processors but no bay for a hull to sit
+       on, so a player order waits in the queue forever (same family as the base game's
+       module_gen_build_s_01 / _m_01, which are tagged noplayerblueprint).
+       Xenon Ships Research ("Xenon Wharf" unlock) and the Xenon Start mod hand the player this
+       same module. Both starts now grant it (gamestarts.xml, md/nez_blueprint_topup.xml).
+       The base game already gives it a Xenon recipe (6620 energy cells, 6952 ore, 4062 silicon),
+       tagged noplayerbuild. Clear the tag so a Xenon station pays in Xenon wares. -->
+  <remove sel="/wares/ware[@id='module_gen_build_dockarea_m_01']/production[@method='xenon']/@tags" silent="true"/>
 </diff>
