@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Patch of a file of the optional Xenon Fleet Overhaul (extension id lc4hunter_xenon_overhaul).
+     It only loads when that mod is installed; the path below our folder mirrors the Overhaul's
+     own path, the same way its VRO patch and Xenon Ships Research patch other extensions.
+
+     v0.6.9: the Q's main laser becomes a LARGE weapon.
+     Robert's v0.6.8 test: the Q shows two empty weapon slots and offers nothing for them.
+     The Q hull's two weapon slots (con_primaryweapon_01/02) are tagged
+       weapon large standard platformcollision symmetry combat
+     but the Overhaul built this laser's own connection as
+       component weapon medium standard
+     An item fits a slot only if every tag of the item (apart from "component") is also on the
+     slot, so a "medium" item never fits a "large" slot. NPC Q ships get the laser from their
+     preset fit, which does not check tags, so the mod's author would not have seen it.
+     The Q is the only ship that mounts this laser (checked in the Overhaul and in its VRO patch).
+     Effect in every start: a player who owns this laser's blueprint can fit it in large weapon
+     slots and no longer in medium ones. NPC ships are unchanged.
+     NOT YET TESTED in game. -->
+<diff>
+  <replace sel="/components/component[@name='weapon_xen_l_laser_lc4_01_mk1']/connections/connection[@name='WeaponCon_01']/@tags">component weapon large standard </replace>
+</diff>
