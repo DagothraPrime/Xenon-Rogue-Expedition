@@ -985,4 +985,108 @@
       </primary>
     </production>
   </add>
+
+  <!-- v0.7.3: the two missiles of the Timelines flagship (Sapporo). VRO hands every player the
+       Sapporo, its parts and these missiles 10 seconds into every new game (VRO md/vroinstall.xml,
+       "Adding all timelines blueprints"). Every other missile blueprint already has a Xenon
+       recipe, so these two were the whole reason the CPU ship (a resupplier stocks parts for
+       every missile blueprint the player owns) asked for Smart Chips and Missile Components in
+       Robert's clean v0.7.2 run. Numbers: VRO's own Xenon missile recipe (2 / 2 / 2, time 3).
+       This also fixes a save that already holds the blueprints. Guarded and silent. -->
+  <add sel="/wares/ware[@id='missile_flagship_heavy_mk1'][not(production[@method='xenon'])]" silent="true">
+    <production time="3" amount="1" method="xenon" name="Xenon">
+      <primary>
+        <ware ware="energycells" amount="2"/>
+        <ware ware="ore" amount="2"/>
+        <ware ware="silicon" amount="2"/>
+      </primary>
+    </production>
+  </add>
+  <add sel="/wares/ware[@id='missile_flagship_light_mk1'][not(production[@method='xenon'])]" silent="true">
+    <production time="3" amount="1" method="xenon" name="Xenon">
+      <primary>
+        <ware ware="energycells" amount="2"/>
+        <ware ware="ore" amount="2"/>
+        <ware ware="silicon" amount="2"/>
+      </primary>
+    </production>
+  </add>
+
+  <!-- v0.7.3: the eight Ventures station modules. They sit in the player's blueprint list in
+       Robert's save and only had the standard recipe (Claytronics, Energy Cells, Hull Parts).
+       Xenon recipe by the base game's own ratio for a standard module with E Energy Cells:
+       E Energy Cells, 2.53 E Ore, 1.48 E Silicon (module_arg_def_disc_01: 196 / 496 / 290).
+       Build time unchanged. Guarded and silent. -->
+  <add sel="/wares/ware[@id='module_gen_conn_venturerbase_01'][not(production[@method='xenon'])]" silent="true">
+    <production time="59" amount="1" method="xenon" name="Xenon">
+      <primary>
+        <ware ware="energycells" amount="34"/>
+        <ware ware="ore" amount="86"/>
+        <ware ware="silicon" amount="50"/>
+      </primary>
+    </production>
+  </add>
+  <add sel="/wares/ware[@id='module_gen_conn_venturerbase_02'][not(production[@method='xenon'])]" silent="true">
+    <production time="53" amount="1" method="xenon" name="Xenon">
+      <primary>
+        <ware ware="energycells" amount="27"/>
+        <ware ware="ore" amount="68"/>
+        <ware ware="silicon" amount="40"/>
+      </primary>
+    </production>
+  </add>
+  <add sel="/wares/ware[@id='module_gen_conn_venturerbase_03'][not(production[@method='xenon'])]" silent="true">
+    <production time="72" amount="1" method="xenon" name="Xenon">
+      <primary>
+        <ware ware="energycells" amount="37"/>
+        <ware ware="ore" amount="94"/>
+        <ware ware="silicon" amount="55"/>
+      </primary>
+    </production>
+  </add>
+  <add sel="/wares/ware[@id='module_gen_conn_venturercross_01'][not(production[@method='xenon'])]" silent="true">
+    <production time="47" amount="1" method="xenon" name="Xenon">
+      <primary>
+        <ware ware="energycells" amount="24"/>
+        <ware ware="ore" amount="61"/>
+        <ware ware="silicon" amount="36"/>
+      </primary>
+    </production>
+  </add>
+  <add sel="/wares/ware[@id='module_gen_conn_venturervertical_01'][not(production[@method='xenon'])]" silent="true">
+    <production time="38" amount="1" method="xenon" name="Xenon">
+      <primary>
+        <ware ware="energycells" amount="20"/>
+        <ware ware="ore" amount="51"/>
+        <ware ware="silicon" amount="30"/>
+      </primary>
+    </production>
+  </add>
+  <add sel="/wares/ware[@id='module_gen_conn_venturervertical_02'][not(production[@method='xenon'])]" silent="true">
+    <production time="52" amount="1" method="xenon" name="Xenon">
+      <primary>
+        <ware ware="energycells" amount="26"/>
+        <ware ware="ore" amount="66"/>
+        <ware ware="silicon" amount="38"/>
+      </primary>
+    </production>
+  </add>
+  <add sel="/wares/ware[@id='module_gen_dock_m_venturer_01'][not(production[@method='xenon'])]" silent="true">
+    <production time="390" amount="1" method="xenon" name="Xenon">
+      <primary>
+        <ware ware="energycells" amount="140"/>
+        <ware ware="ore" amount="354"/>
+        <ware ware="silicon" amount="207"/>
+      </primary>
+    </production>
+  </add>
+  <add sel="/wares/ware[@id='module_gen_ventureplatform_cross_01'][not(production[@method='xenon'])]" silent="true">
+    <production time="179" amount="1" method="xenon" name="Xenon">
+      <primary>
+        <ware ware="energycells" amount="100"/>
+        <ware ware="ore" amount="253"/>
+        <ware ware="silicon" amount="148"/>
+      </primary>
+    </production>
+  </add>
 </diff>

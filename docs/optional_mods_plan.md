@@ -423,6 +423,47 @@ Robert asked for a Xenon recipe on the Recycle Module so a Xenon station can car
 6. Recycling: recycle one ship at the station (no module needed), note what lands in storage; with the Recycle mod's blueprint, the Recycle Module is priced in energy cells, ore and silicon.
 7. Watch items: NPC Xenon ships restocking at the player's yard (who pays, does it block the queue); the Xenon job helper listing the player station as a shipyard.
 
+## In-game results on v0.7.2 (2026-12-08, Robert, new unrestricted start, "upb Player NPCs" off, save of 9:30 AM and its log)
+Robert's notes, checked against the save and log.
+- Start pilots: the three N fighters have NEZ pilots (the `<pilot race="nezxenon">` experiment works). Every start ship without a `<pilot>` element got a person of a random race; one T happened to draw a NEZ.
+- Built at the yard, no habitat: the T got a NEZ captain, the PE a captain of another race. That is the base game's rule for a yard without workforce (any rookie pilot from the player's pool). "Unknown" did not come back, so the old "Unknown" captains were the UPB mod.
+- Build menu: Q, LX, SE-T and Y look right to him.
+- Recycling works without the module. The Recycle mod wrote both reports to the logbook, and they are in the save:
+  - T: 104 Energy Cells, 43 Ore, 39 Silicon, 2 Antimatter Converters.
+  - PE: 247 Energy Cells, 79 Ore, 79 Silicon, 288 Antimatter Converters, 174 Engine Parts, 74 Advanced Electronics, 78 Weapon Components, 61 Turret Components, 23 Field Coils, 23 Shield Components.
+  - Why the standard wares: the mod pays out each part's STANDARD recipe (`$_ware.resources`), not the recipe it was built with. Xenon hulls, engines and shields have Xenon wares there. The generic thrusters, `weapon_xen_m_laser_02_mk1`, `weapon_xen_m_beam_01_mk1`, `turret_xen_m_gatling_01_mk1` / `_02_mk1` and flares have the standard wares there. Side effect worth keeping in mind: this is the only source of research wares a Xenon player has today (see the research costs below).
+- CPU ship still asks for Smart Chips and Missile Components. Cause found, and it is not the CPU ship: see the next point.
+- The Timelines blueprints (racers, Xperimental Shuttle, three Terran ships, the Sapporo with parts and missiles, Antigone station modules) are handed out by VRO, not by Timelines: `md/vroinstall.xml`, sub-cue `VRO_ishields_encyclopedia`, 10 seconds after game start, in every start. The CPU ship is a resupplier and stocks parts for every missile blueprint the player owns. All other missile blueprints have a Xenon recipe; the two Sapporo missiles (`missile_flagship_heavy_mk1`, `missile_flagship_light_mk1`) do not. The station's buy list shows the same thing for ship parts (Hull Parts, Engine Parts, Advanced Electronics and so on).
+- Logbook broke at about 9:12 AM (game time 1984 s, eleven errors up to 2970 s). Not our mod. Clicking the Ventures tab of the logbook makes the menu call `OnlineGetVentureLogbook()`. Kuertee's UI Extensions replace that menu file (`menu_playerinfo.xpl`), the game refuses the call from a replaced file ("called from non-verified source"), the result is nil and the menu dies on a `sort` of nil. The logbook keeps the Ventures tab selected, so it fails on every later open until the UI is reloaded. Way out: `/reloadui` in chat or reload the save, and stay off that tab.
+- HQ and research: the yard is not an HQ. `headquarters="true"` in the gamestart did nothing (no HQ flag on the station in the save, no log line). The research menu needs a real player HQ with its research module.
+- The `_b` twins of the K, I and G are in the blueprint list again although no list grants them: adding an `_a` blueprint brings its twin along. Open question for Robert: do they show twice in the build menu.
+- Seen again: an NPC Xenon ship in the yard's queue for an ammo restock (`type="restock"`, 1.48 M Cr). The player's H order sat in the same queue.
+- Still logged for every `<property>` ship: "Duplicate or reserved gamestart player property id".
+- Our five `cancel_cue` lines on `md.Terraforming` never took effect: in the save `Boso_Intro` is complete and `Wait_For_HQ_Warp` and `Boso_Call` are waiting. They were issued in the same instant as the game start. No harm so far (no HQ, so Boso stays quiet).
+
+## v0.7.3 changes (2026-12-08, untested in game)
+From Robert's notes on the clean run.
+- Skill floors, both starts: every start ship has `<pilot race="nezxenon">` with skills. Skills run 0 to 15, three points to a star. Standard: piloting 6, morale 6 (two stars on the main skill). T scouts: 8 and 8, because the explore order he uses wants two stars. N fighters: 7 and 6 as before. CPU ship: all 15 as before, now of our race. The story start's N fighters move from `race="xenon"` (the nameless computer pilot) to our race too.
+- Miners, both starts: the three SE miners start with empty holds. Their 500 Energy Cells each ride on the SE-T, which now carries 2000.
+- Miners, unrestricted start: `commander="nezu_expedition_station"` on the miner group, so they start as the yard's subordinates. This is the form the game's own gamestart editor writes for a miner under a station (seen in an editor export inside the Xenon Start mod); the game picks the assignment. The stations moved to the top of `<property>` so the commander exists first, the order the editor writes.
+- Timelines blueprints, unrestricted start: new sub-cue `NEZ_Unrestricted_No_Timelines_Blueprints` in `md/nez_start_unrestricted.xml`. Three seconds after game start it cancels VRO's `VRO_ishields_encyclopedia` (which is still waiting out its 10 second delay) and then adds VRO's internal shields to the encyclopedia itself, from a copy of VRO's list, so only the blueprint hand-out is lost. Not proven yet: that a cancel during the delay stops the cue. If it does not, the blueprints simply arrive as before.
+- Sapporo missiles, every start: guarded silent Xenon recipes for `missile_flagship_heavy_mk1` and `missile_flagship_light_mk1` (2 Energy Cells, 2 Ore, 2 Silicon, time 3, VRO's own Xenon missile numbers). This is what stops the CPU ship asking for Smart Chips and Missile Components in a save that already holds the blueprints.
+- Ventures station modules, every start: the eight modules in his blueprint list (`module_gen_conn_venturerbase_01` to `_03`, `module_gen_conn_venturercross_01`, `module_gen_conn_venturervertical_01` and `_02`, `module_gen_dock_m_venturer_01`, `module_gen_ventureplatform_cross_01`) get a Xenon recipe by the base game's module ratio (E Energy Cells, 2.53 E Ore, 1.48 E Silicon).
+- HQ and research, unrestricted start: a real player HQ 60 km from the yard (`x=47000 z=60000`), in the exact form the game's own Custom Gamestart editor writes: station id `player_HQ_<number>`, macro `station_pla_headquarters_base_01_macro`, plan `x4ep1_playerheadquarters_with_dock`, and `<stories><story ref="story_hq_boso" state="1"/></stories>` in `<universe>`. Read from the editor's UI code (`customgame.xpl`: picking that story adds the HQ, and research can only be chosen with it) and from the Xenon Start export. Boso Ta comes with the HQ. Robert's "Completed Headquarters" mod replaces that plan, so the HQ will look the way that mod builds it.
+- Yard, unrestricted start: base macro `station_gen_factory_base_01_macro` (what every ordinary player station uses, and what the editor gives every station that is not the HQ) in place of the HQ base macro; `headquarters="true"` removed.
+- Research costs are untouched (they are the same for every build method, and changing them would change every other start): Teleportation 100 Advanced Electronics and 2000 Energy Cells; range 1: 200 Advanced Electronics, 300 Antimatter Converters, 5000 Energy Cells; range 2: 300 Advanced Electronics, 7000 Energy Cells, 50 Nividium, 750 Plasma Conductors; range 3: 1500 Advanced Electronics, 25000 Energy Cells, 2500 Field Coils, 2000 Nividium, 7500 Superfluid Coolant. One recycled PE paid 74 Advanced Electronics and 288 Antimatter Converters, so two recycled PE cover Teleportation. How research should be fed in the long run is Robert's call (asked 2026-12-08).
+- Not changed: the story start keeps its station, has no HQ and still gets the Timelines blueprints. Those three changes go there once the unrestricted start has proven them.
+
+## Test list for v0.7.3 (NEW unrestricted game; items 6 and 7 also work on the 9:30 AM save)
+1. Start pilots: every start ship has a NEZ pilot. The T scouts take the explore order that wants two stars; the others take the usual one star orders.
+2. Miners: holds empty, listed under the yard as its subordinates, and mining without being told. If they show up as defenders or traders instead, say so: then the assignment needs a script.
+3. Timelines blueprints: after the first 15 seconds, the build menu has no Sapporo, no racers, no Xperimental Shuttle. The encyclopedia still lists internal shields.
+4. HQ: a second station 60 km "north" of the yard on the map, shown as the player HQ. The Research menu opens and offers Teleportation.
+5. Yard: still 13 modules, still builds S, M and XL, still recycles.
+6. CPU ship: no Smart Chips or Missile Components on its shopping list (on the old save too, after the next resupply check).
+7. The eight Ventures modules are priced in Energy Cells, Ore and Silicon.
+8. Log: no new error naming `nez_`, `zzz_dag_xenon_rogue`, `Vroinstall` or `player_HQ`.
+
 ## Does this mod change anything in a non-Rogue start with Research loaded?
 Checked 2026-12-07 against Research's `wares.xml`, `characters.xml` and MD.
 - MD: every cue is scoped to our two gamestart ids. Nothing runs in other starts.
@@ -447,3 +488,7 @@ Checked 2026-12-07 against Research's `wares.xml`, `characters.xml` and MD.
 - v0.7.1 S/M Ship Fabrication recipe: the tag change applies in every start. It matters only on the Xenon build method. Research hands out this very module as its "Xenon Wharf"; a Research player on the Xenon method now pays for it in energy cells, ore and silicon, where the tagged recipe would have sent them to the standard one (Claytronics, Hull Parts). The standard recipe and NPC stations are unchanged.
 - v0.7.1 blueprint top-up cues: scoped to our two starts by the cue's `module` attribute, like every other cue of ours. Other starts never run them.
 - v0.7.2 Recycle Module recipe: applies in every start where that mod is loaded, and only on the Xenon build method. The standard and Terran recipes are untouched. Nothing of Research is patched.
+- v0.7.3 pilots and cargo: gamestart entries of our two starts only.
+- v0.7.3 VRO cue: the cancel lives in a sub-cue of a cue scoped to the unrestricted start. In every other start VRO's cue runs untouched and hands out its blueprints as before. No VRO file is patched.
+- v0.7.3 HQ: a gamestart entry and a story state of the unrestricted start only.
+- v0.7.3 recipes: the two Sapporo missiles and the eight Ventures modules gain a Xenon recipe in every start, guarded on having none. It matters only on the Xenon build method. Standard recipes are untouched. Research costs are untouched.
