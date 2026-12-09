@@ -28,6 +28,11 @@
     <t id="280">NEZ Scrap Reclaimer: foreign wares digested</t>
     <t id="281">%s broke foreign wares down into %s Ore and %s Silicon. Consumed:</t>
     <t id="282">\nOre or Silicon storage is full or missing. The rest is paid out when there is room.</t>
+    <!-- v0.7.5: the Reclaimer says when it comes online and when it eats. -->
+    <t id="283">NEZ Scrap Reclaimer online</t>
+    <t id="284">%s: the NEZ Scrap Reclaimer here now digests foreign wares. Every ten minutes, container wares this station has no production use for are broken down into Ore and Silicon. Energy Cells, solids and liquids are left alone. You hear from it again when it has eaten something.</t>
+    <t id="285">NEZ Scrap Reclaimer online at %s: foreign wares stored here will be digested.</t>
+    <t id="286">%s digested foreign wares: %s Ore and %s Silicon stored.</t>
     <!-- PE-TM -->
     <t id="300">PE-TM Expeditionary Escort</t>
     <t id="301">A PE derivative fitted with compact subcraft support capability for expeditionary operations.</t>
