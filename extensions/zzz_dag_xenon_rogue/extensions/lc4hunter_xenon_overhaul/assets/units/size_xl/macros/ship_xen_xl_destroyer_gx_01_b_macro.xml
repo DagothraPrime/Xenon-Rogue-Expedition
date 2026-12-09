@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Patch of a file of the optional Xenon Fleet Overhaul (extension id lc4hunter_xenon_overhaul).
+     It only loads when that mod is installed. Its VRO patch replaces this macro as a whole and
+     keeps the alias; we load after both, so this patch works on whichever is in place.
+
+     v0.7.4: the second G (the "_b" twin) loses its alias to the first one.
+     Robert, three test runs in a row: the build menu lists the G, I and K twice.
+     Cause, read from his save of 2026-12-09: the player's blueprint list holds
+     ship_xen_xl_destroyer_gx_01_b directly behind ship_xen_xl_destroyer_gx_01_a
+     although nothing grants the "_b" ware (we stopped in v0.6.9). The only link between the two
+     is this macro's alias="ship_xen_xl_destroyer_gx_01_a_macro". The base game uses alias for parts
+     that share one blueprint (the two models of every M turret and M shield) and for story
+     copies of a ship, so the game reads it as "owning the _a blueprint is owning this too".
+     Fix: remove the attribute. The twin stays in the game for NPC Xenon exactly as before: its
+     ware, its recipe, its jobs and ship groups name it by macro and by ware, not by alias.
+     Effect in every start: a player who owns the G blueprint gets one G in the build menu,
+     not two (also with Xenon Ships Research in a non-Rogue start). Not known: whether the
+     encyclopedia now shows the twin as its own entry once seen.
+     NOT YET TESTED in game. If the twin is still listed, the alias was not the cause and this
+     patch did nothing else. -->
+<diff>
+  <remove sel="/macros/macro[@name='ship_xen_xl_destroyer_gx_01_b_macro']/@alias" silent="true"/>
+</diff>

@@ -12,7 +12,10 @@
      Known since 2026-12-08: the five md.Terraforming cancels in NEZ_Unrestricted_Init do not
      stick (Boso_Intro ran, Wait_For_HQ_Warp and Boso_Call are "waiting" in Robert's save). They
      are left as they are for now; nothing came of it without an HQ. With the v0.7.3 HQ, Boso
-     may call about terraforming. -->
+     may call about terraforming.
+     v0.7.4: cue NEZ_Unrestricted_Miners_To_Mining moves the three start miners from the yard's
+     Defend group to Mine (see the comment on it). Cue NEZ_Unrestricted_Recycle_No_Blueprints
+     switches off the blueprint research of the Recycle Ships and Stations mod in this start. -->
 <mdscript name="nez_start_unrestricted" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="md.xsd">
   <cues>
 
@@ -401,6 +404,112 @@
         <do_if value="@faction.mindatar">
           <set_faction_relation faction="@faction.mindatar" otherfaction="faction.player" value="-0.18"/>
           <set_faction_relation faction="faction.player" otherfaction="@faction.mindatar" value="-0.18"/>
+        </do_if>
+      </actions>
+    </cue>
+
+    <!-- v0.7.4, unrestricted start only: the three start miners mine for the yard.
+         WHAT WENT WRONG (Robert's v0.7.3 run, 2026-12-09): the miners in gamestarts.xml carry
+         commander="nezu_expedition_station", which makes them subordinates of the yard, but the
+         game files every such ship under the station's FIRST subordinate group, and that group
+         is Defend. His save shows it: the yard has group 1 = defence, group 2 = mining, group 3 =
+         salvage; the miner left alone sat in group 1 on the order ProtectStation, the ones
+         switched by hand sat in group 2 on MiningRoutine. gamestarts.xml has no field for the
+         assignment that we know of (the game's own gamestart editor only stores the commander).
+         WHAT THIS DOES: 5 seconds after game start, every player-owned SE miner that has a
+         commander gets the order AssignCommander for that same commander with assignment
+         "mining". That is exactly what the map menu does when you change a subordinate's
+         assignment (8.00 UI script menu_interactmenu, menu.orderAssignCommander: same order,
+         same commander, new assignment).
+         FORMS: the order with these three params is the one the Xenon Warrior gamestart mod
+         uses for its escorts and the one in our story start cue NEZ_Start_Subordinate_Fixup;
+         find_ship with owner= and macro= is from that same cue; assignment.mining is in the
+         8.00 schema's assignment list (common.xsd).
+         THE GROUP (added 2026-12-09, after reading the base game's own order script,
+         aiscripts/order.assign.commander.xml, uploaded by Robert): the order has the params
+         commander, assignment, subordinategroup (1 to 10, default 0), setgroupassignment
+         (default false) and cancelorders. With a group and setgroupassignment it first runs
+         set_subordinate_group_assignment on that group and then set_object_commander with the
+         group id; that is the path the map menu takes, and the one Robert took by hand in his
+         save (it left the yard with group 2 = mining). With an assignment and no group it runs
+         set_object_commander with the assignment alone, and the script's own comment says the
+         engine then looks for an EXISTING group of that assignment; a new game has none. So
+         the cue now names group 2 and sets its assignment, like the menu. Group 2 is empty at
+         game start in this start (the tug has no commander).
+         NOT SEEN IN GAME YET. If the miners still show Defend after a new game, tell me.
+         Only miners that already have a commander are touched, so a miner you built or bought
+         later is never re-assigned (the cue runs once, at game start). -->
+    <cue name="NEZ_Unrestricted_Miners_To_Mining" module="nez_rogue_xenon_unrestricted">
+      <conditions>
+        <event_cue_signalled cue="md.Setup.GameStart"/>
+      </conditions>
+      <delay exact="5s"/>
+      <actions>
+        <find_ship groupname="$nez_start_miners" owner="faction.player" space="player.galaxy" multiple="true" macro="macro.ship_xen_m_miner_solid_01_a_macro"/>
+        <do_all exact="$nez_start_miners.count" counter="$i">
+          <do_if value="@$nez_start_miners.{$i}.commander">
+            <create_order id="'AssignCommander'" object="$nez_start_miners.{$i}" immediate="true">
+              <param name="commander" value="$nez_start_miners.{$i}.commander"/>
+              <param name="assignment" value="assignment.mining"/>
+              <param name="subordinategroup" value="2"/>
+              <param name="setgroupassignment" value="true"/>
+              <param name="cancelorders" value="true"/>
+            </create_order>
+          </do_if>
+        </do_all>
+      </actions>
+    </cue>
+
+    <!-- v0.7.4, unrestricted start only: recycling a ship no longer researches its blueprints.
+         WHY (Robert, 2026-12-09): a blueprint of a part that has no Xenon recipe makes the yard
+         list that part's standard resources (Field Coils and Shield Components turned up that
+         way, from another mod's blueprint feature). The mod "Recycle Ships and Stations" has a
+         blueprint feature of its own: every ship recycled at a player station adds research
+         progress to the hull and each fitted part the player has no blueprint for, and rolls
+         for an unlock (its md/recycleship.xml, library Helper_CalculateResourcesForShip). A
+         claimed commonwealth ship fed to the yard would start the same trouble again.
+         HOW THE MOD WORKS: it has no switch for this. The progress added per part is
+         amount * ($options.{class of the part}.$chanceIncrease + $options.$blueprintResearchBonusPercentage),
+         and that progress is also the percent chance of the unlock roll. $options is a table on
+         its root cue Main (seen in Robert's save: cue Main of script RecycleShip holds $options
+         with one table per class plus $unknownclass, and an empty $researchInProgress).
+         WHAT THIS DOES: on a new game and on every load of this start, 5 seconds in, it sets
+         every $chanceIncrease in that table and the bonus to 0. Progress then stays 0 and the
+         roll has a 0 percent chance, so no blueprint is ever unlocked by recycling. The payout
+         of materials is untouched.
+         FORMS: reading another cue's table into a local name and changing it through that name
+         is what the mod does itself (Helper_RemoveUnlockedBlueprints:
+         set_value exact="md.RecycleShip.Main.$researchInProgress", then remove_value on the
+         local name), as are do_for_each name= valuename= in=, typeof .. == datatype.table, the
+         "?" test and "@.. != null". The cue shape (module, instantiate, md.Setup.Start or
+         event_game_loaded) is the one of md/nez_research.xml, which works in game.
+         Without the Recycle mod the first do_if is false and nothing happens.
+         LIMITS: progress a save collected before this ran keeps its roll chance (Robert's
+         save has none). Every other start keeps the mod's blueprint research as it is.
+         NOT SEEN IN GAME YET. Test: recycle a ship that carries a part you have no blueprint
+         for; the report in the logbook must not list a new blueprint. -->
+    <cue name="NEZ_Unrestricted_Recycle_No_Blueprints" module="nez_rogue_xenon_unrestricted" instantiate="true">
+      <conditions>
+        <check_any>
+          <event_cue_signalled cue="md.Setup.Start"/>
+          <event_game_loaded/>
+        </check_any>
+      </conditions>
+      <delay exact="5s"/>
+      <actions>
+        <do_if value="@md.RecycleShip.Main.$options != null">
+          <set_value name="$nez_recycle_options" exact="md.RecycleShip.Main.$options"/>
+          <do_if value="typeof $nez_recycle_options == datatype.table">
+            <do_for_each name="$nez_recycle_key" valuename="$nez_recycle_entry" in="$nez_recycle_options">
+              <do_if value="typeof $nez_recycle_entry == datatype.table">
+                <do_if value="$nez_recycle_entry.$chanceIncrease?">
+                  <set_value name="$nez_recycle_entry.$chanceIncrease" exact="0"/>
+                </do_if>
+              </do_if>
+            </do_for_each>
+            <set_value name="$nez_recycle_options.$blueprintResearchBonusPercentage" exact="0"/>
+          </do_if>
+          <remove_value name="$nez_recycle_options"/>
         </do_if>
       </actions>
     </cue>

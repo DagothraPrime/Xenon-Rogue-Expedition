@@ -791,24 +791,17 @@
   <add sel="/wares/ware[@id='ship_xen_xl_destroyer_gx_01_a'][not(production[@method='xenon'])]" silent="true"><production time="526" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="3208"/><ware ware="ore" amount="2637"/><ware ware="silicon" amount="2447"/></primary></production>
   </add>
   <remove sel="/wares/ware[@id='ship_xen_xl_destroyer_gx_01_a']/production[@method='xenon']/@tags" silent="true"/>
-  <!-- ship_xen_xl_destroyer_gx_01_b (G, second variant) -->
-  <replace sel="/wares/ware[@id='ship_xen_xl_destroyer_gx_01_b'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">ship</replace>
-  <add sel="/wares/ware[@id='ship_xen_xl_destroyer_gx_01_b'][not(owner[@faction='player'])]" silent="true"><owner faction="player"/></add>
-  <add sel="/wares/ware[@id='ship_xen_xl_destroyer_gx_01_b'][not(production[@method='xenon'])]" silent="true"><production time="526" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="3208"/><ware ware="ore" amount="2637"/><ware ware="silicon" amount="2447"/></primary></production>
-  </add>
-  <remove sel="/wares/ware[@id='ship_xen_xl_destroyer_gx_01_b']/production[@method='xenon']/@tags" silent="true"/>
-  <!-- ship_xen_xl_destroyer_01_b (K, second variant) -->
-  <replace sel="/wares/ware[@id='ship_xen_xl_destroyer_01_b'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">ship</replace>
-  <add sel="/wares/ware[@id='ship_xen_xl_destroyer_01_b'][not(owner[@faction='player'])]" silent="true"><owner faction="player"/></add>
-  <add sel="/wares/ware[@id='ship_xen_xl_destroyer_01_b'][not(production[@method='xenon'])]" silent="true"><production time="526" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="2908"/><ware ware="ore" amount="2437"/><ware ware="silicon" amount="2447"/></primary></production>
-  </add>
-  <remove sel="/wares/ware[@id='ship_xen_xl_destroyer_01_b']/production[@method='xenon']/@tags" silent="true"/>
-  <!-- ship_xen_xl_carrier_01_b (I, second variant) -->
-  <replace sel="/wares/ware[@id='ship_xen_xl_carrier_01_b'][contains(@tags, 'noplayerblueprint')]/@tags" silent="true">ship</replace>
-  <add sel="/wares/ware[@id='ship_xen_xl_carrier_01_b'][not(owner[@faction='player'])]" silent="true"><owner faction="player"/></add>
-  <add sel="/wares/ware[@id='ship_xen_xl_carrier_01_b'][not(production[@method='xenon'])]" silent="true"><production time="1094" amount="1" method="xenon" name="Xenon"><primary><ware ware="energycells" amount="6049"/><ware ware="ore" amount="5070"/><ware ware="silicon" amount="5090"/></primary></production>
-  </add>
-  <remove sel="/wares/ware[@id='ship_xen_xl_carrier_01_b']/production[@method='xenon']/@tags" silent="true"/>
+  <!-- v0.7.4: the "_b" twins of the G, K and I (ship_xen_xl_destroyer_gx_01_b,
+       ship_xen_xl_destroyer_01_b, ship_xen_xl_carrier_01_b) are no longer touched here.
+       Robert's decision of 2026-12-07 is one of each ship. v0.6.9 stopped granting the twins'
+       blueprints, yet all three still showed in the build menu beside their "_a" ship. His
+       save of 2026-12-09 shows why: the player's blueprint list holds each "_b" ware directly
+       behind its "_a" ware, although nothing grants it. The Overhaul's "_b" macros carry
+       alias="<the _a macro>", so the game treats owning the "_a" blueprint as owning the twin.
+       Two steps: (1) our patches in extensions/lc4hunter_xenon_overhaul/assets/units/size_xl/
+       macros/ take the alias off the three "_b" macros; (2) the lines that made the twin wares
+       player-buildable (tag, player owner, xenon recipe) are gone, so the wares are the
+       Overhaul's own again: built by NPC Xenon only. -->
 
   <!-- ======================================================================================
        v0.6.8: Xenon people.

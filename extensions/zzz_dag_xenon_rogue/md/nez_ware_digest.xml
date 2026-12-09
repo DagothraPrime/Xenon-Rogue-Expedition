@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- md/nez_ware_digest.xml  (v0.7.4)
+     Commonwealth wares a Xenon has no use for get broken down into Ore and Silicon.
+     Unrestricted start only (the experiment bed). Robert, 2026-12-09: "a script that runs every so
+     often looking for commonwealth stuff gumming up my storage and converts it for me".
+
+     WHERE THE JUNK COMES FROM
+       Mostly the Recycle Ships and Stations mod. It pays out a recycled ship by the DEFAULT recipe
+       of every part, so a Xenon ship built from Ore and Silicon comes back as Antimatter
+       Converters, Engine Parts, Advanced Electronics and so on. On a station that has its Recycle
+       Module the mod also adds each of those as a trade ware with buying AND selling switched off
+       (md/recycleship.xml, Helper_ApplyResourcesToStation), so they sit there for good.
+
+     WHAT THIS DOES, every 10 minutes
+       On every player station that has a working NEZ Scrap Reclaimer
+       (prod_nez_xen_scrap_recycler_01_macro): each ware in storage that
+         - is a normal economy ware in container storage (ware tags "container" and "economy"),
+         - is not Energy Cells,
+         - is not a production resource, a product or a supply resource of that station,
+       is removed, and $nez_rate percent of its average value comes back as Ore and Silicon in
+       equal numbers (the shape of a vanilla Xenon part recipe). Solids and liquids are never
+       touched, so Ore, Silicon, Nividium, Raw Scrap and Scrap Metal are safe by construction.
+       A line in the logbook (Upkeep) says what was eaten and what came back.
+
+     THE SWITCH IS THE MODULE
+       No NEZ Scrap Reclaimer on a station = that station is never touched. To keep commonwealth
+       wares (a trade station later, say), keep them on a station without one.
+       Being a trade ware does NOT protect a ware here: the junk from the Recycle mod IS a trade
+       ware, and MD cannot read whether a trade ware has buying or selling switched on.
+
+     WHAT IS HELD BACK
+       Wares a research item still needs: every research queued at the player HQ, plus the items
+       in $nez_research_watch while they are not done (Diplomacy Network: 88 Advanced Composites
+       and 35 Advanced Electronics, the one research this start shows that wants commonwealth
+       wares). Only the amount still missing at the HQ is held, per Reclaimer station.
+
+     THE RATE (10 percent) AND WHY NOT MORE
+       Measured 2026-12-09 on the wares list merged in Robert's real load order (base game, DLCs,
+       28 mods; DeadAir Eco and VRO change prices and recipes): a Xenon part costs its Xenon
+       recipe, and recycling it pays up to 95 percent (75 plus the manager's skill) of its default
+       recipe. Paying more than 10 percent of that back would make two parts a free-ore machine
+       (weapon_xen_m_laser_02_mk1 and weapon_xen_m_mining_02_mk1 break even at exactly 10.0;
+       thrusters at 11.7; most Xenon shields, engines and turrets near 14.5). At 10 a stripped
+       ship gives back at most what it cost. One number, change it here.
+       Prices are read from the game at run time, nothing is hard-coded.
+
+     NOTHING IS LOST TO FULL STORAGE
+       What a station is still owed is kept per station in global.$nez_digest_owed (a table,
+       station to Credits) and paid out on a later run. Less than one Credit per ware and run
+       can be lost to rounding.
+
+     WHERE THE FORMS COME FROM
+       - instantiate + checkinterval + check_value; find_station (multiple, space, owner);
+         find_object_component (macro, object); add_cargo; cargo.{ware}.count; tables keyed by a
+         station or a ware; do_for_each with valuename and with reverse; write_to_logbook
+         (category upkeep, title, text); tags.indexof.{tag.x}: Recycle Ships and Stations,
+         md/recycleship.xml.
+       - remove_cargo (object, ware, exact, result): common.xsd, and a trade script in Robert's
+         mod list uses exactly these four attributes.
+       - global.$name? and set_value on global.$name: UPB Player NPCs.
+       - (money / 1Cr): Recycle mod and the vanilla trade scripts quoted in other mods.
+       - resources / products / supplyresources .{ware}.exists, research.list,
+         ware.research.resources.table, player.headquarters: the base game's own
+         scriptproperties.xml (8.00hf4, copied from Robert's unpacked game). The same ".exists" on
+         "tradewares" is used by a mod in his list.
+     NOT SEEN IN GAME YET: the whole cue. What I could not prove from files:
+       - that "resources" of a shipyard lists the wares its build modules want. If it does not,
+         a ware that only a default-method build needs would be eaten too. A NEZ game has none:
+         every Xenon-method recipe in the merged list takes only Energy Cells, Ore, Silicon
+         (and Nividium for one weapon, a solid).
+       - that "research" of the HQ lists an item that is still waiting for its wares.
+       - that add_cargo stops at the storage limit and reports the true amount. If it reports
+         less than it added, the station gets a little more than its due, never less.
+       - that the food and medicine of a NON-Xenon workforce count as "resources" of the
+         station. Until that is seen, do not put a Reclaimer and a commonwealth habitat on the
+         same station. The NEZ workforce eats Energy Cells, Ore and Silicon only.
+     Other starts: this cue does not exist in them (module = the unrestricted start). -->
+<mdscript name="NEZ_Ware_Digest" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="md.xsd">
+  <cues>
+
+    <cue name="NEZ_Digest_Tick" module="nez_rogue_xenon_unrestricted" instantiate="true" checkinterval="10min">
+      <conditions>
+        <check_value value="true"/>
+      </conditions>
+      <actions>
+        <!-- Settings. -->
+        <set_value name="$nez_rate" exact="10"/>
+        <create_list name="$nez_research_watch"/>
+        <append_to_list name="$nez_research_watch" exact="ware.research_diplomacy_network"/>
+
+        <!-- What each station is still owed. Created once per save. -->
+        <do_if value="not global.$nez_digest_owed?">
+          <set_value name="global.$nez_digest_owed" exact="table[]"/>
+        </do_if>
+        <set_value name="$nez_owed_table" exact="global.$nez_digest_owed"/>
+        <do_for_each name="$nez_key" valuename="$nez_val" in="$nez_owed_table" reverse="true">
+          <do_if value="not @$nez_key.exists">
+            <remove_value name="$nez_owed_table.{$nez_key}"/>
+          </do_if>
+        </do_for_each>
+
+        <!-- Research that still wants wares: the watch list while not done, and whatever the HQ has queued. -->
+        <create_list name="$nez_research_open"/>
+        <do_for_each name="$nez_r" in="$nez_research_watch">
+          <do_if value="not $nez_r.research.unlocked">
+            <append_to_list name="$nez_research_open" exact="$nez_r"/>
+          </do_if>
+        </do_for_each>
+        <set_value name="$nez_hq" exact="player.headquarters"/>
+        <do_if value="@$nez_hq.exists">
+          <set_value name="$nez_hq_research" exact="$nez_hq.research.list"/>
+          <do_for_each name="$nez_r" in="$nez_hq_research">
+            <do_if value="$nez_research_open.indexof.{$nez_r} == 0">
+              <append_to_list name="$nez_research_open" exact="$nez_r"/>
+            </do_if>
+          </do_for_each>
+        </do_if>
+        <!-- Hold table: ware to the amount that research needs in total. -->
+        <set_value name="$nez_hold" exact="table[]"/>
+        <do_for_each name="$nez_r" in="$nez_research_open">
+          <set_value name="$nez_r_wares" exact="$nez_r.research.resources.table"/>
+          <do_for_each name="$nez_rw" valuename="$nez_ra" in="$nez_r_wares">
+            <do_if value="@$nez_hold.{$nez_rw} == null">
+              <set_value name="$nez_hold.{$nez_rw}" exact="$nez_ra"/>
+            </do_if>
+            <do_else>
+              <set_value name="$nez_hold.{$nez_rw}" exact="$nez_hold.{$nez_rw} + $nez_ra"/>
+            </do_else>
+          </do_for_each>
+        </do_for_each>
+
+        <!-- Average price of one Ore and of one Silicon, in whole Credits. -->
+        <set_value name="$nez_ore_price" exact="ware.ore.averageprice / 1Cr"/>
+        <set_value name="$nez_sil_price" exact="ware.silicon.averageprice / 1Cr"/>
+
+        <find_station name="$nez_stations" multiple="true" space="player.galaxy" owner="faction.player"/>
+        <do_for_each name="$nez_st" in="$nez_stations">
+          <set_value name="$nez_mouth" exact="null"/>
+          <find_object_component name="$nez_mouth" macro="macro.prod_nez_xen_scrap_recycler_01_macro" object="$nez_st"/>
+          <do_if value="@$nez_mouth">
+
+            <!-- 1. Eat. -->
+            <set_value name="$nez_gain" exact="0"/>
+            <set_value name="$nez_report" exact="''"/>
+            <set_value name="$nez_wares" exact="$nez_st.cargo.list"/>
+            <do_for_each name="$nez_w" in="$nez_wares">
+              <do_if value="$nez_w.tags.indexof.{tag.container} and $nez_w.tags.indexof.{tag.economy} and $nez_w != ware.energycells">
+                <do_if value="not $nez_st.resources.{$nez_w}.exists and not $nez_st.products.{$nez_w}.exists and not $nez_st.supplyresources.{$nez_w}.exists">
+                  <set_value name="$nez_spare" exact="$nez_st.cargo.{$nez_w}.count"/>
+                  <!-- Research hold. At the HQ itself: keep the full need. Elsewhere: keep what the HQ still lacks. -->
+                  <do_if value="@$nez_hold.{$nez_w} != null">
+                    <set_value name="$nez_keep" exact="$nez_hold.{$nez_w}"/>
+                    <do_if value="@$nez_hq.exists">
+                      <do_if value="$nez_st != $nez_hq">
+                        <set_value name="$nez_keep" exact="$nez_keep - $nez_hq.cargo.{$nez_w}.count"/>
+                      </do_if>
+                    </do_if>
+                    <do_if value="$nez_keep gt 0">
+                      <set_value name="$nez_spare" exact="$nez_spare - $nez_keep"/>
+                    </do_if>
+                  </do_if>
+                  <do_if value="$nez_spare gt 0">
+                    <set_value name="$nez_removed" exact="0"/>
+                    <remove_cargo object="$nez_st" ware="$nez_w" exact="$nez_spare" result="$nez_removed"/>
+                    <do_if value="@$nez_removed gt 0">
+                      <set_value name="$nez_unit" exact="$nez_w.averageprice / 1Cr"/>
+                      <set_value name="$nez_gain" exact="$nez_gain + (($nez_removed)f * $nez_unit * $nez_rate / 100)i"/>
+                      <set_value name="$nez_report" operation="add" exact="'\n - %s: %s'.[$nez_w.name, $nez_removed]"/>
+                    </do_if>
+                  </do_if>
+                </do_if>
+              </do_if>
+            </do_for_each>
+
+            <!-- 2. Pay: this run's value plus what the station was still owed, in whole Ore + Silicon pairs. -->
+            <set_value name="$nez_owed" exact="$nez_gain"/>
+            <do_if value="@$nez_owed_table.{$nez_st} != null">
+              <set_value name="$nez_owed" exact="$nez_owed + $nez_owed_table.{$nez_st}"/>
+            </do_if>
+            <do_if value="$nez_owed gt 0">
+              <set_value name="$nez_units" exact="(($nez_owed)f / ($nez_ore_price + $nez_sil_price))i"/>
+              <set_value name="$nez_got_ore" exact="0"/>
+              <set_value name="$nez_got_sil" exact="0"/>
+              <do_if value="$nez_units gt 0">
+                <add_cargo object="$nez_st" ware="ware.ore" exact="$nez_units" result="$nez_got_ore"/>
+                <add_cargo object="$nez_st" ware="ware.silicon" exact="$nez_units" result="$nez_got_sil"/>
+                <set_value name="$nez_owed" exact="$nez_owed - (@$nez_got_ore * $nez_ore_price) - (@$nez_got_sil * $nez_sil_price)"/>
+                <do_if value="$nez_owed lt 0">
+                  <set_value name="$nez_owed" exact="0"/>
+                </do_if>
+              </do_if>
+              <set_value name="$nez_owed_table.{$nez_st}" exact="$nez_owed"/>
+
+              <!-- 3. Tell the player, only when something was eaten in this run. -->
+              <do_if value="$nez_gain gt 0">
+                <set_value name="$nez_text" exact="{9905001,281}.[$nez_st.name, @$nez_got_ore, @$nez_got_sil] + $nez_report"/>
+                <do_if value="$nez_owed ge ($nez_ore_price + $nez_sil_price)">
+                  <set_value name="$nez_text" operation="add" exact="{9905001,282}"/>
+                </do_if>
+                <write_to_logbook category="upkeep" title="{9905001,280}" text="$nez_text"/>
+                <debug_text chance="100" text="'NEZ digest: %s ate wares worth %s Cr after the rate, paid %s Ore and %s Silicon, still owed %s Cr'.[$nez_st.name, $nez_gain, @$nez_got_ore, @$nez_got_sil, $nez_owed]"/>
+              </do_if>
+            </do_if>
+
+          </do_if>
+        </do_for_each>
+
+        <remove_value name="$nez_owed_table"/>
+        <remove_value name="$nez_hold"/>
+        <remove_value name="$nez_stations"/>
+      </actions>
+    </cue>
+
+  </cues>
+</mdscript>
