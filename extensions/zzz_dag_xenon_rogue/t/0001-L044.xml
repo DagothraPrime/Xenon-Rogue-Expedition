@@ -20,10 +20,14 @@
     <t id="251">A Xenon SE hull with the mining gear torn out and a tow beam bolted where the turret used to be. It drags wrecks home to be eaten. One engine, no weapons, no shame.</t>
     <!-- NEZ Scrap Reclaimer (v0.7.3) -->
     <t id="260">NEZ Scrap Reclaimer</t>
-    <t id="261">A scrap recycler rebuilt to Xenon taste. It breaks scrap metal back down into Ore and Silicon, the raw substrate every Xenon hull and module is grown from. Other species make Hull Parts with theirs, which says a lot about other species.</t>
+    <t id="261">A scrap recycler rebuilt to Xenon taste. It breaks scrap metal back down into Ore and Silicon, the raw substrate every Xenon hull and module is grown from. Other species make Hull Parts with theirs, which says a lot about other species. A station that carries one also digests container wares it has no use for: every ten minutes they are broken down into a little Ore and Silicon.</t>
     <!-- NEZ crew sets (v0.7.4), libraries/people.xml -->
     <t id="270">NEZ Veteran Work Crew</t>
     <t id="271">NEZ Veteran Combat Crew</t>
+    <!-- v0.7.4: logbook texts of md/nez_ware_digest.xml (commonwealth wares broken down at a NEZ Scrap Reclaimer). -->
+    <t id="280">NEZ Scrap Reclaimer: foreign wares digested</t>
+    <t id="281">%s broke foreign wares down into %s Ore and %s Silicon. Consumed:</t>
+    <t id="282">\nOre or Silicon storage is full or missing. The rest is paid out when there is room.</t>
     <!-- PE-TM -->
     <t id="300">PE-TM Expeditionary Escort</t>
     <t id="301">A PE derivative fitted with compact subcraft support capability for expeditionary operations.</t>
