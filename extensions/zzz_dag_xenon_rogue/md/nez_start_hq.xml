@@ -3,10 +3,16 @@
   <cues>
 
     <!-- Suppress vanilla HQ/terraforming intro chatter that would fire and confuse
-         the expedition start. The station is already flagged headquarters="true" in
-         gamestarts.xml so research access is handled at the XML level, not here.
+         the expedition start.
          Boso and terraforming intro cues are cancelled to keep the start clean.
-         These can be re-enabled later when the Terraformer story arc is ready. -->
+         These can be re-enabled later when the Terraformer story arc is ready.
+         Corrected 2026-12-08 (v0.7.3): headquarters="true" on the station in gamestarts.xml
+         does NOT make it an HQ and gives no research: Robert's save shows no HQ flag on it and
+         the research menu needs a real HQ. The form that works is the game editor's own (id
+         "player_HQ_<number>", the HQ plan, story state story_hq_boso); the unrestricted start
+         has it since v0.7.3, this start does not yet.
+         Also: these five cancels did not stick in the unrestricted start's copy (issued in
+         the same instant as the game start); expect the same here. -->
     <cue name="nez_start_hq_sanity" module="nez_rogue_xenon_expedition">
       <conditions>
         <event_cue_signalled cue="md.Setup.GameStart"/>
@@ -22,8 +28,8 @@
 
     <!-- nez_start_hq_bootstrap REMOVED.
          Previously used set_faction_headquarters MD action which is unverified syntax.
-         headquarters="true" on the station in gamestarts.xml handles HQ designation
-         at spawn reliably without needing MD intervention.
+         (The belief at the time, that headquarters="true" on the station handles HQ
+         designation, was wrong: see the correction above.)
          The research block in gamestarts.xml handles research pre-completion.
          Re-add this cue if HQ designation is lost on save/reload - that would indicate
          the gamestarts attribute doesn't persist and we need the MD fallback after all. -->

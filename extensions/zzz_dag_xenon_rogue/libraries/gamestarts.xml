@@ -27,6 +27,14 @@
      v0.6.3: CPU ship gets a complete loadout, T scouts get both engines.
      v0.6.8 TEST, unrestricted start only: blueprints for the Protectyon Habitat Nodes (housing
      for workforce of our race). Crew characters of the race are global (libraries/characters.xml).
+     v0.7.3, both starts: every start ship has a pilot of our race with a skill floor
+     (<pilot race="nezxenon">, confirmed in game on the N fighters of v0.7.2). Skills run 0 to 15,
+     three points to a star: piloting 6 / morale 6 as the standard, 8 / 8 on the T scouts (the
+     explore orders Robert uses want two stars), 7 / 6 on the N fighters. The SE miners start
+     empty; their energy cells ride on the SE-T (2000).
+     v0.7.3, unrestricted start only: the miners are subordinates of the yard, the yard is an
+     ordinary station, and a real player HQ sits 60 km away so research works. See the comments
+     in that start.
      MD: story cues use module="nez_rogue_xenon_expedition"; md/nez_start_unrestricted.xml covers
      the unrestricted start. -->
 <diff>
@@ -214,9 +222,15 @@
                 <crew role="service" exact="0"/>
               </crew>
             </loadout>
-            <cargo>
-              <ware ware="energycells" amount="500"/>
-            </cargo>
+            <pilot race="nezxenon">
+              <skills>
+                <skill type="boarding" value="3"/>
+                <skill type="engineering" value="3"/>
+                <skill type="management" value="3"/>
+                <skill type="morale" value="6"/>
+                <skill type="piloting" value="6"/>
+              </skills>
+            </pilot>
             <people fillpercent="100"/>
           </ship>
 
@@ -251,8 +265,17 @@
               </crew>
             </loadout>
             <cargo>
-              <ware ware="energycells" amount="500"/>
+              <ware ware="energycells" amount="2000"/>
             </cargo>
+            <pilot race="nezxenon">
+              <skills>
+                <skill type="boarding" value="3"/>
+                <skill type="engineering" value="3"/>
+                <skill type="management" value="3"/>
+                <skill type="morale" value="6"/>
+                <skill type="piloting" value="6"/>
+              </skills>
+            </pilot>
             <people fillpercent="100"/>
           </ship>
 
@@ -278,6 +301,15 @@
                 <thruster macro="thruster_gen_s_combat_01_mk2_macro"/>
               </virtualmacros>
             </loadout>
+            <pilot race="nezxenon">
+              <skills>
+                <skill type="boarding" value="3"/>
+                <skill type="engineering" value="3"/>
+                <skill type="management" value="3"/>
+                <skill type="morale" value="8"/>
+                <skill type="piloting" value="8"/>
+              </skills>
+            </pilot>
             <people fillpercent="100"/>
           </ship>
 
@@ -332,6 +364,15 @@
               <ware ware="ore" amount="400"/>
               <ware ware="silicon" amount="400"/>
             </cargo>
+            <pilot race="nezxenon">
+              <skills>
+                <skill type="boarding" value="3"/>
+                <skill type="engineering" value="3"/>
+                <skill type="management" value="3"/>
+                <skill type="morale" value="6"/>
+                <skill type="piloting" value="6"/>
+              </skills>
+            </pilot>
             <people fillpercent="100"/>
           </ship>
 
@@ -362,6 +403,15 @@
                 <thruster macro="thruster_gen_m_combat_01_mk3_macro"/>
               </virtualmacros>
             </loadout>
+            <pilot race="nezxenon">
+              <skills>
+                <skill type="boarding" value="3"/>
+                <skill type="engineering" value="3"/>
+                <skill type="management" value="3"/>
+                <skill type="morale" value="6"/>
+                <skill type="piloting" value="6"/>
+              </skills>
+            </pilot>
             <people fillpercent="100"/>
           </ship>
 
@@ -388,12 +438,12 @@
                 <thruster macro="thruster_gen_s_combat_01_mk2_macro"/>
               </virtualmacros>
             </loadout>
-            <pilot race="xenon">
+            <pilot race="nezxenon">
               <skills>
                 <skill type="boarding" value="3"/>
                 <skill type="engineering" value="3"/>
-                <skill type="management" value="2"/>
-                <skill type="morale" value="5"/>
+                <skill type="management" value="3"/>
+                <skill type="morale" value="6"/>
                 <skill type="piloting" value="7"/>
               </skills>
             </pilot>
@@ -404,7 +454,9 @@
                (libraries/constructionplans.xml), Robert's in-game layout: the Xenon XL yard, the
                standard S/M Ship Fabrication (since v0.7.2, in place of the Xenon S and M build
                modules, which never built), a pier and two dock areas.
-               headquarters="true" was never checked on its own in game. -->
+               headquarters="true" does nothing (checked in Robert's save of 2026-12-08: no HQ
+               flag, no research). Left as it is in this start; the unrestricted start has the
+               working HQ form since v0.7.3. -->
           <station id="nez_expedition_station" macro="station_pla_headquarters_base_01_macro" headquarters="true">
             <location sector="cluster_rem30_sector001_macro">
               <position x="47000" z="0"/>
@@ -476,7 +528,7 @@
                 <thruster macro="thruster_gen_xl_allround_01_mk1_macro"/>
               </virtualmacros>
             </loadout>
-            <pilot>
+            <pilot race="nezxenon">
               <skills>
                 <skill type="boarding" value="15"/>
                 <skill type="engineering" value="15"/>
@@ -538,6 +590,13 @@
           <ware ware="module_nez_xen_hab_s_01"/>
           <ware ware="module_nez_xen_hab_m_01"/>
           <ware ware="module_nez_xen_hab_l_01"/>
+          <!-- v0.7.3 TEST (this start only): salvage. The tug, its tow beam, the base game's
+               Scrap Processor (raw scrap to scrap metal) and our Scrap Reclaimer (scrap metal
+               to Ore and Silicon). Recipes: libraries/wares.xml. -->
+          <ware ware="ship_xen_m_tug_se_01"/>
+          <ware ware="turret_gen_m_scrapbeam_01_mk1"/>
+          <ware ware="module_gen_proc_scrapworks"/>
+          <ware ware="module_nez_xen_prod_scrap_recycler_01"/>
           <!-- Drones -->
           <ware ware="ship_gen_xs_cargodrone_empty_01_a"/>
           <ware ware="ship_gen_xs_buildingdrone_01_a"/>
@@ -747,7 +806,66 @@
         </ship>
 
         <property>
-          <ship id="nezu_miner_alpha" count="3" macro="ship_xen_m_miner_solid_01_a_macro">
+          <!-- v0.7.3, unrestricted start only (experiment bed):
+               1. The Xenon yard uses station_gen_factory_base_01_macro, the base every ordinary
+                  player station has (865 stations in Robert's save; the game's own gamestart
+                  editor picks it for every station that is not the HQ). It was on the HQ base
+                  macro with headquarters="true"; that attribute did nothing (no HQ flag in the
+                  save, nothing in the log) and is gone here. Plan: still nez_xenon_test_station.
+               2. The stations now come FIRST in <property>, the order the game's own editor
+                  writes, because the three SE miners name the yard as their commander. -->
+          <station id="nezu_expedition_station" macro="station_gen_factory_base_01_macro">
+            <location sector="cluster_rem30_sector001_macro">
+              <position x="47000" z="0"/>
+            </location>
+            <construction ref="nez_xenon_test_station"/>
+            <cargo>
+              <ware ware="energycells" amount="12000"/>
+              <ware ware="ore" amount="2200"/>
+              <ware ware="silicon" amount="2200"/>
+              <ware ware="ship_xen_s_fightingdrone_01" amount="12"/>
+              <ware ware="ship_gen_xs_cargodrone_empty_01_a" amount="6"/>
+              <ware ware="ship_gen_xs_repairdrone_01_a" amount="6"/>
+            </cargo>
+            <manager>
+              <skills>
+                <skill type="boarding" value="6"/>
+                <skill type="engineering" value="8"/>
+                <skill type="management" value="15"/>
+                <skill type="morale" value="8"/>
+                <skill type="piloting" value="4"/>
+              </skills>
+            </manager>
+          </station>
+
+          <!-- v0.7.3: a real player HQ, parked 60 km from the yard, so research works.
+               This is the exact form the game's own Custom Gamestart editor writes (read from its
+               UI code, customgame.xpl, and from an editor export in the Xenon Start mod): id
+               "player_HQ_<number>", macro station_pla_headquarters_base_01_macro, plan
+               x4ep1_playerheadquarters_with_dock, plus the story state story_hq_boso in <universe>
+               below. The editor only lets you pick research when that story state is set.
+               Boso Ta comes with it. Research costs are the vanilla ones. -->
+          <station id="player_HQ_1765200000" macro="station_pla_headquarters_base_01_macro">
+            <location sector="cluster_rem30_sector001_macro">
+              <position x="47000" z="60000"/>
+            </location>
+            <construction ref="x4ep1_playerheadquarters_with_dock"/>
+            <manager>
+              <skills>
+                <skill type="boarding" value="6"/>
+                <skill type="engineering" value="8"/>
+                <skill type="management" value="15"/>
+                <skill type="morale" value="8"/>
+                <skill type="piloting" value="4"/>
+              </skills>
+            </manager>
+          </station>
+
+          <!-- v0.7.3: the miners start as subordinates of the yard. commander="<station id>" on
+               a miner is the form the game's own gamestart editor writes; the game picks the
+               assignment. They also start with empty holds: the 500 energy cells each carried
+               went to the SE-T. -->
+          <ship id="nezu_miner_alpha" count="3" commander="nezu_expedition_station" macro="ship_xen_m_miner_solid_01_a_macro">
             <location sector="cluster_rem30_sector001_macro">
               <position x="36000" z="8000"/>
             </location>
@@ -771,9 +889,15 @@
                 <crew role="service" exact="0"/>
               </crew>
             </loadout>
-            <cargo>
-              <ware ware="energycells" amount="500"/>
-            </cargo>
+            <pilot race="nezxenon">
+              <skills>
+                <skill type="boarding" value="3"/>
+                <skill type="engineering" value="3"/>
+                <skill type="management" value="3"/>
+                <skill type="morale" value="6"/>
+                <skill type="piloting" value="6"/>
+              </skills>
+            </pilot>
             <people fillpercent="100"/>
           </ship>
 
@@ -808,8 +932,61 @@
               </crew>
             </loadout>
             <cargo>
-              <ware ware="energycells" amount="500"/>
+              <ware ware="energycells" amount="2000"/>
             </cargo>
+            <pilot race="nezxenon">
+              <skills>
+                <skill type="boarding" value="3"/>
+                <skill type="engineering" value="3"/>
+                <skill type="management" value="3"/>
+                <skill type="morale" value="6"/>
+                <skill type="piloting" value="6"/>
+              </skills>
+            </pilot>
+            <people fillpercent="100"/>
+          </ship>
+
+          <!-- v0.7.3 TEST (this start only): one SE-TG salvage tug, so towing can be tried in the
+               first minutes without building anything. Loadout is the SE-T's (same hull, same
+               slot names) with the tow beam in the turret slot, the only part that slot takes.
+               Pilot at 8 / 8: order.salvage.routine asks for skill 40, and its range is the
+               pilot's piloting skill (or the commander's manager) divided by 3.
+               No commander on purpose: which assignment the game gives a tug under a station
+               in a gamestart is not known. Assign it by hand once the yard has a Scrap
+               Processor. -->
+          <ship id="nezu_tug_alpha" count="1" macro="ship_xen_m_tug_se_01_macro">
+            <location sector="cluster_rem30_sector001_macro">
+              <position x="36500" z="9000"/>
+            </location>
+            <loadout>
+              <macros>
+                <engine macro="engine_xen_m_virtual_01_mk1_macro" path="../con_engine_01"/>
+                <shield macro="shield_xen_m_virtual_01_mk1_macro" path="../con_shield_01"/>
+                <turret macro="turret_gen_m_scrapbeam_01_mk1_macro" path="../con_turret_m_01"/>
+              </macros>
+              <software>
+                <software ware="software_flightassistmk1"/>
+                <software ware="software_scannerlongrangemk1"/>
+                <software ware="software_scannerobjectmk1"/>
+                <software ware="software_trademk1"/>
+              </software>
+              <virtualmacros>
+                <thruster macro="thruster_gen_m_allround_01_mk1_macro"/>
+              </virtualmacros>
+              <crew>
+                <crew role="marine" exact="0"/>
+                <crew role="service" exact="4"/>
+              </crew>
+            </loadout>
+            <pilot race="nezxenon">
+              <skills>
+                <skill type="boarding" value="3"/>
+                <skill type="engineering" value="3"/>
+                <skill type="management" value="3"/>
+                <skill type="morale" value="8"/>
+                <skill type="piloting" value="8"/>
+              </skills>
+            </pilot>
             <people fillpercent="100"/>
           </ship>
 
@@ -835,6 +1012,15 @@
                 <thruster macro="thruster_gen_s_combat_01_mk2_macro"/>
               </virtualmacros>
             </loadout>
+            <pilot race="nezxenon">
+              <skills>
+                <skill type="boarding" value="3"/>
+                <skill type="engineering" value="3"/>
+                <skill type="management" value="3"/>
+                <skill type="morale" value="8"/>
+                <skill type="piloting" value="8"/>
+              </skills>
+            </pilot>
             <people fillpercent="100"/>
           </ship>
 
@@ -891,6 +1077,15 @@
               <ware ware="ore" amount="400"/>
               <ware ware="silicon" amount="400"/>
             </cargo>
+            <pilot race="nezxenon">
+              <skills>
+                <skill type="boarding" value="3"/>
+                <skill type="engineering" value="3"/>
+                <skill type="management" value="3"/>
+                <skill type="morale" value="6"/>
+                <skill type="piloting" value="6"/>
+              </skills>
+            </pilot>
             <people fillpercent="100"/>
           </ship>
 
@@ -921,6 +1116,15 @@
                 <thruster macro="thruster_gen_m_combat_01_mk3_macro"/>
               </virtualmacros>
             </loadout>
+            <pilot race="nezxenon">
+              <skills>
+                <skill type="boarding" value="3"/>
+                <skill type="engineering" value="3"/>
+                <skill type="management" value="3"/>
+                <skill type="morale" value="6"/>
+                <skill type="piloting" value="6"/>
+              </skills>
+            </pilot>
             <people fillpercent="100"/>
           </ship>
 
@@ -947,48 +1151,17 @@
                 <thruster macro="thruster_gen_s_combat_01_mk2_macro"/>
               </virtualmacros>
             </loadout>
-            <!-- v0.7.2, experiment (unrestricted start only): race "nezxenon" instead of "xenon".
-                 race="xenon" gave the three N fighters the base game Xenon computer pilot
-                 (character_xenon_generic_01_macro): no name ("Unknown"), no comm, no body.
-                 Read from Robert's saves of 2026-12-07. With "nezxenon" the pick should fall on
-                 one of our NEZ pilot characters. If these three come out as droids, the other
-                 start ships and the story start get the same attribute. -->
             <pilot race="nezxenon">
               <skills>
                 <skill type="boarding" value="3"/>
                 <skill type="engineering" value="3"/>
-                <skill type="management" value="2"/>
-                <skill type="morale" value="5"/>
+                <skill type="management" value="3"/>
+                <skill type="morale" value="6"/>
                 <skill type="piloting" value="7"/>
               </skills>
             </pilot>
             <people fillpercent="100"/>
           </ship>
-
-          <!-- v0.6.6: same test station plan as the story start (see the comment there) -->
-          <station id="nezu_expedition_station" macro="station_pla_headquarters_base_01_macro" headquarters="true">
-            <location sector="cluster_rem30_sector001_macro">
-              <position x="47000" z="0"/>
-            </location>
-            <construction ref="nez_xenon_test_station"/>
-            <cargo>
-              <ware ware="energycells" amount="12000"/>
-              <ware ware="ore" amount="2200"/>
-              <ware ware="silicon" amount="2200"/>
-              <ware ware="ship_xen_s_fightingdrone_01" amount="12"/>
-              <ware ware="ship_gen_xs_cargodrone_empty_01_a" amount="6"/>
-              <ware ware="ship_gen_xs_repairdrone_01_a" amount="6"/>
-            </cargo>
-            <manager>
-              <skills>
-                <skill type="boarding" value="6"/>
-                <skill type="engineering" value="8"/>
-                <skill type="management" value="15"/>
-                <skill type="morale" value="8"/>
-                <skill type="piloting" value="4"/>
-              </skills>
-            </manager>
-          </station>
 
           <ship id="nezu_cpu_ship" create="before" macro="nez_xen_cpu_factory_01_macro">
             <location sector="cluster_rem30_sector001_macro">
@@ -1042,7 +1215,7 @@
                 <thruster macro="thruster_gen_xl_allround_01_mk1_macro"/>
               </virtualmacros>
             </loadout>
-            <pilot>
+            <pilot race="nezxenon">
               <skills>
                 <skill type="boarding" value="15"/>
                 <skill type="engineering" value="15"/>
@@ -1064,6 +1237,11 @@
             <relation faction="player" otherfaction="yaki" relation="0"/>
           </relations>
         </factions>
+        <!-- v0.7.3: "the player HQ exists and Boso Ta is in it". Written by the game's own
+             gamestart editor whenever an HQ is added; research needs it. -->
+        <stories>
+          <story ref="story_hq_boso" state="1"/>
+        </stories>
       </universe>
     </gamestart>
   </add>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- md/nez_blueprint_topup.xml  (v0.7.1)
+<!-- md/nez_blueprint_topup.xml  (v0.7.1, v0.7.3)
      Blueprints a later version adds to the starts never reach a save made before it: the
      <blueprints> list in gamestarts.xml and the md.Setup.GameStart cues only run for a new game.
      These two cues run on every load and on a new game, one per start, and hand out what was
@@ -13,7 +13,11 @@
      v0.7.1: module_gen_build_dockarea_m_01, the S/M Ship Fabrication. See libraries/wares.xml for
      why the Xenon S and M fabrication modules of the start station never build anything.
 
-     When a version adds blueprints to gamestarts.xml, add the same wares to BOTH cues here. -->
+     v0.7.3: the four salvage blueprints (SE-TG tug, tow beam, Scrap Processor, NEZ Scrap
+     Reclaimer), unrestricted start only, because only that start's <blueprints> list has them.
+
+     When a version adds blueprints to a start in gamestarts.xml, add the same wares to that
+     start's cue here. -->
 <mdscript name="nez_blueprint_topup" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="md.xsd">
   <cues>
 
@@ -27,6 +31,11 @@
       <delay exact="1ms"/>
       <actions>
         <add_blueprints wares="ware.module_gen_build_dockarea_m_01"/>
+        <!-- v0.7.3: salvage (this start only) -->
+        <add_blueprints wares="ware.ship_xen_m_tug_se_01"/>
+        <add_blueprints wares="ware.turret_gen_m_scrapbeam_01_mk1"/>
+        <add_blueprints wares="ware.module_gen_proc_scrapworks"/>
+        <add_blueprints wares="ware.module_nez_xen_prod_scrap_recycler_01"/>
       </actions>
     </cue>
 

@@ -6,5 +6,7 @@
          weapon slot). v0.6.7 to v0.6.9 used the vanilla component ship_xen_m_miner_solid_01. -->
     <entry name="ship_xen_m_transport_se_01" value="extensions\zzz_dag_xenon_rogue\assets\units\size_m\ship_xen_m_transport_se_01" />
     <entry name="ship_xen_xl_builder_heb_01" value="extensions\zzz_dag_xenon_rogue\assets\units\size_l\ship_xen_xl_builder_heb_01" />
+    <!-- v0.7.3: SE-TG salvage tug: the SE-T hull with the turret slot retagged for the tow beam. -->
+    <entry name="ship_xen_m_tug_se_01" value="extensions\zzz_dag_xenon_rogue\assets\units\size_m\ship_xen_m_tug_se_01" />
   </add>
 </diff>

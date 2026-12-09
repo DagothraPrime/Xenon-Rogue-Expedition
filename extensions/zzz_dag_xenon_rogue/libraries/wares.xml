@@ -47,6 +47,38 @@
   </ware>
 </add>
 
+<!-- v0.7.3: SE-TG salvage tug (assets/units/size_m/macros/ship_xen_m_tug_se_01_macro.xml).
+     Same hull as the SE-T, so the same recipe and price. The vanilla tug costs 136 Energy Cells
+     and 375 Hull Parts. -->
+<add sel="/wares">
+  <ware id="ship_xen_m_tug_se_01"
+        name="{9905001,250}"
+        description="{9905001,251}"
+        transport="ship"
+        volume="1"
+        tags="ship">
+    <price min="89250" average="105000" max="120750"/>
+    <production time="16" amount="1" method="default" name="{20206,601}">
+      <primary>
+        <ware ware="energycells" amount="110"/>
+        <ware ware="ore" amount="88"/>
+        <ware ware="silicon" amount="88"/>
+      </primary>
+    </production>
+    <production time="16" amount="1" method="xenon" name="{20206,601}">
+      <primary>
+        <ware ware="energycells" amount="110"/>
+        <ware ware="ore" amount="88"/>
+        <ware ware="silicon" amount="88"/>
+      </primary>
+    </production>
+    <component ref="ship_xen_m_tug_se_01_macro"/>
+    <restriction licence="generaluseship"/>
+    <owner faction="player"/>
+    <owner faction="xenon"/>
+  </ware>
+</add>
+
 <add sel="/wares">
   <ware id="ship_xen_xl_builder_heb_01"
         name="{9905001,400}"
@@ -984,5 +1016,236 @@
         <ware ware="silicon" amount="290"/>
       </primary>
     </production>
+  </add>
+
+  <!-- v0.7.3: the two missiles of the Timelines flagship (Sapporo). VRO hands every player the
+       Sapporo, its parts and these missiles 10 seconds into every new game (VRO md/vroinstall.xml,
+       "Adding all timelines blueprints"). Every other missile blueprint already has a Xenon
+       recipe, so these two were the whole reason the CPU ship (a resupplier stocks parts for
+       every missile blueprint the player owns) asked for Smart Chips and Missile Components in
+       Robert's clean v0.7.2 run. Numbers: VRO's own Xenon missile recipe (2 / 2 / 2, time 3).
+       This also fixes a save that already holds the blueprints. Guarded and silent. -->
+  <add sel="/wares/ware[@id='missile_flagship_heavy_mk1'][not(production[@method='xenon'])]" silent="true">
+    <production time="3" amount="1" method="xenon" name="Xenon">
+      <primary>
+        <ware ware="energycells" amount="2"/>
+        <ware ware="ore" amount="2"/>
+        <ware ware="silicon" amount="2"/>
+      </primary>
+    </production>
+  </add>
+  <add sel="/wares/ware[@id='missile_flagship_light_mk1'][not(production[@method='xenon'])]" silent="true">
+    <production time="3" amount="1" method="xenon" name="Xenon">
+      <primary>
+        <ware ware="energycells" amount="2"/>
+        <ware ware="ore" amount="2"/>
+        <ware ware="silicon" amount="2"/>
+      </primary>
+    </production>
+  </add>
+
+  <!-- v0.7.3: the eight Ventures station modules. They sit in the player's blueprint list in
+       Robert's save and only had the standard recipe (Claytronics, Energy Cells, Hull Parts).
+       Xenon recipe by the base game's own ratio for a standard module with E Energy Cells:
+       E Energy Cells, 2.53 E Ore, 1.48 E Silicon (module_arg_def_disc_01: 196 / 496 / 290).
+       Build time unchanged. Guarded and silent. -->
+  <add sel="/wares/ware[@id='module_gen_conn_venturerbase_01'][not(production[@method='xenon'])]" silent="true">
+    <production time="59" amount="1" method="xenon" name="Xenon">
+      <primary>
+        <ware ware="energycells" amount="34"/>
+        <ware ware="ore" amount="86"/>
+        <ware ware="silicon" amount="50"/>
+      </primary>
+    </production>
+  </add>
+  <add sel="/wares/ware[@id='module_gen_conn_venturerbase_02'][not(production[@method='xenon'])]" silent="true">
+    <production time="53" amount="1" method="xenon" name="Xenon">
+      <primary>
+        <ware ware="energycells" amount="27"/>
+        <ware ware="ore" amount="68"/>
+        <ware ware="silicon" amount="40"/>
+      </primary>
+    </production>
+  </add>
+  <add sel="/wares/ware[@id='module_gen_conn_venturerbase_03'][not(production[@method='xenon'])]" silent="true">
+    <production time="72" amount="1" method="xenon" name="Xenon">
+      <primary>
+        <ware ware="energycells" amount="37"/>
+        <ware ware="ore" amount="94"/>
+        <ware ware="silicon" amount="55"/>
+      </primary>
+    </production>
+  </add>
+  <add sel="/wares/ware[@id='module_gen_conn_venturercross_01'][not(production[@method='xenon'])]" silent="true">
+    <production time="47" amount="1" method="xenon" name="Xenon">
+      <primary>
+        <ware ware="energycells" amount="24"/>
+        <ware ware="ore" amount="61"/>
+        <ware ware="silicon" amount="36"/>
+      </primary>
+    </production>
+  </add>
+  <add sel="/wares/ware[@id='module_gen_conn_venturervertical_01'][not(production[@method='xenon'])]" silent="true">
+    <production time="38" amount="1" method="xenon" name="Xenon">
+      <primary>
+        <ware ware="energycells" amount="20"/>
+        <ware ware="ore" amount="51"/>
+        <ware ware="silicon" amount="30"/>
+      </primary>
+    </production>
+  </add>
+  <add sel="/wares/ware[@id='module_gen_conn_venturervertical_02'][not(production[@method='xenon'])]" silent="true">
+    <production time="52" amount="1" method="xenon" name="Xenon">
+      <primary>
+        <ware ware="energycells" amount="26"/>
+        <ware ware="ore" amount="66"/>
+        <ware ware="silicon" amount="38"/>
+      </primary>
+    </production>
+  </add>
+  <add sel="/wares/ware[@id='module_gen_dock_m_venturer_01'][not(production[@method='xenon'])]" silent="true">
+    <production time="390" amount="1" method="xenon" name="Xenon">
+      <primary>
+        <ware ware="energycells" amount="140"/>
+        <ware ware="ore" amount="354"/>
+        <ware ware="silicon" amount="207"/>
+      </primary>
+    </production>
+  </add>
+  <add sel="/wares/ware[@id='module_gen_ventureplatform_cross_01'][not(production[@method='xenon'])]" silent="true">
+    <production time="179" amount="1" method="xenon" name="Xenon">
+      <primary>
+        <ware ware="energycells" amount="100"/>
+        <ware ware="ore" amount="253"/>
+        <ware ware="silicon" amount="148"/>
+      </primary>
+    </production>
+  </add>
+
+  <!-- v0.7.3: salvage for the NEZ, part 1 (Robert, 2026-12-08: the vanilla loop of dragging
+       wrecks home and processing them). Both wares are base game and have only a standard
+       recipe; these are Xenon-method recipes, guarded and silent like the others, so nothing
+       changes for a start that does not build on the Xenon method.
+       - Tow beam turret_gen_m_scrapbeam_01_mk1 (standard: 2 Advanced Electronics, 75 Energy
+         Cells, 10 Turret Components, 20 s). The SE-TG tug cannot be built without it. Numbers
+         follow the base game's own Xenon turret recipes: Energy Cells as on the standard
+         recipe, a little Ore and Silicon (its Xenon M gatling: 20 / 20 / 20).
+       - Scrap Processor module_gen_proc_scrapworks (standard: 178 Claytronics, 162 Energy
+         Cells, 733 Hull Parts, 566 s). It turns raw scrap into scrap metal for 10 Energy Cells
+         a piece, which a Xenon can pay. Its standard recipe is not in the usual module
+         proportions, so the vanilla Xenon module ratio (E Energy Cells, 2.53 E Ore, 1.48 E
+         Silicon) is applied to the E of a normal module of the same material value (366).
+       The vanilla Scrap Recycler gets no Xenon recipe on purpose: it turns scrap metal into
+       Hull Parts and Claytronics, which a Xenon cannot use. The NEZ Scrap Reclaimer below is
+       our copy of it that makes Ore and Silicon. -->
+  <add sel="/wares/ware[@id='turret_gen_m_scrapbeam_01_mk1'][not(production[@method='xenon'])]" silent="true">
+    <production time="20" amount="1" method="xenon" name="Xenon">
+      <primary>
+        <ware ware="energycells" amount="75"/>
+        <ware ware="ore" amount="10"/>
+        <ware ware="silicon" amount="10"/>
+      </primary>
+    </production>
+  </add>
+  <add sel="/wares/ware[@id='module_gen_proc_scrapworks'][not(production[@method='xenon'])]" silent="true">
+    <production time="566" amount="1" method="xenon" name="Xenon">
+      <primary>
+        <ware ware="energycells" amount="366"/>
+        <ware ware="ore" amount="926"/>
+        <ware ware="silicon" amount="542"/>
+      </primary>
+    </production>
+  </add>
+
+  <!-- v0.7.3: salvage for the NEZ, part 2: the NEZ Scrap Reclaimer.
+       Module ware for assets/structures/production/macros/prod_nez_xen_scrap_recycler_01_macro.xml
+       (the base game's Scrap Recycler with Ore and Silicon as products). Price, build time and
+       licence are the vanilla recycler's (module_gen_prod_scrap_recycler: 300 Claytronics, 600
+       Energy Cells, 1100 Hull Parts, 777 s, which IS in the usual module proportions); the
+       recipe is the vanilla Xenon module ratio on its 600 Energy Cells. Owner: the player only,
+       like our habitat modules, so no NPC faction builds or sells it. -->
+  <add sel="/wares">
+    <ware id="module_nez_xen_prod_scrap_recycler_01" name="{9905001,260}" description="{9905001,261}" transport="container" volume="1" tags="module">
+      <price min="1628494" average="1915875" max="2203256"/>
+      <production time="777" amount="1" method="default" name="{20206,101}">
+        <primary>
+          <ware ware="energycells" amount="600"/>
+          <ware ware="ore" amount="1518"/>
+          <ware ware="silicon" amount="888"/>
+        </primary>
+      </production>
+      <production time="777" amount="1" method="xenon" name="{20206,601}">
+        <primary>
+          <ware ware="energycells" amount="600"/>
+          <ware ware="ore" amount="1518"/>
+          <ware ware="silicon" amount="888"/>
+        </primary>
+      </production>
+      <component ref="prod_nez_xen_scrap_recycler_01_macro"/>
+      <restriction licence="station_gen_basic"/>
+      <owner faction="player"/>
+    </ware>
+  </add>
+
+  <!-- v0.7.3: what the NEZ Scrap Reclaimer makes: Ore and Silicon by the base game's "recycling"
+       method, the method its Scrap Recycler uses for Hull Parts (3500 Energy Cells + 75 scrap
+       metal = 200 Hull Parts in 300 s, worth 41 800 Cr at average price) and Claytronics.
+       Same inputs and time here; the amounts give about the same value: 800 Ore = 40 000 Cr,
+       300 Silicon = 39 000 Cr. Attributes, tags and the workforce effect are copied from the
+       vanilla Hull Parts recipe.
+       GLOBAL, and the only global part of the salvage work: Ore and Silicon are base game
+       wares, so in EVERY start their encyclopedia page gains a "Recycling" recipe. Nothing
+       uses it unless a station has a module whose macro lists Ore or Silicon with this method,
+       and the only such module is ours, which only the player can build and only a NEZ start
+       gets the blueprint for. A production module makes exactly the wares its own macro names
+       (prod_gen_scrap_recycler_macro: wares="claytronics hullparts"), so the vanilla recycler
+       is not changed by this. Guarded in case another mod gives these wares the same method. -->
+  <add sel="/wares/ware[@id='ore'][not(production[@method='recycling'])]" silent="true">
+    <production time="300" amount="800" method="recycling" name="{20206,1101}" tags="noplayerbuild recycling">
+      <primary>
+        <ware ware="energycells" amount="3500"/>
+        <ware ware="scrapmetal" amount="75"/>
+      </primary>
+      <effects>
+        <effect type="work" product="0.37"/>
+      </effects>
+    </production>
+  </add>
+  <add sel="/wares/ware[@id='silicon'][not(production[@method='recycling'])]" silent="true">
+    <production time="300" amount="300" method="recycling" name="{20206,1101}" tags="noplayerbuild recycling">
+      <primary>
+        <ware ware="energycells" amount="3500"/>
+        <ware ware="scrapmetal" amount="75"/>
+      </primary>
+      <effects>
+        <effect type="work" product="0.37"/>
+      </effects>
+    </production>
+  </add>
+
+  <!-- v0.7.3: NEZ Teleportation, our own research item (Robert's call, 2026-12-08: copies of
+       our own, seen only in the NEZ starts, vanilla research left alone).
+       - Cost: 2000 Energy Cells, 1000 Ore, 500 Silicon. Vanilla Teleportation is 100 Advanced
+         Electronics and 2000 Energy Cells; at average prices that is 147k Cr against 133k Cr.
+         Solid wares are legal research inputs: the base game asks for Nividium, and every
+         Xenon Ships Research item asks for Ore and Silicon.
+       - Same ware form as Xenon Ships Research's own items (research_xen_blueprint_f).
+       - Seen only in our starts: the research menu lists a research ware only once its
+         encyclopedia entry is known, and only md/nez_research.xml makes this one known.
+       - Finishing it completes vanilla research_teleportation by script (md/nez_research.xml),
+         because the teleport itself is wired to the vanilla item.
+       The vanilla item and its cost are NOT changed. (An earlier commit of this version
+       replaced the vanilla cost for every start; that is gone.) -->
+  <add sel="/wares">
+    <ware id="research_nez_teleportation" name="{9905001,800}" description="{9905001,801}" transport="research" volume="1" tags="research" sortorder="101">
+      <price min="1" average="1" max="1"/>
+      <research time="600">
+        <primary>
+          <ware ware="energycells" amount="2000"/>
+          <ware ware="ore" amount="1000"/>
+          <ware ware="silicon" amount="500"/>
+        </primary>
+      </research>
+    </ware>
   </add>
 </diff>

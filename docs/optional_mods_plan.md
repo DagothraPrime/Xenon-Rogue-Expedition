@@ -423,6 +423,95 @@ Robert asked for a Xenon recipe on the Recycle Module so a Xenon station can car
 6. Recycling: recycle one ship at the station (no module needed), note what lands in storage; with the Recycle mod's blueprint, the Recycle Module is priced in energy cells, ore and silicon.
 7. Watch items: NPC Xenon ships restocking at the player's yard (who pays, does it block the queue); the Xenon job helper listing the player station as a shipyard.
 
+## In-game results on v0.7.2 (2026-12-08, Robert, new unrestricted start, "upb Player NPCs" off, save of 9:30 AM and its log)
+Robert's notes, checked against the save and log.
+- Start pilots: the three N fighters have NEZ pilots (the `<pilot race="nezxenon">` experiment works). Every start ship without a `<pilot>` element got a person of a random race; one T happened to draw a NEZ.
+- Built at the yard, no habitat: the T got a NEZ captain, the PE a captain of another race. That is the base game's rule for a yard without workforce (any rookie pilot from the player's pool). "Unknown" did not come back, so the old "Unknown" captains were the UPB mod.
+- Build menu: Q, LX, SE-T and Y look right to him.
+- Recycling works without the module. The Recycle mod wrote both reports to the logbook, and they are in the save:
+  - T: 104 Energy Cells, 43 Ore, 39 Silicon, 2 Antimatter Converters.
+  - PE: 247 Energy Cells, 79 Ore, 79 Silicon, 288 Antimatter Converters, 174 Engine Parts, 74 Advanced Electronics, 78 Weapon Components, 61 Turret Components, 23 Field Coils, 23 Shield Components.
+  - Why the standard wares: the mod pays out each part's STANDARD recipe (`$_ware.resources`), not the recipe it was built with. Xenon hulls, engines and shields have Xenon wares there. The generic thrusters, `weapon_xen_m_laser_02_mk1`, `weapon_xen_m_beam_01_mk1`, `turret_xen_m_gatling_01_mk1` / `_02_mk1` and flares have the standard wares there. Side effect worth keeping in mind: this is the only source of research wares a Xenon player has today (see the research costs below).
+- CPU ship still asks for Smart Chips and Missile Components. Cause found, and it is not the CPU ship: see the next point.
+- The Timelines blueprints (racers, Xperimental Shuttle, three Terran ships, the Sapporo with parts and missiles, Antigone station modules) are handed out by VRO, not by Timelines: `md/vroinstall.xml`, sub-cue `VRO_ishields_encyclopedia`, 10 seconds after game start, in every start. The CPU ship is a resupplier and stocks parts for every missile blueprint the player owns. All other missile blueprints have a Xenon recipe; the two Sapporo missiles (`missile_flagship_heavy_mk1`, `missile_flagship_light_mk1`) do not. The station's buy list shows the same thing for ship parts (Hull Parts, Engine Parts, Advanced Electronics and so on).
+- Logbook broke at about 9:12 AM (game time 1984 s, eleven errors up to 2970 s). Not our mod. Clicking the Ventures tab of the logbook makes the menu call `OnlineGetVentureLogbook()`. Kuertee's UI Extensions replace that menu file (`menu_playerinfo.xpl`), the game refuses the call from a replaced file ("called from non-verified source"), the result is nil and the menu dies on a `sort` of nil. The logbook keeps the Ventures tab selected, so it fails on every later open until the UI is reloaded. Way out: `/reloadui` in chat or reload the save, and stay off that tab.
+- HQ and research: the yard is not an HQ. `headquarters="true"` in the gamestart did nothing (no HQ flag on the station in the save, no log line). The research menu needs a real player HQ with its research module.
+- The `_b` twins of the K, I and G are in the blueprint list again although no list grants them: adding an `_a` blueprint brings its twin along. Open question for Robert: do they show twice in the build menu.
+- Seen again: an NPC Xenon ship in the yard's queue for an ammo restock (`type="restock"`, 1.48 M Cr). The player's H order sat in the same queue.
+- Still logged for every `<property>` ship: "Duplicate or reserved gamestart player property id".
+- Our five `cancel_cue` lines on `md.Terraforming` never took effect: in the save `Boso_Intro` is complete and `Wait_For_HQ_Warp` and `Boso_Call` are waiting. They were issued in the same instant as the game start. No harm so far (no HQ, so Boso stays quiet).
+
+## v0.7.3 changes (2026-12-08, untested in game)
+From Robert's notes on the clean run.
+- Skill floors, both starts: every start ship has `<pilot race="nezxenon">` with skills. Skills run 0 to 15, three points to a star. Standard: piloting 6, morale 6 (two stars on the main skill). T scouts: 8 and 8, because the explore order he uses wants two stars. N fighters: 7 and 6 as before. CPU ship: all 15 as before, now of our race. The story start's N fighters move from `race="xenon"` (the nameless computer pilot) to our race too.
+- Miners, both starts: the three SE miners start with empty holds. Their 500 Energy Cells each ride on the SE-T, which now carries 2000.
+- Miners, unrestricted start: `commander="nezu_expedition_station"` on the miner group, so they start as the yard's subordinates. This is the form the game's own gamestart editor writes for a miner under a station (seen in an editor export inside the Xenon Start mod); the game picks the assignment. The stations moved to the top of `<property>` so the commander exists first, the order the editor writes.
+- Timelines blueprints, unrestricted start: new sub-cue `NEZ_Unrestricted_No_Timelines_Blueprints` in `md/nez_start_unrestricted.xml`. Three seconds after game start it cancels VRO's `VRO_ishields_encyclopedia` (which is still waiting out its 10 second delay) and then adds VRO's internal shields to the encyclopedia itself, from a copy of VRO's list, so only the blueprint hand-out is lost. Not proven yet: that a cancel during the delay stops the cue. If it does not, the blueprints simply arrive as before.
+- Sapporo missiles, every start: guarded silent Xenon recipes for `missile_flagship_heavy_mk1` and `missile_flagship_light_mk1` (2 Energy Cells, 2 Ore, 2 Silicon, time 3, VRO's own Xenon missile numbers). This is what stops the CPU ship asking for Smart Chips and Missile Components in a save that already holds the blueprints.
+- Ventures station modules, every start: the eight modules in his blueprint list (`module_gen_conn_venturerbase_01` to `_03`, `module_gen_conn_venturercross_01`, `module_gen_conn_venturervertical_01` and `_02`, `module_gen_dock_m_venturer_01`, `module_gen_ventureplatform_cross_01`) get a Xenon recipe by the base game's module ratio (E Energy Cells, 2.53 E Ore, 1.48 E Silicon).
+- HQ and research, unrestricted start: a real player HQ 60 km from the yard (`x=47000 z=60000`), in the exact form the game's own Custom Gamestart editor writes: station id `player_HQ_<number>`, macro `station_pla_headquarters_base_01_macro`, plan `x4ep1_playerheadquarters_with_dock`, and `<stories><story ref="story_hq_boso" state="1"/></stories>` in `<universe>`. Read from the editor's UI code (`customgame.xpl`: picking that story adds the HQ, and research can only be chosen with it) and from the Xenon Start export. Boso Ta comes with the HQ. Robert's "Completed Headquarters" mod replaces that plan, so the HQ will look the way that mod builds it.
+- Yard, unrestricted start: base macro `station_gen_factory_base_01_macro` (what every ordinary player station uses, and what the editor gives every station that is not the HQ) in place of the HQ base macro; `headquarters="true"` removed.
+- NEZ Teleportation, a research item of our own (`research_nez_teleportation`): 2000 Energy Cells, 1000 Ore, 500 Silicon (vanilla Teleportation is 100 Advanced Electronics and 2000 Energy Cells; about the same price tag, 147k Cr against 133k Cr at average prices). New script `md/nez_research.xml` makes it known in our two starts only and, when it finishes, completes the vanilla Teleportation with `add_research`. Vanilla research and its costs are untouched. Tier 1 of Robert's plan, see "Research tiers" below.
+- Salvage, unrestricted start: a Xenon tug (SE-TG, `ship_xen_m_tug_se_01`), Xenon recipes for the base game's tow beam and Scrap Processor, and the NEZ Scrap Reclaimer (`module_nez_xen_prod_scrap_recycler_01`), our copy of the Scrap Recycler that makes Ore and Silicon. Four blueprints and one start tug in the unrestricted start. See "Salvage for the NEZ" below.
+- Not changed: the story start keeps its station, has no HQ, has no salvage blueprints and still gets the Timelines blueprints. Those changes go there once the unrestricted start has proven them.
+
+## Research tiers (Robert's call, 2026-12-08)
+Asked how a Xenon should pay for research, Robert chose a hybrid: simple research is brute-forced with Xenon wares; the rest needs wares taken from feral Xenon or taken (or, on a friendlier path, traded) from the other races. The tiers are meant to carry the later story paths (military, economy, redemption in `NEZ_Story_Roadmap.md`). He is not set on the details beyond "some way to get at least teleportation", and he wants it done with research items of our own that only our starts see, so vanilla research stays as it is. One idea of his for later: research that needs Kha'ak kills (reverse-engineering their jump technology), which could double as kill credit with the other races.
+What the game allows:
+- Research items are wares in `libraries/wares.xml` (there is no `research.xml`). Each has exactly one recipe: the research menu reads one `resources` list per ware and there is no build method on research. Changing a vanilla item's cost therefore changes it in every start. Xenon Ships Research does that to `research_warp_hq_02`. We do not.
+- Visibility is per save. The research menu lists an item only when its encyclopedia entry of type `researchables` is known (`menu_research.xpl`). In Robert's save of 2026-12-08 (no HQ) that list does not exist at all, so nothing is known by default, vanilla items included. Xenon Ships Research hides its own tree this way until the Xenon equipment research is done.
+- Script actions, from the base game's `libraries/common.xsd` (8.00): `add_research ware=".."` ("Add research for the player"), `remove_research`, `add_encyclopedia_entry`, `remove_encyclopedia_entry`; event `event_player_research_unlocked`. There is no action that removes a blueprint.
+- Research inputs must be wares a station can store. Solids are fine (the base game asks for Nividium). Inventory items cannot be research inputs.
+- A research item tagged `missiononly` cannot be started; only a script completes it. That is the hook for "do something first" research: a kill count, a delivery, a story step.
+
+| Tier | Research | Paid with | State |
+|---|---|---|---|
+| 1. Brute force | NEZ Teleportation, which completes vanilla Teleportation | Energy Cells, Ore, Silicon | v0.7.3 |
+| 2. Feral Xenon | Teleportation range 1 (200 Advanced Electronics, 300 Antimatter Converters, 5000 Energy Cells) | What a recycled Xenon ship pays out: one PE gave 74 Advanced Electronics and 288 Antimatter Converters. Capture feral ships and recycle them, or recycle your own. | Works today through the Recycle mod, unchanged. A NEZ copy with its own cost or a kill gate is later work. |
+| 3. Other races | Range 2 (300 Advanced Electronics, 7000 Energy Cells, 50 Nividium, 750 Plasma Conductors), range 3 (1500 Advanced Electronics, 25000 Energy Cells, 2500 Field Coils, 2000 Nividium, 7500 Superfluid Coolant), HQ warp 1 | Standard wares: stolen (boarding, piracy, recycling captured ships) or traded once someone tolerates you | Vanilla, unchanged |
+
+Known rough edge: the vanilla Teleportation item stays in the tree of our starts next to ours. Finishing ours ticks both.
+
+## Salvage for the NEZ (v0.7.3, untested in game)
+Robert, 2026-12-08: the NEZ needs the vanilla salvage loop, dragging wrecks home and processing them into something this mod can use. He expected a kitbashed Xenon tug and copies of the scrap modules with Xenon recipes. He uploaded the vanilla files this is built from: the tug hull, the tow beam's macro and component, both module macros and the six `order.salvage.*` scripts.
+
+How the vanilla loop works (all four wares are base game):
+- A tug (`ship_gen_m_tugboat_01_a`, ship type `tug`, purpose `salvage`) with the tow beam (`turret_gen_m_scrapbeam_01_mk1`) tows a wreck or a scrap cube to a station with a Scrap Processor (`module_gen_proc_scrapworks`, class `processingmodule`). The wreck is sold there as raw scrap.
+- The processor turns raw scrap into scrap metal (10 Energy Cells a piece). The Scrap Recycler (`module_gen_prod_scrap_recycler`, an ordinary production module) turns scrap metal and Energy Cells into Hull Parts or Claytronics by the method `recycling`.
+- Every salvage order requires ship type `tug` or `compactor`; collecting also checks `cantowobjects`. The automatic order (`SalvageRoutine`) wants skill 40 and works over a range of the pilot's piloting skill, or the commander's manager skill, divided by 3. A tug under a station delivers to that station, which must have a Scrap Processor.
+- The compactor (L ship of the pirate DLC, type `compactor`) breaks big wrecks into cubes with builder drones. Not part of this version.
+
+Why the vanilla tug is no use to a NEZ yard: its engine and shield slots are tagged `standard`, the NEZ owns only Xenon engines and shields, and the build menu puts Xenon-made parts only on Xenon-made hulls.
+
+What v0.7.3 adds:
+- SE-TG salvage tug: a third ship on the SE hull, Xenon-made, type `tug`, purpose `salvage`, the vanilla tug's hold. Its hull is our SE-T hull under a third name with the turret slot retagged `turret medium mandatory ship_gen_m_tugboat_01 unhittable`, the exact tag set of the tow beam's connection and of the vanilla tug's three turret slots. So the slot takes the tow beam and nothing else, and the ship cannot be built without it. The beam is Argon-made; the build menu only keeps Xenon-made and Kha'ak-made parts off foreign hulls, so it may sit on a Xenon hull. Recipe and price are the SE-T's.
+- Tow beam: Xenon recipe 75 Energy Cells, 10 Ore, 10 Silicon.
+- Scrap Processor: Xenon recipe 366 Energy Cells, 926 Ore, 542 Silicon. The vanilla module is used as it is; it already runs on Energy Cells alone.
+- NEZ Scrap Reclaimer: own macro on the vanilla recycler's component with `<production wares="ore silicon">`. Recipes by the method `recycling`, same inputs and time as vanilla Hull Parts: 3500 Energy Cells + 75 scrap metal give 800 Ore, or 300 Silicon, in 300 s (about 40k Cr a cycle; vanilla Hull Parts are 41.8k Cr). Module recipe 600 Energy Cells, 1518 Ore, 888 Silicon.
+- Unrestricted start: the four blueprints (also handed to an existing save of that start on load) and one SE-TG next to the SE-T, pilot at 8 / 8.
+
+Not known until it is seen in game:
+- Whether the SE can tow at all from this slot. The beam sits on the roof facing aft under the SE's turret hatch; the vanilla tug has three beams at the stern and flanks and five engines against the SE's one. If it tows badly, the fallback is the vanilla tug hull under our name with Xenon engine and shield tags (the hull file is on hand).
+- What sets `cantowobjects`: the beam, the ship type or both. This ship has both.
+- Whether a station of a Xenon player buys raw scrap and stores scrap metal without further help (it needs solid storage).
+
+Later: research wares out of scrap (the "taken from other races" research tier), a Xenon compactor, the same blueprints in the story start.
+
+## Test list for v0.7.3 (NEW unrestricted game; items 6, 7, 11 and 12 also work on the 9:30 AM save)
+1. Start pilots: every start ship has a NEZ pilot. The T scouts take the explore order that wants two stars; the others take the usual one star orders.
+2. Miners: holds empty, listed under the yard as its subordinates, and mining without being told. If they show up as defenders or traders instead, say so: then the assignment needs a script.
+3. Timelines blueprints: after the first 15 seconds, the build menu has no Sapporo, no racers, no Xperimental Shuttle. The encyclopedia still lists internal shields.
+4. HQ: a second station 60 km "north" of the yard on the map, shown as the player HQ. The Research menu opens and offers Teleportation.
+5. Yard: still 13 modules, still builds S, M and XL, still recycles.
+6. CPU ship: no Smart Chips or Missile Components on its shopping list (on the old save too, after the next resupply check).
+7. The eight Ventures modules are priced in Energy Cells, Ore and Silicon.
+8. The Research menu lists "NEZ Teleportation" at 2000 Energy Cells, 1000 Ore and 500 Silicon, next to the vanilla Teleportation at its vanilla cost. The HQ takes delivery of the Ore and Silicon. When NEZ Teleportation finishes, the vanilla Teleportation shows as done within a second and you can teleport.
+9. Log: no new error naming `nez_`, `zzz_dag_xenon_rogue`, `Vroinstall` or `player_HQ`.
+10. Tug, towing: an "SE-TG Salvage Tug" sits next to the SE-T, with the tow beam fitted. Select it and right-click a wreck: a tow or collect order should be offered, and on that order it attaches a cable and drags the wreck. Note how fast it is with a wreck in tow and whether the cable looks sane.
+11. Tug, building: the yard offers the SE-TG. Its turret slot offers the tow beam and nothing else, and the ship cannot be ordered without it. Cost in Energy Cells, Ore and Silicon only.
+12. Modules: the build menu offers "Scrap Processor" and "NEZ Scrap Reclaimer", both priced in Energy Cells, Ore and Silicon. Build both on the yard (it needs solid storage).
+13. Loop: with a Scrap Processor on the yard, tell the tug to deliver its wreck there, or assign it to the yard. Raw scrap arrives, turns into scrap metal, and the Reclaimer turns that into Ore and Silicon.
+
 ## Does this mod change anything in a non-Rogue start with Research loaded?
 Checked 2026-12-07 against Research's `wares.xml`, `characters.xml` and MD.
 - MD: every cue is scoped to our two gamestart ids. Nothing runs in other starts.
@@ -447,3 +536,9 @@ Checked 2026-12-07 against Research's `wares.xml`, `characters.xml` and MD.
 - v0.7.1 S/M Ship Fabrication recipe: the tag change applies in every start. It matters only on the Xenon build method. Research hands out this very module as its "Xenon Wharf"; a Research player on the Xenon method now pays for it in energy cells, ore and silicon, where the tagged recipe would have sent them to the standard one (Claytronics, Hull Parts). The standard recipe and NPC stations are unchanged.
 - v0.7.1 blueprint top-up cues: scoped to our two starts by the cue's `module` attribute, like every other cue of ours. Other starts never run them.
 - v0.7.2 Recycle Module recipe: applies in every start where that mod is loaded, and only on the Xenon build method. The standard and Terran recipes are untouched. Nothing of Research is patched.
+- v0.7.3 pilots and cargo: gamestart entries of our two starts only.
+- v0.7.3 VRO cue: the cancel lives in a sub-cue of a cue scoped to the unrestricted start. In every other start VRO's cue runs untouched and hands out its blueprints as before. No VRO file is patched.
+- v0.7.3 HQ: a gamestart entry and a story state of the unrestricted start only.
+- v0.7.3 recipes: the two Sapporo missiles and the eight Ventures modules gain a Xenon recipe in every start, guarded on having none. It matters only on the Xenon build method. Standard recipes are untouched.
+- v0.7.3 NEZ Teleportation: the ware `research_nez_teleportation` exists in every start, but the research menu only lists items whose encyclopedia entry is known, and the only cues that make it known (and the cues that react to it) are scoped to our two starts. Vanilla research wares and their costs are not changed, and nothing of Research is patched.
+- v0.7.3 salvage: the Xenon recipes for the tow beam and the Scrap Processor are guarded adds on the `xenon` method. The tug, the NEZ Scrap Reclaimer and their wares are new ids with the player as only owner, and only our unrestricted start grants the blueprints. ONE global change: Ore and Silicon gain a `recycling` recipe (their first recipe of any kind in the base game), so their encyclopedia pages show it in every start. Only a module whose macro lists Ore or Silicon with that method uses it, and the only one is ours. The vanilla Scrap Recycler's macro names Claytronics and Hull Parts and is not changed. Worth a look in a non-Rogue game some day: that no NPC station grows a "NEZ Scrap Reclaimer". None should; no NPC faction owns the module.

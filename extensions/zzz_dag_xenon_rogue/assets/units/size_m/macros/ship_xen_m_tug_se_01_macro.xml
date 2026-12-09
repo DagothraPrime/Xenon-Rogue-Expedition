@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ship_xen_m_tug_se_01_macro.xml  (v0.7.3)
+     SE-TG: a salvage tug on the SE hull. Robert, 2026-12-08: the NEZ needs the vanilla salvage
+     loop (drag wrecks home, process them), which means a Xenon tug.
+     Why not the vanilla tug: a NEZ yard owns only Xenon engines and shields, the vanilla tug's
+     slots are tagged "standard", and the build menu puts Xenon-made parts only on Xenon-made
+     hulls. This ship is Xenon-made (makerrace) on a hull whose slots take Xenon parts.
+
+     What makes a ship a tug, from the vanilla files Robert uploaded on 2026-12-08:
+     - aiscripts/order.salvage.*.xml: every salvage order requires shiptype.tug (or
+       shiptype.compactor), and order.salvage.collect also wants this.ship.cantowobjects.
+     - The vanilla tug macro (VRO's full copy of ship_gen_m_tugboat_01_a_macro): <ship type="tug"/>,
+       <purpose primary="salvage"/>, cargo hold storage_gen_m_tugboat_01_a_macro.
+     - The vanilla tug hull (ship_gen_m_tugboat_01.xml) has NO tow-specific connection, only
+       three turret slots that take the tow beam. So the towing itself comes from the beam
+       (turret_gen_m_scrapbeam_01_mk1, bullet bullet_gen_m_scrapbeam_01_mk1_macro) or the ship
+       type. Which of the two sets cantowobjects is not known. This ship has both.
+
+     Hull: our own component ship_xen_m_tug_se_01 (the SE-T hull with the turret slot retagged
+     for the tow beam, see that file). One M engine, two M shields, one tow beam, VRO's internal
+     shield slot. Flight numbers are the SE-T's (same hull). Software is the vanilla tug's list.
+     No default loadout on purpose, like the SE-T: the build menu then offers every owned part
+     that fits.
+     Not wired, like the SE-T: con_dock_xs and con_shipstorage_xs_01 (the vanilla tug wires both;
+     add them if a tug turns out to need drones).
+     Untested in game. If the SE tows badly (one engine, beam on the roof), the fallback is the
+     vanilla tug hull under our own name with Xenon engine and shield tags. -->
+<macros>
+  <macro name="ship_xen_m_tug_se_01_macro" class="ship_m">
+    <component ref="ship_xen_m_tug_se_01" />
+    <properties>
+      <identification name="{9905001,250}" basename="{9905001,250}" description="{9905001,251}" makerrace="xenon" icon="ship_m_tug_01" />
+      <software>
+        <software ware="software_dockmk2" compatible="1" />
+        <software ware="software_flightassistmk1" default="1" />
+        <software ware="software_scannerlongrangemk1" default="1" />
+        <software ware="software_scannerlongrangemk2" compatible="1" />
+        <software ware="software_scannerobjectmk1" default="1" />
+        <software ware="software_scannerobjectmk2" compatible="1" />
+        <software ware="software_targetmk1" compatible="1" />
+        <software ware="software_trademk1" compatible="1" />
+      </software>
+      <jerk>
+        <forward accel="0.38" decel="0.76" ratio="3" />
+        <forward_boost accel="0.58" ratio="3" />
+        <forward_travel accel="0.4" decel="0.88" ratio="3" />
+        <strafe value="0.56" />
+        <angular value="0.47" />
+      </jerk>
+      <explosiondamage value="500" shield="2500" />
+      <hull max="6800" />
+      <glow engine="1" />
+      <secrecy level="2" />
+      <steeringcurve>
+        <point position="1.01" value="1" />
+        <point position="1.3" value="0.65" />
+        <point position="1.6" value="0.45" />
+        <point position="2" value="0.32" />
+        <point position="2.3" value="0.2" />
+        <point position="3" value="0.15" />
+      </steeringcurve>
+      <purpose primary="salvage" />
+      <people capacity="4" />
+      <physics mass="48.750">
+        <inertia pitch="7.35" yaw="7.35" roll="5.90" />
+        <drag forward="8.0" reverse="31.8" horizontal="26.9" vertical="26.9" pitch="14.55" yaw="14.55" roll="14.55" />
+      </physics>
+      <thruster tags="medium" />
+      <ship type="tug" />
+    </properties>
+    <connections>
+      <!-- Virtual cockpit, as on the vanilla SE miner -->
+      <connection ref="con_cockpit_01">
+        <macro ref="cockpit_gen_virtual_01_macro" connection="ship" />
+      </connection>
+      <!-- The vanilla tug's own hold (base game macro, wired the same way in the vanilla tug) -->
+      <connection ref="con_storage_01">
+        <macro ref="storage_gen_m_tugboat_01_a_macro" connection="ShipConnection" />
+      </connection>
+    </connections>
+  </macro>
+</macros>

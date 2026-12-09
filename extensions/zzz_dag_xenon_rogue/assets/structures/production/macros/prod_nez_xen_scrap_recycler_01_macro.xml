@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- prod_nez_xen_scrap_recycler_01_macro.xml  (v0.7.3)
+     NEZ Scrap Reclaimer: the base game's Scrap Recycler with a product list a Xenon can use.
+     The vanilla module (prod_gen_scrap_recycler_macro, uploaded by Robert on 2026-12-08) turns
+     scrap metal into Claytronics and Hull Parts; nothing on the Xenon build method takes either.
+     This copy turns scrap metal into Ore and Silicon, the two things every Xenon hull and module
+     is made of.
+     Form: the vanilla macro, unchanged except for the name, the texts, the maker race and the
+     two wares in <production>. Same component (prod_gen_scrap_recycler, base game), same build
+     sets, hull, workforce and method ("recycling"). The Ore and Silicon recipes for that method
+     are in libraries/wares.xml.
+     Same pattern as our habitat macros: an own macro on a base game component. -->
+<macros>
+  <macro name="prod_nez_xen_scrap_recycler_01_macro" class="production">
+    <component ref="prod_gen_scrap_recycler" />
+    <properties>
+      <identification name="{9905001,260}" description="{9905001,261}" makerrace="xenon" type="moduletypes_processing" />
+      <build>
+        <sets>
+          <set ref="factory" />
+          <set ref="headquarters_player" />
+        </sets>
+      </build>
+      <explosiondamage value="2000" shield="10000" />
+      <hull max="200000" />
+      <secrecy level="2" />
+      <production wares="ore silicon">
+        <queue>
+          <item ware="ore" method="recycling" />
+          <item ware="silicon" method="recycling" />
+        </queue>
+      </production>
+      <workforce max="1250" />
+    </properties>
+  </macro>
+</macros>

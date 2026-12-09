@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- md/nez_research.xml  (v0.7.3)
+     Research items of our own. First one: NEZ Teleportation (libraries/wares.xml,
+     research_nez_teleportation), paid for in Energy Cells, Ore and Silicon.
+
+     How it stays out of every other start: the research menu only lists a research ware whose
+     encyclopedia entry is known (menu_research.xpl: IsKnownItem("researchables", ware)). Xenon
+     Ships Research hides its own tree the same way until the Xenon equipment research is done.
+     Only the cues below make our items known, and they are scoped to our two starts.
+
+     What finishing it does: the teleport itself is wired to the base game's research_teleportation,
+     so the "done" cue completes that one by script. The vanilla item stays in the tree at its
+     vanilla cost; finishing ours ticks both. The range upgrades hang off the vanilla item and
+     are untouched.
+
+     Forms, all verified:
+     - cue shape (root cue, instantiate="true", check_any of md.Setup.Start and event_game_loaded,
+       1ms delay), add_encyclopedia_entry type="researchables", event_player_research_unlocked and
+       ware.<id>.research.unlocked: Xenon Ships Research, md/XenShipsResearch.xml.
+     - add_research ware="..." ("Add research for the player"): the base game's
+       libraries/common.xsd, 8.00, uploaded by Robert on 2026-12-08.
+
+     One pair of cues per start, like md/nez_blueprint_topup.xml. Research needs a player HQ,
+     which only the unrestricted start has since v0.7.3; the story start's pair is there so it
+     works the day that start gets one.
+     When a research item is added: add it to BOTH "known" cues and give it its own "done" cues
+     if it has to hand out anything. -->
+<mdscript name="nez_research" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="md.xsd">
+  <cues>
+
+    <!-- Unrestricted start: make our research items known, on a new game and on every load.
+         The do_if is a catch-up for a save where ours finished but the vanilla one is not set. -->
+    <cue name="NEZ_Research_Known_Unrestricted" module="nez_rogue_xenon_unrestricted" instantiate="true">
+      <conditions>
+        <check_any>
+          <event_cue_signalled cue="md.Setup.Start"/>
+          <event_game_loaded/>
+        </check_any>
+      </conditions>
+      <delay exact="1ms"/>
+      <actions>
+        <add_encyclopedia_entry type="researchables" item="'research_nez_teleportation'"/>
+        <do_if value="ware.research_nez_teleportation.research.unlocked and not ware.research_teleportation.research.unlocked">
+          <add_research ware="ware.research_teleportation"/>
+        </do_if>
+      </actions>
+    </cue>
+
+    <cue name="NEZ_Research_Teleportation_Done_Unrestricted" module="nez_rogue_xenon_unrestricted" instantiate="true">
+      <conditions>
+        <event_player_research_unlocked ware="ware.research_nez_teleportation"/>
+      </conditions>
+      <delay exact="1ms"/>
+      <actions>
+        <add_research ware="ware.research_teleportation"/>
+      </actions>
+    </cue>
+
+    <!-- Story start: the same pair. -->
+    <cue name="NEZ_Research_Known_Story" module="nez_rogue_xenon_expedition" instantiate="true">
+      <conditions>
+        <check_any>
+          <event_cue_signalled cue="md.Setup.Start"/>
+          <event_game_loaded/>
+        </check_any>
+      </conditions>
+      <delay exact="1ms"/>
+      <actions>
+        <add_encyclopedia_entry type="researchables" item="'research_nez_teleportation'"/>
+        <do_if value="ware.research_nez_teleportation.research.unlocked and not ware.research_teleportation.research.unlocked">
+          <add_research ware="ware.research_teleportation"/>
+        </do_if>
+      </actions>
+    </cue>
+
+    <cue name="NEZ_Research_Teleportation_Done_Story" module="nez_rogue_xenon_expedition" instantiate="true">
+      <conditions>
+        <event_player_research_unlocked ware="ware.research_nez_teleportation"/>
+      </conditions>
+      <delay exact="1ms"/>
+      <actions>
+        <add_research ware="ware.research_teleportation"/>
+      </actions>
+    </cue>
+
+  </cues>
+</mdscript>
