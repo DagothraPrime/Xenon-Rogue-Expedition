@@ -571,6 +571,22 @@ From the v0.7.3 run.
 11. Ware digest (works on a running unrestricted save too): have commonwealth wares on the yard (recycle a ship, or move loot in), make sure the yard's NEZ Scrap Reclaimer is built, wait up to 10 minutes. The wares are gone, Ore and Silicon went up, and the logbook (Upkeep) has a line "NEZ Scrap Reclaimer: foreign wares digested" with the list. With Diplomacy Network not researched, 35 Advanced Electronics and 88 Advanced Composites stay (less what the HQ already holds).
 12. Ware digest, must NOT happen: Energy Cells, Ore, Silicon, Scrap Metal, Raw Scrap untouched; a station without a Reclaimer untouched; no log error naming `NEZ_Ware_Digest`. If nothing is eaten at all, send the log: the line starts with "NEZ digest:" when it ran.
 
+## In-game results on v0.7.4 (2026-12-09, Robert, the running unrestricted save; log `nez_test.log` and save `save_003` of 4:51 PM)
+- Built ships and crew: a ship built at the yard with the NEZ Habitat Node in place gets a NEZ crew. The station still reports "0 crew available" in red letters; Robert's guess is the workforce, about 100 at the time against the roughly 2,500 the station wants (our Reclaimer alone can employ 1,250, the value of the base game module it copies). Open: where exactly that red line is shown and whether it matters, since the crew arrives anyway.
+- Ware digest: Robert saw no sign of it in game. Read from the save's script state: the cue ran every 10 minutes for the hour he played, found the yard's Reclaimer, skipped the HQ, listed the yard's cargo (Energy Cells, Scrap Metal, Silicon, Ore: no commonwealth ware at all) and built the research hold correctly (88 Advanced Composites, 35 Advanced Electronics, 450 Energy Cells from Diplomacy Network). Nothing to eat, so it said nothing, as written. No ship was recycled in that session. No error in the log names the script.
+- So proven: the cue runs on a save that predates it; `find_station`, `find_object_component`, `cargo.list`, `ware.research.resources.table`, `player.headquarters` behave as the reference file says. Still unproven: eating and paying.
+- Seen in the save: `averageprice / 1Cr` is stored as type money (value 50 for Ore, 100 for Silicon).
+
+## v0.7.5 changes (2026-12-09, untested in game)
+- Ware digest speaks up. Once per station, when a working Reclaimer is first found on it: a ticker line and a logbook entry "NEZ Scrap Reclaimer online". Each time it eats: a ticker line with the Ore and Silicon stored, next to the logbook entry it already wrote. With nothing to eat it stays silent in game; the debug log gets one line per run ("NEZ digest tick: N station(s) with a working Reclaimer, M had something to eat").
+- Ware digest arithmetic: the three price reads are cast to plain integers before use, and paying is skipped if the price of Ore plus Silicon were ever zero. The stations already announced are kept in a table of their own (`global.$nez_digest_online`).
+- Texts 283 to 286. Version marker and `content.xml`: 0.7.5 (75).
+
+## Test list for v0.7.5 (add to the v0.7.4 list; a running unrestricted save works for these)
+1. Within 10 minutes of loading: ticker line and logbook entry (Upkeep) "NEZ Scrap Reclaimer online" for the yard. Once, never again for that station.
+2. Recycle a ship at the yard (a PE-TM is a good one), wait up to 10 minutes: ticker line "... digested foreign wares", logbook entry with the list, the commonwealth wares gone, Ore and Silicon up. With Diplomacy Network not researched, 35 Advanced Electronics stay.
+3. If item 2 shows nothing: send the log. The lines to look for start with "NEZ digest".
+
 ## Foreign blueprints and commonwealth wares (proposal, 2026-12-09, NOT decided)
 STATUS: PARKED by Robert on 2026-12-09. His words: park it at "don't randomly make them show up"; his worry is not the wares but the ship order screen turning into "a menagerie of every ship/component I've ever seen" when every stripped ship leaves blueprints behind. To be revisited when the non-violent side of the NEZ is planned, probably as a mix of vanilla hacking, DeadAir's scanning, Recycle and a NEZ hack of our own. Any future version must therefore also answer "what does the build menu look like afterwards". What he asked for in its place is below ("Converting commonwealth wares").
 

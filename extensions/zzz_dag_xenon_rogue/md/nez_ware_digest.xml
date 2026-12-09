@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- md/nez_ware_digest.xml  (v0.7.4)
+<!-- md/nez_ware_digest.xml  (v0.7.4, speaks up since v0.7.5)
      Commonwealth wares a Xenon has no use for get broken down into Ore and Silicon.
      Unrestricted start only (the experiment bed). Robert, 2026-12-09: "a script that runs every so
      often looking for commonwealth stuff gumming up my storage and converts it for me".
@@ -50,6 +50,7 @@
        can be lost to rounding.
 
      WHERE THE FORMS COME FROM
+       - show_notification text= (ticker line): Recycle Ships and Stations.
        - instantiate + checkinterval + check_value; find_station (multiple, space, owner);
          find_object_component (macro, object); add_cargo; cargo.{ware}.count; tables keyed by a
          station or a ware; do_for_each with valuename and with reverse; write_to_logbook
@@ -63,12 +64,29 @@
          ware.research.resources.table, player.headquarters: the base game's own
          scriptproperties.xml (8.00hf4, copied from Robert's unpacked game). The same ".exists" on
          "tradewares" is used by a mod in his list.
-     NOT SEEN IN GAME YET: the whole cue. What I could not prove from files:
+     WHAT IT SAYS (v0.7.5; Robert, 2026-12-09: "not seeing any notifications in-game at all about
+     the Reclaimer working or not")
+       - Once per station, the first time a working Reclaimer is found on it: a ticker line and a
+         logbook entry "NEZ Scrap Reclaimer online".
+       - Every time it eats: a ticker line with the Ore and Silicon paid, and the logbook entry
+         with the list.
+       - When there is nothing to eat it stays silent in game. The debug log gets one line per
+         run either way ("NEZ digest tick: ...").
+     SEEN IN GAME, v0.7.4, Robert's save of 2026-12-09 4:51 PM (read from the save's script state):
+       the cue runs on a save made before the mod had it, every 10 minutes; it finds the yard's
+       Reclaimer and skips the HQ; cargo.list returned the yard's four wares (Energy Cells, Scrap
+       Metal, Silicon, Ore); the research hold came out as 88 Advanced Composites, 35 Advanced
+       Electronics, 450 Energy Cells; no error in the log. The yard held no commonwealth ware
+       in that session, so nothing was eaten and nothing was said.
+       Also seen there: "averageprice / 1Cr" is stored as type money (value 50 for Ore). The
+       prices are now cast to plain integers before any arithmetic.
+     NOT SEEN IN GAME YET: eating and paying. What I could not prove from files:
        - that "resources" of a shipyard lists the wares its build modules want. If it does not,
          a ware that only a default-method build needs would be eaten too. A NEZ game has none:
          every Xenon-method recipe in the merged list takes only Energy Cells, Ore, Silicon
          (and Nividium for one weapon, a solid).
-       - that "research" of the HQ lists an item that is still waiting for its wares.
+       - that "research" of the HQ lists an item that is still waiting for its wares (with
+         nothing queued the list is empty, as it should be).
        - that add_cargo stops at the storage limit and reports the true amount. If it reports
          less than it added, the station gets a little more than its due, never less.
        - that the food and medicine of a NON-Xenon workforce count as "resources" of the
@@ -93,6 +111,11 @@
           <set_value name="global.$nez_digest_owed" exact="table[]"/>
         </do_if>
         <set_value name="$nez_owed_table" exact="global.$nez_digest_owed"/>
+        <!-- Stations that have been told "online" already: a table of its own, station to 1, so that an owed value of 0 can never be mistaken for "not seen". -->
+        <do_if value="not global.$nez_digest_online?">
+          <set_value name="global.$nez_digest_online" exact="table[]"/>
+        </do_if>
+        <set_value name="$nez_online" exact="global.$nez_digest_online"/>
         <do_for_each name="$nez_key" valuename="$nez_val" in="$nez_owed_table" reverse="true">
           <do_if value="not @$nez_key.exists">
             <remove_value name="$nez_owed_table.{$nez_key}"/>
@@ -130,14 +153,26 @@
         </do_for_each>
 
         <!-- Average price of one Ore and of one Silicon, in whole Credits. -->
-        <set_value name="$nez_ore_price" exact="ware.ore.averageprice / 1Cr"/>
-        <set_value name="$nez_sil_price" exact="ware.silicon.averageprice / 1Cr"/>
+        <set_value name="$nez_ore_price" exact="(ware.ore.averageprice / 1Cr)i"/>
+        <set_value name="$nez_sil_price" exact="(ware.silicon.averageprice / 1Cr)i"/>
+        <set_value name="$nez_pair" exact="$nez_ore_price + $nez_sil_price"/>
+        <set_value name="$nez_seen" exact="0"/>
+        <set_value name="$nez_fed" exact="0"/>
 
         <find_station name="$nez_stations" multiple="true" space="player.galaxy" owner="faction.player"/>
         <do_for_each name="$nez_st" in="$nez_stations">
           <set_value name="$nez_mouth" exact="null"/>
           <find_object_component name="$nez_mouth" macro="macro.prod_nez_xen_scrap_recycler_01_macro" object="$nez_st"/>
           <do_if value="@$nez_mouth">
+            <set_value name="$nez_seen" exact="$nez_seen + 1"/>
+
+            <!-- 0. First time a working Reclaimer is seen on this station: say so, once. -->
+            <do_if value="@$nez_online.{$nez_st} == null">
+              <set_value name="$nez_online.{$nez_st}" exact="1"/>
+              <write_to_logbook category="upkeep" title="{9905001,283}" text="{9905001,284}.[$nez_st.name]"/>
+              <show_notification text="{9905001,285}.[$nez_st.name]"/>
+              <debug_text chance="100" text="'NEZ digest: Reclaimer online at %s'.[$nez_st.name]"/>
+            </do_if>
 
             <!-- 1. Eat. -->
             <set_value name="$nez_gain" exact="0"/>
@@ -163,7 +198,7 @@
                     <set_value name="$nez_removed" exact="0"/>
                     <remove_cargo object="$nez_st" ware="$nez_w" exact="$nez_spare" result="$nez_removed"/>
                     <do_if value="@$nez_removed gt 0">
-                      <set_value name="$nez_unit" exact="$nez_w.averageprice / 1Cr"/>
+                      <set_value name="$nez_unit" exact="($nez_w.averageprice / 1Cr)i"/>
                       <set_value name="$nez_gain" exact="$nez_gain + (($nez_removed)f * $nez_unit * $nez_rate / 100)i"/>
                       <set_value name="$nez_report" operation="add" exact="'\n - %s: %s'.[$nez_w.name, $nez_removed]"/>
                     </do_if>
@@ -177,8 +212,8 @@
             <do_if value="@$nez_owed_table.{$nez_st} != null">
               <set_value name="$nez_owed" exact="$nez_owed + $nez_owed_table.{$nez_st}"/>
             </do_if>
-            <do_if value="$nez_owed gt 0">
-              <set_value name="$nez_units" exact="(($nez_owed)f / ($nez_ore_price + $nez_sil_price))i"/>
+            <do_if value="$nez_owed gt 0 and $nez_pair gt 0">
+              <set_value name="$nez_units" exact="(($nez_owed)f / $nez_pair)i"/>
               <set_value name="$nez_got_ore" exact="0"/>
               <set_value name="$nez_got_sil" exact="0"/>
               <do_if value="$nez_units gt 0">
@@ -194,10 +229,12 @@
               <!-- 3. Tell the player, only when something was eaten in this run. -->
               <do_if value="$nez_gain gt 0">
                 <set_value name="$nez_text" exact="{9905001,281}.[$nez_st.name, @$nez_got_ore, @$nez_got_sil] + $nez_report"/>
-                <do_if value="$nez_owed ge ($nez_ore_price + $nez_sil_price)">
+                <do_if value="$nez_owed ge $nez_pair">
                   <set_value name="$nez_text" operation="add" exact="{9905001,282}"/>
                 </do_if>
                 <write_to_logbook category="upkeep" title="{9905001,280}" text="$nez_text"/>
+                <show_notification text="{9905001,286}.[$nez_st.name, @$nez_got_ore, @$nez_got_sil]"/>
+                <set_value name="$nez_fed" exact="$nez_fed + 1"/>
                 <debug_text chance="100" text="'NEZ digest: %s ate wares worth %s Cr after the rate, paid %s Ore and %s Silicon, still owed %s Cr'.[$nez_st.name, $nez_gain, @$nez_got_ore, @$nez_got_sil, $nez_owed]"/>
               </do_if>
             </do_if>
@@ -205,7 +242,9 @@
           </do_if>
         </do_for_each>
 
+        <debug_text chance="100" text="'NEZ digest tick: %s station(s) with a working Reclaimer, %s had something to eat'.[$nez_seen, $nez_fed]"/>
         <remove_value name="$nez_owed_table"/>
+        <remove_value name="$nez_online"/>
         <remove_value name="$nez_hold"/>
         <remove_value name="$nez_stations"/>
       </actions>
