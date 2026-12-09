@@ -35,6 +35,11 @@
      v0.7.3, unrestricted start only: the miners are subordinates of the yard, the yard is an
      ordinary station, and a real player HQ sits 60 km away so research works. See the comments
      in that start.
+     v0.7.4, unrestricted start only: the crews of the start ships are NEZ. Every
+     <people fillpercent="100"/> became <people people="player_nez_xenon_veteran_.._crew"
+     fillpercent="100"/>, a crew set of our own (libraries/people.xml, see the notes there):
+     the combat set on the PE-TM, the D and the N, the work set on miners, transport, tug,
+     scouts and builder. The story start keeps the old line until the sets are seen to work.
      MD: story cues use module="nez_rogue_xenon_expedition"; md/nez_start_unrestricted.xml covers
      the unrestricted start. -->
 <diff>
@@ -802,7 +807,7 @@
               <crew role="service" exact="2"/>
             </crew>
           </loadout>
-          <people fillpercent="100"/>
+          <people people="player_nez_xenon_veteran_military_crew" fillpercent="100"/>
         </ship>
 
         <property>
@@ -833,8 +838,9 @@
                  game's own gamestart editor has a race drop-down for the station manager that
                  it stores in the same person record as the skills (8.00 UI script customgame:
                  menu.setStationManager, CustomGameStartPersonEntry with race, tags, skills).
-                 NOT PROVEN: that the attribute on <manager> is spelled like the one on <pilot>.
-                 If it is not, the game ignores it and the manager is random as before.
+                 The spelling is confirmed by the base game's gamestarts.xsd (uploaded by Robert on
+                 2026-12-09): <pilot> and <manager> are the same type, gamestartperson, with the
+                 attributes name, faction, race and tags. Not seen in game yet.
                  Our race has a manager character: manager_nez_xenon_random (characters.xml). -->
             <manager race="nezxenon">
               <skills>
@@ -911,7 +917,7 @@
                 <skill type="piloting" value="6"/>
               </skills>
             </pilot>
-            <people fillpercent="100"/>
+            <people people="player_nez_xenon_veteran_freighter_crew" fillpercent="100"/>
           </ship>
 
           <ship id="nezu_transport_alpha" count="1" macro="ship_xen_m_transport_se_01_macro">
@@ -956,7 +962,7 @@
                 <skill type="piloting" value="6"/>
               </skills>
             </pilot>
-            <people fillpercent="100"/>
+            <people people="player_nez_xenon_veteran_freighter_crew" fillpercent="100"/>
           </ship>
 
           <!-- v0.7.3 TEST (this start only): one SE-TG salvage tug, so towing can be tried in the
@@ -1000,7 +1006,7 @@
                 <skill type="piloting" value="8"/>
               </skills>
             </pilot>
-            <people fillpercent="100"/>
+            <people people="player_nez_xenon_veteran_freighter_crew" fillpercent="100"/>
           </ship>
 
           <ship id="nezu_scout_alpha" count="3" macro="ship_xen_s_scout_01_a_macro">
@@ -1034,7 +1040,7 @@
                 <skill type="piloting" value="8"/>
               </skills>
             </pilot>
-            <people fillpercent="100"/>
+            <people people="player_nez_xenon_veteran_freighter_crew" fillpercent="100"/>
           </ship>
 
           <!-- second Xenon L engine model (confirmed in game on v0.6.3: looks right on this hull) -->
@@ -1099,7 +1105,7 @@
                 <skill type="piloting" value="6"/>
               </skills>
             </pilot>
-            <people fillpercent="100"/>
+            <people people="player_nez_xenon_veteran_freighter_crew" fillpercent="100"/>
           </ship>
 
           <ship id="nezu_cpu_defender_d" count="2" commander="nezu_cpu_ship" macro="ship_xen_m_fighter_d_macro">
@@ -1138,7 +1144,7 @@
                 <skill type="piloting" value="6"/>
               </skills>
             </pilot>
-            <people fillpercent="100"/>
+            <people people="player_nez_xenon_veteran_military_crew" fillpercent="100"/>
           </ship>
 
           <!-- TEST: commander points at the player ship (outside <property>); confirm they show as PE-TM subordinates -->
@@ -1173,7 +1179,7 @@
                 <skill type="piloting" value="7"/>
               </skills>
             </pilot>
-            <people fillpercent="100"/>
+            <people people="player_nez_xenon_veteran_military_crew" fillpercent="100"/>
           </ship>
 
           <ship id="nezu_cpu_ship" create="before" macro="nez_xen_cpu_factory_01_macro">

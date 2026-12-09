@@ -21,6 +21,9 @@
     <!-- NEZ Scrap Reclaimer (v0.7.3) -->
     <t id="260">NEZ Scrap Reclaimer</t>
     <t id="261">A scrap recycler rebuilt to Xenon taste. It breaks scrap metal back down into Ore and Silicon, the raw substrate every Xenon hull and module is grown from. Other species make Hull Parts with theirs, which says a lot about other species.</t>
+    <!-- NEZ crew sets (v0.7.4), libraries/people.xml -->
+    <t id="270">NEZ Veteran Work Crew</t>
+    <t id="271">NEZ Veteran Combat Crew</t>
     <!-- PE-TM -->
     <t id="300">PE-TM Expeditionary Escort</t>
     <t id="301">A PE derivative fitted with compact subcraft support capability for expeditionary operations.</t>

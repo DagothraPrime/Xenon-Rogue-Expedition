@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- libraries/people.xml  (v0.7.4)
+     Crew sets of our race nezxenon, for the ships a gamestart hands out.
+
+     WHY (Robert's v0.7.3 run, 2026-12-09): the start ships had NEZ pilots, but their crews were
+     random races. gamestarts.xml asked for crew with <people fillpercent="100"/>, which names
+     no crew set, so the game drew from every race the player may hire.
+     WHAT A CREW SET IS: an entry of the base game's libraries/people.xml (file and people.xsd
+     uploaded by Robert on 2026-12-09). A gamestart ship points at one with
+     <people people="<id>" fillpercent=".."/> (gamestarts.xsd, type gamestartpeople: "People
+     reference (refers to an entry in people.xml)"). Each <person> line is a role with a weight
+     and a <select> that picks characters by faction, race and tags (common.xsd,
+     characterdbcategoryselect).
+
+     The two sets below are copies of the base game's player_argon_veteran_freighter_crew and
+     player_argon_veteran_military_crew (same roles, weights, fill and playeronly flag). Changed:
+     the id, the name, and the select, which asks for race="nezxenon" where the vanilla one asks
+     for faction="argon". Our characters (libraries/characters.xml) carry the tags [service,
+     veteran] and [marine, veteran] and the race nezxenon; their faction list is the player
+     alone, so the select names the race and no faction.
+     Veteran tier (skills 6 to 9) to sit beside the start pilots (piloting 6).
+
+     Seen by other starts: playeronly="true" is what the vanilla player sets carry, and the
+     Custom Gamestart editor lists those sets in its crew drop-down (GetPlayerPeopleDefinitions),
+     so these two show up there next to Argon, Paranid and Teladi. Nothing else reads them.
+     Used by: the unrestricted start (gamestarts.xml). The story start keeps its random crews
+     until these are seen to work.
+     NOT SEEN IN GAME YET. If a start ship comes up with no crew at all, the select found no
+     character; tell me. -->
+<diff>
+  <add sel="/peopledefinitions">
+    <people id="player_nez_xenon_veteran_freighter_crew" name="{9905001,270}" playeronly="true">
+      <fillpercent exact="100"/>
+      <person role="service" weight="40">
+        <select race="nezxenon" tags="[service, veteran]"/>
+      </person>
+      <person role="marine" weight="10">
+        <select race="nezxenon" tags="[marine, veteran]"/>
+      </person>
+    </people>
+    <people id="player_nez_xenon_veteran_military_crew" name="{9905001,271}" playeronly="true">
+      <fillpercent exact="100"/>
+      <person role="service" weight="10">
+        <select race="nezxenon" tags="[service, veteran]"/>
+      </person>
+      <person role="marine" weight="40">
+        <select race="nezxenon" tags="[marine, veteran]"/>
+      </person>
+    </people>
+  </add>
+</diff>
