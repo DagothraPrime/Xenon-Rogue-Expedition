@@ -441,7 +441,7 @@ Robert's notes, checked against the save and log.
 - Still logged for every `<property>` ship: "Duplicate or reserved gamestart player property id".
 - Our five `cancel_cue` lines on `md.Terraforming` never took effect: in the save `Boso_Intro` is complete and `Wait_For_HQ_Warp` and `Boso_Call` are waiting. They were issued in the same instant as the game start. No harm so far (no HQ, so Boso stays quiet).
 
-## v0.7.3 changes (2026-12-08, untested in game)
+## v0.7.3 changes (2026-12-08, tested, see "In-game results on v0.7.3")
 From Robert's notes on the clean run.
 - Skill floors, both starts: every start ship has `<pilot race="nezxenon">` with skills. Skills run 0 to 15, three points to a star. Standard: piloting 6, morale 6 (two stars on the main skill). T scouts: 8 and 8, because the explore order he uses wants two stars. N fighters: 7 and 6 as before. CPU ship: all 15 as before, now of our race. The story start's N fighters move from `race="xenon"` (the nameless computer pilot) to our race too.
 - Miners, both starts: the three SE miners start with empty holds. Their 500 Energy Cells each ride on the SE-T, which now carries 2000.
@@ -512,6 +512,42 @@ Later: research wares out of scrap (the "taken from other races" research tier),
 12. Modules: the build menu offers "Scrap Processor" and "NEZ Scrap Reclaimer", both priced in Energy Cells, Ore and Silicon. Build both on the yard (it needs solid storage).
 13. Loop: with a Scrap Processor on the yard, tell the tug to deliver its wreck there, or assign it to the yard. Raw scrap arrives, turns into scrap metal, and the Reclaimer turns that into Ore and Silicon.
 
+## In-game results on v0.7.3 (2026-12-09, Robert, new unrestricted start, log `nez_test 4.log` and save `MidSalvageTest`)
+By the numbers of the test list above. "Save" means read from his save, not just reported.
+1. Pilots: every start ship has a NEZ pilot. Confirmed. Not fixed by it: the crew of the PE-TM, SE-T, SE-TG and H-EB are random races, and both station managers are random (a Boron each in the save). The yard's ship trader shows as "Unknown": in the save it is `character_xenon_generic_01_macro`, class `computer`, the base game's nameless Xenon character (the same thing `<pilot race="xenon">` used to give). It works, the yard builds. Who picks a player station's ship trader is not known; an earlier save of the same yard had a human there.
+2. Miners: empty holds and subordinates of the yard, confirmed. But they start on Defend. Save: the yard's `<subordinates>` lists group 1 = defence, group 2 = mining, group 3 = salvage; one miner sits in group 1 with the default order `ProtectStation`, the other two sit in group 2 with `MiningRoutine` (he moved them by hand; he mentioned one). So `commander=` in gamestarts.xml files a ship under the station's first group, which is Defend.
+3. Timelines blueprints: gone. Save: 157 blueprints, none of the Sapporo, the racers, the Terran ships or the Antigone modules. The delayed cancel of VRO's cue is proven. Still there: the G, I and K each show twice. Save: `ship_xen_xl_destroyer_01_b`, `ship_xen_xl_carrier_01_b` and `ship_xen_xl_destroyer_gx_01_b` each sit directly behind their `_a` ware in the blueprint list, although nothing grants them.
+4. HQ: there, dockable, with the commonwealth dock that belongs to the plan `x4ep1_playerheadquarters_with_dock`. The Research menu works and lists NEZ Teleportation; vanilla Teleportation is not listed. "Time Compression" shows as done: that is `research_seta`, which the base game completes because our start hands the player the SETA item (`inv_timewarp`). Save, completed research: the three from our `<research>` block plus `research_module_venture` and `research_seta`, both from the base game. The Diplomacy Network (`research_diplomacy_network`: 88 Advanced Composites, 35 Advanced Electronics, 450 Energy Cells) is made known by the base game shortly after the start; we do not touch it.
+5. Yard: still builds. Ships built there still get pilots of random races (no habitat on the yard yet; he is adding an S Habitat Node to test the workforce theory). Recycling: in test.
+6. CPU ship: no Smart Chips, no Missile Components. Confirmed.
+7. Ventures modules: the build menu shows them as "temporarily unavailable". They are an online feature and his modded game has online features off, so our Xenon recipes for them do nothing for him. Left in, harmless.
+8. Research cost: not tested yet. The HQ has no storage until he builds it. Save: NEZ Teleportation is queued at the HQ, state `waitingforresources`.
+9. Log: after game start no error names `nez_`, `zzz_dag_xenon_rogue`, `Vroinstall`, `player_HQ`, research, scrap or the tug. At load the known "Duplicate or reserved gamestart player property id" lines appear, now also for `nezu_tug_alpha`.
+10. Tug, towing: fitted right, takes the salvage assignment under the yard, tows a wreck at a usable speed. With no Scrap Processor on the yard its `SalvageRoutine` fails ("nowhere to drop"), as the base game script says it must. The beam looks intermittent; that is the base game's beam.
+11. Tug, building: the builder outfits the SE-TG correctly.
+12. and 13. Scrap modules and the full loop: waiting on his builds.
+
+## v0.7.4 changes (2026-12-09, untested in game)
+From the v0.7.3 run.
+- Miners, unrestricted start: new cue `NEZ_Unrestricted_Miners_To_Mining` in `md/nez_start_unrestricted.xml`. Five seconds after game start every player-owned SE miner that has a commander gets the order `AssignCommander` for that same commander with `assignment.mining`. This is what the map menu itself does when you change a subordinate's assignment (8.00 UI script `menu_interactmenu`, `menu.orderAssignCommander`). The order form is the one the Xenon Warrior gamestart mod uses; `assignment.mining` is in the 8.00 schema. Not proven: which group the game picks when the order names an assignment and no group.
+- G, I and K twins, every start where the Overhaul is loaded: three patches under `extensions/lc4hunter_xenon_overhaul/assets/units/size_xl/macros/` remove `alias="<the _a macro>"` from the Overhaul's three `_b` macros. The base game uses `alias` so that one blueprint covers a second macro (the two models of every M turret and M shield, story copies of ships); here it made every `_a` blueprint bring its twin. Our lines in `libraries/wares.xml` that made the twin wares player-buildable (tag, player owner, Xenon recipe) are removed, so those wares are the Overhaul's own again.
+- Station managers, unrestricted start: `<manager race="nezxenon">` on the yard and the HQ. `race=` is the attribute that works on `<pilot>`, and the game's gamestart editor stores a manager race in the same person record as the skills (`customgame`, `menu.setStationManager`). Not proven: that the attribute on `<manager>` is spelled the same. If not, the game ignores it.
+- Timelines blueprints, story start: `md/nez_start_init.xml` gets `NEZ_Story_No_Timelines_Blueprints`, a script copy of the cue the unrestricted start has had since v0.7.3 and that the run above proved.
+- Not changed, and why:
+  - Crew of the start ships. The form exists: an editor export in the Xenon Start mod has `<people people="player_yaki_elite_military_crew" fillpercent="100"/>`, a named crew set. The sets live in the base game's `libraries/people.xml`, which I have not read. Asked Robert for it.
+  - The ship trader. Cosmetic, and I do not know which script or engine rule picks it.
+  - Diplomacy Network. A NEZ copy on Xenon wares is the same recipe as NEZ Teleportation; it waits until that one has been seen to finish in game, and on whether Robert wants diplomacy for a Xenon at all.
+  - The Ventures module recipes (moot for him, harmless).
+
+## Test list for v0.7.4 (NEW unrestricted game)
+1. Miners: listed under the yard on Mine, not Defend, and mining without being told.
+2. Build menu at the yard: one G, one I, one K.
+3. The managers of the yard and of the HQ are NEZ.
+4. Still true: no Timelines ships in the build menu, the yard builds S, M and XL, the Research menu lists NEZ Teleportation.
+5. Log: no new error naming `nez_`, `zzz_dag_xenon_rogue` or one of the three `_b_macro` files.
+6. Optional, story start: no Sapporo and no racers in the build menu after the first 15 seconds.
+7. Carried over from v0.7.3: items 8, 12 and 13 of that list, recycling, and who captains a built ship once the yard has a Habitat Node with workforce.
+
 ## Does this mod change anything in a non-Rogue start with Research loaded?
 Checked 2026-12-07 against Research's `wares.xml`, `characters.xml` and MD.
 - MD: every cue is scoped to our two gamestart ids. Nothing runs in other starts.
@@ -542,3 +578,5 @@ Checked 2026-12-07 against Research's `wares.xml`, `characters.xml` and MD.
 - v0.7.3 recipes: the two Sapporo missiles and the eight Ventures modules gain a Xenon recipe in every start, guarded on having none. It matters only on the Xenon build method. Standard recipes are untouched.
 - v0.7.3 NEZ Teleportation: the ware `research_nez_teleportation` exists in every start, but the research menu only lists items whose encyclopedia entry is known, and the only cues that make it known (and the cues that react to it) are scoped to our two starts. Vanilla research wares and their costs are not changed, and nothing of Research is patched.
 - v0.7.3 salvage: the Xenon recipes for the tow beam and the Scrap Processor are guarded adds on the `xenon` method. The tug, the NEZ Scrap Reclaimer and their wares are new ids with the player as only owner, and only our unrestricted start grants the blueprints. ONE global change: Ore and Silicon gain a `recycling` recipe (their first recipe of any kind in the base game), so their encyclopedia pages show it in every start. Only a module whose macro lists Ore or Silicon with that method uses it, and the only one is ours. The vanilla Scrap Recycler's macro names Claytronics and Hull Parts and is not changed. Worth a look in a non-Rogue game some day: that no NPC station grows a "NEZ Scrap Reclaimer". None should; no NPC faction owns the module.
+- v0.7.4 twins: the three alias patches apply in every start where the Overhaul is loaded, and our lines that made the `_b` wares player-buildable are gone. A player who owns the K, I or G blueprint (in a non-Rogue start: through Research's K and I unlocks) now gets one of each in the build menu. Before v0.7.4 our own lines made the twin buildable there too, so this takes back something we added. NPC Xenon build and fly the twins as before: their ware, their recipe, their jobs and ship groups are untouched.
+- v0.7.4 miners cue, manager race, Timelines cue in the story start: cues and gamestart entries of our two starts only.

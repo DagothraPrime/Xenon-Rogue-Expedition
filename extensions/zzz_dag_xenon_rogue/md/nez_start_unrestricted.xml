@@ -12,7 +12,9 @@
      Known since 2026-12-08: the five md.Terraforming cancels in NEZ_Unrestricted_Init do not
      stick (Boso_Intro ran, Wait_For_HQ_Warp and Boso_Call are "waiting" in Robert's save). They
      are left as they are for now; nothing came of it without an HQ. With the v0.7.3 HQ, Boso
-     may call about terraforming. -->
+     may call about terraforming.
+     v0.7.4: cue NEZ_Unrestricted_Miners_To_Mining moves the three start miners from the yard's
+     Defend group to Mine (see the comment on it). -->
 <mdscript name="nez_start_unrestricted" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="md.xsd">
   <cues>
 
@@ -402,6 +404,47 @@
           <set_faction_relation faction="@faction.mindatar" otherfaction="faction.player" value="-0.18"/>
           <set_faction_relation faction="faction.player" otherfaction="@faction.mindatar" value="-0.18"/>
         </do_if>
+      </actions>
+    </cue>
+
+    <!-- v0.7.4, unrestricted start only: the three start miners mine for the yard.
+         WHAT WENT WRONG (Robert's v0.7.3 run, 2026-12-09): the miners in gamestarts.xml carry
+         commander="nezu_expedition_station", which makes them subordinates of the yard, but the
+         game files every such ship under the station's FIRST subordinate group, and that group
+         is Defend. His save shows it: the yard has group 1 = defence, group 2 = mining, group 3 =
+         salvage; the miner left alone sat in group 1 on the order ProtectStation, the ones
+         switched by hand sat in group 2 on MiningRoutine. gamestarts.xml has no field for the
+         assignment that we know of (the game's own gamestart editor only stores the commander).
+         WHAT THIS DOES: 5 seconds after game start, every player-owned SE miner that has a
+         commander gets the order AssignCommander for that same commander with assignment
+         "mining". That is exactly what the map menu does when you change a subordinate's
+         assignment (8.00 UI script menu_interactmenu, menu.orderAssignCommander: same order,
+         same commander, new assignment).
+         FORMS: the order with these three params is the one the Xenon Warrior gamestart mod
+         uses for its escorts and the one in our story start cue NEZ_Start_Subordinate_Fixup;
+         find_ship with owner= and macro= is from that same cue; assignment.mining is in the
+         8.00 schema's assignment list (common.xsd).
+         NOT PROVEN YET: which group the game puts them in when the order names an assignment
+         but no group. Expected: the yard's mining group. If they still show Defend after a new
+         game, this cue did nothing harmful; tell me and I pass the group as well.
+         Only miners that already have a commander are touched, so a miner you built or bought
+         later is never re-assigned (the cue runs once, at game start). -->
+    <cue name="NEZ_Unrestricted_Miners_To_Mining" module="nez_rogue_xenon_unrestricted">
+      <conditions>
+        <event_cue_signalled cue="md.Setup.GameStart"/>
+      </conditions>
+      <delay exact="5s"/>
+      <actions>
+        <find_ship groupname="$nez_start_miners" owner="faction.player" space="player.galaxy" multiple="true" macro="macro.ship_xen_m_miner_solid_01_a_macro"/>
+        <do_all exact="$nez_start_miners.count" counter="$i">
+          <do_if value="@$nez_start_miners.{$i}.commander">
+            <create_order id="'AssignCommander'" object="$nez_start_miners.{$i}" immediate="true">
+              <param name="commander" value="$nez_start_miners.{$i}.commander"/>
+              <param name="assignment" value="assignment.mining"/>
+              <param name="cancelorders" value="true"/>
+            </create_order>
+          </do_if>
+        </do_all>
       </actions>
     </cue>
 

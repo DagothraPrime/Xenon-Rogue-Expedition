@@ -4,7 +4,9 @@
      canonical MD shape, instead of repeated delay/actions blocks in one cue.
      create_pilot block from the previous draft is REMOVED: unverified action name, and an
      unknown action can stop the whole script loading. The gamestart pilot block covers it.
-     Subordinate fixup is a fallback only; test without it first (HANDOFF.md test #3). -->
+     Subordinate fixup is a fallback only; test without it first (HANDOFF.md test #3).
+     v0.7.4: sub-cue NEZ_Story_No_Timelines_Blueprints keeps VRO's Timelines blueprints out of
+     this start, as the unrestricted start has done since v0.7.3. -->
 <mdscript name="nez_start_init" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="md.xsd">
   <cues>
 
@@ -16,6 +18,197 @@
         <set_faction_identity faction="faction.player" prefixname="'{20203,1101}'" name="'Rogue Xenon'"/>
       </actions>
       <cues>
+        <!-- v0.7.4: keep the Timelines blueprints out of the story start too.
+             This is a copy of the cue NEZ_Unrestricted_No_Timelines_Blueprints in
+             nez_start_unrestricted.xml (the why and how are written there): 3 seconds after game
+             start it cancels VRO's cue that hands every player the Timelines racers, the Sapporo
+             and the Antigone modules, then adds VRO's internal shields to the encyclopedia itself.
+             PROVEN in the unrestricted start by Robert's v0.7.3 run of 2026-12-09: no Timelines
+             ships in the build menu, and the CPU ship stopped asking for Smart Chips and Missile
+             Components. Not yet run in this start.
+             The list is a script copy of the one in the unrestricted file: change both together. -->
+        <cue name="NEZ_Story_No_Timelines_Blueprints">
+          <delay exact="3s"/>
+          <actions>
+            <cancel_cue cue="md.Vroinstall.VRO_ishields_encyclopedia"/>
+            <create_list name="$nez_ishield_wares"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_arg_s_fighter_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_arg_s_fighter_02_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_arg_s_fighter_03_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_arg_s_fighter_04_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_arg_s_heavyfighter_02_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_arg_s_scout_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_arg_s_trans_container_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_arg_s_trans_container_02_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_arg_s_miner_solid_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_gen_s_fighter_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_par_s_fighter_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_par_s_fighter_02_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_par_s_scout_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_par_s_miner_solid_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_par_s_trans_container_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_tel_s_fighter_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_tel_s_fighter_02_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_tel_s_scout_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_tel_s_scout_02_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_tel_s_miner_solid_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_tel_s_trans_container_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_xen_s_fighter_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_xen_s_fighter_02_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_arg_m_bomber_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_arg_m_bomber_02_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_arg_m_frigate_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_arg_m_miner_liquid_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_arg_m_miner_solid_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_arg_m_trans_container_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_arg_m_trans_container_02_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_par_m_corvette_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_par_m_frigate_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_par_m_miner_liquid_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_par_m_miner_solid_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_par_m_trans_container_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_par_m_trans_container_02_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_tel_m_bomber_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_tel_m_frigate_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_tel_m_miner_liquid_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_tel_m_miner_solid_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_tel_m_trans_container_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_tel_m_trans_container_02_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_tel_m_trans_container_03_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_xen_m_fighter_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_xen_m_miner_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_arg_l_centaur_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_arg_l_destroyer_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_arg_l_miner_liquid_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_arg_l_miner_solid_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_arg_l_trans_container_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_arg_l_trans_container_02_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_arg_l_trans_container_03_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_arg_l_trans_container_04_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_arg_l_trans_container_05_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_par_l_destroyer_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_par_l_miner_liquid_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_par_l_miner_solid_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_par_l_trans_container_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_par_l_trans_container_02_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_tel_l_destroyer_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_tel_l_miner_liquid_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_tel_l_miner_solid_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_tel_l_trans_container_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_tel_l_trans_container_02_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_arg_xl_builder_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_arg_xl_carrier_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_par_xl_builder_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_par_xl_carrier_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_tel_xl_builder_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_tel_xl_carrier_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_xen_xl_carrier_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_xen_xl_destroyer_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_arg_xl_battleship_01"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_par_xl_battleship_01"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_tel_xl_battleship_01"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_arg_xl_resupplier_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_par_xl_resupplier_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_tel_xl_resupplier_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_gen_s_fightingdrone_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_arg_l_trans_container_03_p"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_arg_xl_titan"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_xen_s_scout_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_par_s_heavyfighter_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_spl_s_fighter_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_spl_s_fighter_02_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_spl_s_fighter_02_b"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_spl_s_heavyfighter_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_spl_s_heavyfighter_02_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_spl_s_miner_solid_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_spl_s_scout_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_spl_s_trans_container_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_spl_m_corvette_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_spl_m_corvette_01_b"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_spl_m_frigate_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_spl_m_miner_liquid_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_spl_m_miner_solid_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_spl_m_trans_container_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_spl_l_destroyer_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_spl_l_miner_liquid_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_spl_l_miner_solid_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_spl_l_trans_container_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_spl_xl_builder_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_spl_xl_carrier_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_spl_xl_resupplier_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_spl_l_panther_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_tel_l_shrike_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_spl_xl_battleship_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_sca_l_hound"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_arg_l_cyclops"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_par_l_hyperion"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_spl_l_viper_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_ter_s_fighter_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_ter_s_fighter_02_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_ter_s_fighter_03_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_ter_s_heavyfighter_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_ter_s_miner_solid_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_ter_s_scout_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_ter_s_scout_02_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_ter_s_trans_container_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_yak_s_fighter_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_ter_m_corvette_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_ter_m_frigate_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_ter_m_gunboat_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_ter_m_miner_liquid_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_ter_m_miner_solid_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_ter_m_trans_container_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_yak_m_corvette_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_atf_l_destroyer_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_ter_l_destroyer_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_ter_l_miner_liquid_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_ter_l_miner_solid_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_ter_l_trans_container_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_atf_xl_battleship_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_ter_xl_carrier_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_ter_xl_resupplier_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_ter_l_carrier_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_sdp_frigate_triton"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_ter_xl_sapporo"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_ter_l_akita"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_ter_l_makhaira"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_ter_l_shikoku"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_gen_m_yacht_01"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_pir_l_miner_solid_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_pir_l_scavenger_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_pir_l_scrapper_01"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_pir_s_fighter_01"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_pir_s_fighter_02"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_pir_s_heavyfighter_01"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_pir_s_trans_container_01"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_pir_xl_battleship_01"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_bor_s_fighter_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_bor_s_heavyfighter_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_bor_s_miner_solid_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_bor_s_scout_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_bor_s_scout_02_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_bor_s_trans_container_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_bor_m_corvette_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_bor_m_gunboat_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_bor_m_miner_liquid_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_bor_m_trans_container_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_bor_l_carrier_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_bor_l_destroyer_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_bor_l_miner_liquid_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_bor_l_trans_container_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_bor_xl_carrier_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_bor_xl_resupplier_01_a"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_xen_l_terraformer"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_ter_l_flagship"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_ter_m_corvette_02"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_ter_s_fighter_04"/>
+            <append_to_list name="$nez_ishield_wares" exact="ware.ishield_ter_s_xperimental_01"/>
+            <do_all exact="$nez_ishield_wares.count" counter="$i">
+              <set_value name="$nez_ishield_macro" exact="$nez_ishield_wares.{$i}.objectmacro"/>
+              <add_encyclopedia_entry type="shieldgentypes" item="$nez_ishield_macro.id"/>
+            </do_all>
+          </actions>
+        </cue>
         <cue name="NEZ_Boot_Message_1">
           <delay exact="90s"/>
           <actions>

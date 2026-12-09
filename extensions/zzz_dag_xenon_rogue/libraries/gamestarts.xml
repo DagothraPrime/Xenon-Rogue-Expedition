@@ -827,7 +827,16 @@
               <ware ware="ship_gen_xs_cargodrone_empty_01_a" amount="6"/>
               <ware ware="ship_gen_xs_repairdrone_01_a" amount="6"/>
             </cargo>
-            <manager>
+            <!-- v0.7.4, this start only: the manager is a NEZ. Robert's v0.7.3 run: both station
+                 managers were random races (a Boron each in his save). race= is the attribute
+                 that works on <pilot> (every start ship has a NEZ pilot since v0.7.3), and the
+                 game's own gamestart editor has a race drop-down for the station manager that
+                 it stores in the same person record as the skills (8.00 UI script customgame:
+                 menu.setStationManager, CustomGameStartPersonEntry with race, tags, skills).
+                 NOT PROVEN: that the attribute on <manager> is spelled like the one on <pilot>.
+                 If it is not, the game ignores it and the manager is random as before.
+                 Our race has a manager character: manager_nez_xenon_random (characters.xml). -->
+            <manager race="nezxenon">
               <skills>
                 <skill type="boarding" value="6"/>
                 <skill type="engineering" value="8"/>
@@ -850,7 +859,8 @@
               <position x="47000" z="60000"/>
             </location>
             <construction ref="x4ep1_playerheadquarters_with_dock"/>
-            <manager>
+            <!-- v0.7.4: NEZ manager, see the yard above. -->
+            <manager race="nezxenon">
               <skills>
                 <skill type="boarding" value="6"/>
                 <skill type="engineering" value="8"/>
@@ -864,7 +874,10 @@
           <!-- v0.7.3: the miners start as subordinates of the yard. commander="<station id>" on
                a miner is the form the game's own gamestart editor writes; the game picks the
                assignment. They also start with empty holds: the 500 energy cells each carried
-               went to the SE-T. -->
+               went to the SE-T.
+               v0.7.4: the assignment the game picks is Defend (the station's first group), seen
+               in Robert's v0.7.3 run. The cue NEZ_Unrestricted_Miners_To_Mining in
+               md/nez_start_unrestricted.xml moves them to Mine 5 seconds after game start. -->
           <ship id="nezu_miner_alpha" count="3" commander="nezu_expedition_station" macro="ship_xen_m_miner_solid_01_a_macro">
             <location sector="cluster_rem30_sector001_macro">
               <position x="36000" z="8000"/>
