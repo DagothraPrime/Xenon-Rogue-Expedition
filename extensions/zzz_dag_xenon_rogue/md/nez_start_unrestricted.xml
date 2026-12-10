@@ -15,7 +15,9 @@
      may call about terraforming.
      v0.7.4: cue NEZ_Unrestricted_Miners_To_Mining moves the three start miners from the yard's
      Defend group to Mine (see the comment on it). Cue NEZ_Unrestricted_Recycle_No_Blueprints
-     switches off the blueprint research of the Recycle Ships and Stations mod in this start. -->
+     switches off the blueprint research of the Recycle Ships and Stations mod in this start.
+     v0.7.6: cues NEZ_Unrestricted_Tug_To_Salvage and NEZ_Unrestricted_Freighter_To_Trade put the
+     start SE-TG and SE-T to work for the yard (see the comment on them). -->
 <mdscript name="nez_start_unrestricted" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="md.xsd">
   <cues>
 
@@ -435,8 +437,9 @@
          set_object_commander with the assignment alone, and the script's own comment says the
          engine then looks for an EXISTING group of that assignment; a new game has none. So
          the cue now names group 2 and sets its assignment, like the menu. Group 2 is empty at
-         game start in this start (the tug has no commander).
-         NOT SEEN IN GAME YET. If the miners still show Defend after a new game, tell me.
+         game start in this start (every commander= ship starts in group 1).
+         SEEN IN GAME (Robert's v0.7.5 run, 2026-12-10, save slot 1): all three miners sit in
+         the yard's group 2 on MiningRoutine.
          Only miners that already have a commander are touched, so a miner you built or bought
          later is never re-assigned (the cue runs once, at game start). -->
     <cue name="NEZ_Unrestricted_Miners_To_Mining" module="nez_rogue_xenon_unrestricted">
@@ -452,6 +455,73 @@
               <param name="commander" value="$nez_start_miners.{$i}.commander"/>
               <param name="assignment" value="assignment.mining"/>
               <param name="subordinategroup" value="2"/>
+              <param name="setgroupassignment" value="true"/>
+              <param name="cancelorders" value="true"/>
+            </create_order>
+          </do_if>
+        </do_all>
+      </actions>
+    </cue>
+
+    <!-- v0.7.6, unrestricted start only: the SE-TG tug salvages for the yard and the SE-T trades
+         for it, from the first minute.
+         WHY (Robert, 2026-12-10): "would be nice if we could do the SE-T and SE-TG at their
+         starts as well. Set them up on the save the way I'd like them". His save (slot 1) has
+         the yard's groups as 1 = trade, 2 = mining, 3 = salvage; the SE-T in group 1 on
+         TradeRoutine, the SE-TG in group 3 on SalvageRoutine (anchored on the yard), the miners
+         in group 2.
+         HOW: the same two steps that are proven for the miners. gamestarts.xml gives both ships
+         commander="nezu_expedition_station", which files them under the yard's first group
+         (Defend); then the order AssignCommander with a group number and setgroupassignment
+         moves each to its group and sets that group's assignment (see the long comment on
+         NEZ_Unrestricted_Miners_To_Mining for where the order's params come from).
+         assignment.salvage and assignment.trade are in the 8.00 schema's assignment list
+         (common.xsd) and are the names his save stores for those groups.
+         WHY THREE DELAYS (miners 5 s, tug 7 s, SE-T 9 s): the SE-T's order turns group 1 itself
+         into the trade group. Group 1 is where every commander= ship starts, so it goes last,
+         when the miners and the tug have left; otherwise they would be traders for a moment.
+         The default orders (SalvageRoutine, TradeRoutine with the station's settings) are not
+         set here: the order script asks the station for them (lib.request.orders), which is
+         what happened when he assigned the ships by hand.
+         Only ships that have a commander are touched, and only once, at game start.
+         NOT SEEN IN GAME YET for these two ships. If the SE-TG or SE-T shows Defend after a
+         new game, tell me which. The order refuses an assignment the ship "cannot use" with
+         that commander and logs "cannot use specified assignment"; the tug then stays in
+         group 3 without the salvage assignment. -->
+    <cue name="NEZ_Unrestricted_Tug_To_Salvage" module="nez_rogue_xenon_unrestricted">
+      <conditions>
+        <event_cue_signalled cue="md.Setup.GameStart"/>
+      </conditions>
+      <delay exact="7s"/>
+      <actions>
+        <find_ship groupname="$nez_start_tugs" owner="faction.player" space="player.galaxy" multiple="true" macro="macro.ship_xen_m_tug_se_01_macro"/>
+        <do_all exact="$nez_start_tugs.count" counter="$i">
+          <do_if value="@$nez_start_tugs.{$i}.commander">
+            <create_order id="'AssignCommander'" object="$nez_start_tugs.{$i}" immediate="true">
+              <param name="commander" value="$nez_start_tugs.{$i}.commander"/>
+              <param name="assignment" value="assignment.salvage"/>
+              <param name="subordinategroup" value="3"/>
+              <param name="setgroupassignment" value="true"/>
+              <param name="cancelorders" value="true"/>
+            </create_order>
+          </do_if>
+        </do_all>
+      </actions>
+    </cue>
+
+    <cue name="NEZ_Unrestricted_Freighter_To_Trade" module="nez_rogue_xenon_unrestricted">
+      <conditions>
+        <event_cue_signalled cue="md.Setup.GameStart"/>
+      </conditions>
+      <delay exact="9s"/>
+      <actions>
+        <find_ship groupname="$nez_start_freighters" owner="faction.player" space="player.galaxy" multiple="true" macro="macro.ship_xen_m_transport_se_01_macro"/>
+        <do_all exact="$nez_start_freighters.count" counter="$i">
+          <do_if value="@$nez_start_freighters.{$i}.commander">
+            <create_order id="'AssignCommander'" object="$nez_start_freighters.{$i}" immediate="true">
+              <param name="commander" value="$nez_start_freighters.{$i}.commander"/>
+              <param name="assignment" value="assignment.trade"/>
+              <param name="subordinategroup" value="1"/>
               <param name="setgroupassignment" value="true"/>
               <param name="cancelorders" value="true"/>
             </create_order>

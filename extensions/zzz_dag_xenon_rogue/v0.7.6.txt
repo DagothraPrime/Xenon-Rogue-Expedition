@@ -1,6 +1,6 @@
-Rogue Xenon Expedition v0.7.5
-content.xml version: 75 (the game's Extensions menu shows it as 0.75)
-Updated: 2026-12-09
+Rogue Xenon Expedition v0.7.6
+content.xml version: 76 (the game's Extensions menu shows it as 0.76)
+Updated: 2026-12-10
 
 This file only exists so you can see at a glance which version is in this folder,
 in the repo and in MO2. It is renamed on every version bump, together with the
