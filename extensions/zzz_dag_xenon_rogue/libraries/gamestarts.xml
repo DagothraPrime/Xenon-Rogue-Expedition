@@ -823,7 +823,9 @@
             <location sector="cluster_rem30_sector001_macro">
               <position x="47000" z="0"/>
             </location>
-            <construction ref="nez_xenon_test_station"/>
+            <!-- v0.7.6: plan nez_xenon_salvage_yard = nez_xenon_test_station plus NEZ Scrap Reclaimer,
+                 Scrap Processor, Recycle Module and the L habitat (libraries/constructionplans.xml). -->
+            <construction ref="nez_xenon_salvage_yard"/>
             <cargo>
               <ware ware="energycells" amount="12000"/>
               <ware ware="ore" amount="2200"/>
@@ -920,7 +922,23 @@
             <people people="player_nez_xenon_veteran_freighter_crew" fillpercent="100"/>
           </ship>
 
-          <ship id="nezu_transport_alpha" count="1" macro="ship_xen_m_transport_se_01_macro">
+          <!-- v0.7.6 (Robert's v0.7.5 run, 2026-12-10, save slot 1): the SE-T and the SE-TG start as
+               the yard's trader and salvager, the way he set them up by hand in that save
+               (yard group 1 = trade with the SE-T on TradeRoutine, group 3 = salvage with the
+               SE-TG on SalvageRoutine; group 2 = mining is the miners'). commander= files them
+               under the yard like the miners (first group, Defend); the cues
+               NEZ_Unrestricted_Tug_To_Salvage and NEZ_Unrestricted_Freighter_To_Trade
+               (md/nez_start_unrestricted.xml) then move them to their groups.
+               CREW, same run: the SE-T started with four random rookies and no NEZ crew, the
+               SE-TG with four random rookies (one of them NEZ by luck), the H-EB with 28 NEZ
+               veterans and four random rookies. The four are the loadout's own
+               <crew role="service" exact="4"/>: the game seats those first, from every race the
+               player may hire, and the NEZ crew set only gets the seats left over (none on a
+               four-seat hull). The miners (exact="0") and the PE-TM had NEZ crew only. So the
+               loadout crew is 0 here now and the crew set does all of it. Set: the new
+               service-only one (libraries/people.xml), because the 40 / 10 freighter set seems
+               to round each role down (PE-TM: 5 of 6 seats) and would leave a seat empty. -->
+          <ship id="nezu_transport_alpha" count="1" commander="nezu_expedition_station" macro="ship_xen_m_transport_se_01_macro">
             <location sector="cluster_rem30_sector001_macro">
               <position x="36500" z="8000"/>
             </location>
@@ -947,7 +965,7 @@
               </virtualmacros>
               <crew>
                 <crew role="marine" exact="0"/>
-                <crew role="service" exact="4"/>
+                <crew role="service" exact="0"/>
               </crew>
             </loadout>
             <cargo>
@@ -962,7 +980,7 @@
                 <skill type="piloting" value="6"/>
               </skills>
             </pilot>
-            <people people="player_nez_xenon_veteran_freighter_crew" fillpercent="100"/>
+            <people people="player_nez_xenon_veteran_service_crew" fillpercent="100"/>
           </ship>
 
           <!-- v0.7.3 TEST (this start only): one SE-TG salvage tug, so towing can be tried in the
@@ -970,10 +988,10 @@
                slot names) with the tow beam in the turret slot, the only part that slot takes.
                Pilot at 8 / 8: order.salvage.routine asks for skill 40, and its range is the
                pilot's piloting skill (or the commander's manager) divided by 3.
-               No commander on purpose: which assignment the game gives a tug under a station
-               in a gamestart is not known. Assign it by hand once the yard has a Scrap
-               Processor. -->
-          <ship id="nezu_tug_alpha" count="1" macro="ship_xen_m_tug_se_01_macro">
+               v0.7.6: it now names the yard as commander and a cue moves it to Salvage (see
+               the comment on nezu_transport_alpha). The start yard has a Scrap Processor and
+               a NEZ Scrap Reclaimer since v0.7.6 (plan nez_xenon_salvage_yard). -->
+          <ship id="nezu_tug_alpha" count="1" commander="nezu_expedition_station" macro="ship_xen_m_tug_se_01_macro">
             <location sector="cluster_rem30_sector001_macro">
               <position x="36500" z="9000"/>
             </location>
@@ -994,7 +1012,7 @@
               </virtualmacros>
               <crew>
                 <crew role="marine" exact="0"/>
-                <crew role="service" exact="4"/>
+                <crew role="service" exact="0"/>
               </crew>
             </loadout>
             <pilot race="nezxenon">
@@ -1006,7 +1024,7 @@
                 <skill type="piloting" value="8"/>
               </skills>
             </pilot>
-            <people people="player_nez_xenon_veteran_freighter_crew" fillpercent="100"/>
+            <people people="player_nez_xenon_veteran_service_crew" fillpercent="100"/>
           </ship>
 
           <ship id="nezu_scout_alpha" count="3" macro="ship_xen_s_scout_01_a_macro">
@@ -1044,6 +1062,8 @@
           </ship>
 
           <!-- second Xenon L engine model (confirmed in game on v0.6.3: looks right on this hull) -->
+          <!-- v0.7.6: loadout crew 4 to 0, see the comment on nezu_transport_alpha (the four were
+               the H-EB's stray crew). The freighter crew set fills the hull on its own. -->
           <ship id="nezu_builder_alpha" macro="ship_xen_xl_builder_heb_01_macro">
             <location sector="cluster_rem30_sector001_macro">
               <position x="52000" z="-2000"/>
@@ -1088,7 +1108,7 @@
               </virtualmacros>
               <crew>
                 <crew role="marine" exact="0"/>
-                <crew role="service" exact="4"/>
+                <crew role="service" exact="0"/>
               </crew>
             </loadout>
             <cargo>

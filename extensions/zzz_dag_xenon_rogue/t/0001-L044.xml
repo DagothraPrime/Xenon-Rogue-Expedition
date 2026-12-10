@@ -24,6 +24,7 @@
     <!-- NEZ crew sets (v0.7.4), libraries/people.xml -->
     <t id="270">NEZ Veteran Work Crew</t>
     <t id="271">NEZ Veteran Combat Crew</t>
+    <t id="272">NEZ Veteran Service Crew</t>
     <!-- v0.7.4: logbook texts of md/nez_ware_digest.xml (commonwealth wares broken down at a NEZ Scrap Reclaimer). -->
     <t id="280">NEZ Scrap Reclaimer: foreign wares digested</t>
     <t id="281">%s broke foreign wares down into %s Ore and %s Silicon. Consumed:</t>
@@ -33,6 +34,12 @@
     <t id="284">%s: the NEZ Scrap Reclaimer here now digests foreign wares. Every ten minutes, container wares this station has no production use for are broken down into Ore and Silicon. Energy Cells, solids and liquids are left alone. You hear from it again when it has eaten something.</t>
     <t id="285">NEZ Scrap Reclaimer online at %s: foreign wares stored here will be digested.</t>
     <t id="286">%s digested foreign wares: %s Ore and %s Silicon stored.</t>
+    <!-- v0.7.6: the digest's sign of life, once per save (md/nez_ware_digest.xml, cue NEZ_Digest_Hello). -->
+    <t id="287">NEZ ware digest running</t>
+    <t id="288">The NEZ ware digest is running. No NEZ Scrap Reclaimer was found on any of your stations, so nothing is touched. Build one on a station and the foreign container wares stored there are broken down into Ore and Silicon every ten minutes. You get a notice when a Reclaimer comes online.</t>
+    <t id="289">NEZ ware digest running: no NEZ Scrap Reclaimer found.</t>
+    <t id="290">The NEZ ware digest is running. Stations with a working NEZ Scrap Reclaimer: %s. Foreign container wares stored there are broken down into Ore and Silicon every ten minutes. You get a notice when it has eaten something.</t>
+    <t id="291">NEZ ware digest running. Stations with a NEZ Scrap Reclaimer: %s.</t>
     <!-- PE-TM -->
     <t id="300">PE-TM Expeditionary Escort</t>
     <t id="301">A PE derivative fitted with compact subcraft support capability for expeditionary operations.</t>

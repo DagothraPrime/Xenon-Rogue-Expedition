@@ -21,6 +21,22 @@
   the base game value (not read; ship_xl only is my inference), so an L-class hull may need Research.
 
   Format confirmed against Reemergence 1.88-hf8 libraries/constructionplans.xml (diff, add sel="/plans").
+
+  nez_xenon_salvage_yard (v0.7.6): the yard of the UNRESTRICTED start only. The 13 modules above
+  plus the four Robert had to add by hand in every new game (his plan "XenonTestStation" as saved
+  2026-12-10; its first 13 entries are the ones above, checked entry by entry by script):
+    14 NEZ Scrap Reclaimer (prod_nez_xen_scrap_recycler_01_macro, ours)
+    15 Scrap Processor (proc_gen_scrapworks_macro, Tides of Avarice; Reemergence needs that DLC)
+    16 Recycle Module (recyclemodule_macro, from the OPTIONAL mod Recycle Ships and Stations)
+    17 Protectyon Habitat Node L (hab_nez_xen_l_01_macro, ours)
+  The story start keeps the 13-module plan until this one is seen in game.
+  OPEN RISK, entry 16: without the Recycle mod that macro does not exist. What the game does
+  with a plan entry whose macro is missing is NOT KNOWN (my guess: it logs an error and leaves
+  the module out; nothing hangs off entry 16, so the rest would still stand). Robert always
+  runs that mod. If you play the unrestricted start without it and the yard is missing or
+  broken, delete entry 16 and tell me.
+  The Reclaimer on the start yard also switches the ware digest on there from the first minute
+  (md/nez_ware_digest.xml).
 -->
 <diff>
   <add sel="/plans">
@@ -107,6 +123,118 @@
         <offset>
           <position x="-7173.314" y="-170.423" z="2005.423"/>
           <rotation yaw="90.00002"/>
+        </offset>
+      </entry>
+    </plan>
+  <plan id="nez_xenon_salvage_yard" name="Xenon Test Station" description="">
+      <entry index="1" macro="dockarea_xen_m_station_01_macro">
+        <offset>
+          <position x="-1670.475" y="0.007812" z="-98.756"/>
+        </offset>
+      </entry>
+      <entry index="2" macro="xenon_small_station_01_storage_01_macro" connection="connectionsnap002">
+        <predecessor index="1" connection="connectionsnap001"/>
+        <offset>
+          <position x="-1670.475" y="0.007812" z="901.244"/>
+        </offset>
+      </entry>
+      <entry index="3" macro="xenon_small_station_01_base_macro" connection="connectionsnap001">
+        <predecessor index="2" connection="connectionsnap001"/>
+        <offset>
+          <position x="-1335.391" y="-94.803" z="2282.304"/>
+          <rotation yaw="179.99992"/>
+        </offset>
+      </entry>
+      <entry index="4" macro="xenon_small_station_01_solarpanel_01_macro" connection="connectionsnap001">
+        <predecessor index="3" connection="connectionsnap002"/>
+        <offset>
+          <position x="-3173.314" y="-170.423" z="1905.422"/>
+          <rotation yaw="89.99995"/>
+        </offset>
+      </entry>
+      <entry index="5" macro="xenon_small_station_01_base_macro" connection="connectionsnap003">
+        <predecessor index="3" connection="connectionsnap003"/>
+        <offset>
+          <position x="439.076" y="-94.803" z="3135.779"/>
+        </offset>
+      </entry>
+      <entry index="6" macro="xenon_small_station_01_base_macro" connection="connectionsnap001">
+        <predecessor index="5" connection="connectionsnap001"/>
+        <offset>
+          <position x="868.971" y="335.093" z="5097.899"/>
+          <rotation yaw="179.99992" roll="89.99995"/>
+        </offset>
+      </entry>
+      <entry index="7" macro="pier_arg_harbor_01_macro" connection="connectionsnap001">
+        <predecessor index="6" connection="connectionsnap003"/>
+        <offset>
+          <position x="956.997" y="1607.999" z="5065.009"/>
+          <rotation yaw="-91.1258" pitch="-1.34137" roll="40.0132"/>
+        </offset>
+      </entry>
+      <entry index="8" macro="xenon_small_station_01_storage_01_macro" connection="connectionsnap001">
+        <predecessor index="1" connection="connectionsnap002"/>
+        <offset>
+          <position x="-1670.475" y="0.007778" z="-1098.756"/>
+        </offset>
+      </entry>
+      <entry index="9" macro="dockarea_xen_m_station_01_macro" connection="connectionsnap001">
+        <predecessor index="8" connection="connectionsnap002"/>
+        <offset>
+          <position x="-1670.476" y="0.00769" z="-2098.756"/>
+        </offset>
+      </entry>
+      <entry index="10" macro="xenon_small_station_01_storage_01_macro" connection="connectionsnap001">
+        <predecessor index="9" connection="connectionsnap002"/>
+        <offset>
+          <position x="-1670.477" y="0.007568" z="-3098.756"/>
+        </offset>
+      </entry>
+      <entry index="11" macro="buildmodule_xen_ships_xl_macro" connection="connectionsnap002">
+        <predecessor index="10" connection="connectionsnap002"/>
+        <offset>
+          <position x="-1670.478" y="0.007183" z="-5298.756"/>
+          <rotation yaw="90.00001"/>
+        </offset>
+      </entry>
+      <entry index="12" macro="xenon_small_station_01_solarpanel_01_macro" connection="connectionsnap001">
+        <predecessor index="4" connection="connectionsnap002"/>
+        <offset>
+          <position x="-5573.314" y="-170.423" z="1905.422"/>
+          <rotation yaw="90.00001"/>
+        </offset>
+      </entry>
+      <entry index="13" macro="buildmodule_gen_ships_m_dockarea_01_macro" connection="connectionsnap004">
+        <predecessor index="12" connection="connectionsnap002"/>
+        <offset>
+          <position x="-7173.314" y="-170.423" z="2005.423"/>
+          <rotation yaw="90.00002"/>
+        </offset>
+      </entry>
+      <!-- v0.7.6: entries 14 to 17, from his plan as saved 2026-12-10. -->
+      <entry index="14" macro="prod_nez_xen_scrap_recycler_01_macro" connection="connectionsnap_03">
+        <predecessor index="5" connection="connectionsnap002"/>
+        <offset>
+          <position x="1476.999" y="-170.423" z="3412.661"/>
+        </offset>
+      </entry>
+      <entry index="15" macro="proc_gen_scrapworks_macro" connection="connectionsnap002">
+        <predecessor index="14" connection="connectionsnap_01"/>
+        <offset>
+          <position x="3477" y="-170.423" z="3412.66"/>
+          <rotation yaw="90.00002"/>
+        </offset>
+      </entry>
+      <entry index="16" macro="recyclemodule_macro" connection="connectionsnap002">
+        <predecessor index="14" connection="connectionsnap_04"/>
+        <offset>
+          <position x="1676.999" y="229.578" z="3212.661"/>
+        </offset>
+      </entry>
+      <entry index="17" macro="hab_nez_xen_l_01_macro" connection="connectionsnap002">
+        <predecessor index="6" connection="connectionsnap002"/>
+        <offset>
+          <position x="944.59" y="-1102.83" z="4821.017"/>
         </offset>
       </entry>
     </plan>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- md/nez_ware_digest.xml  (v0.7.4, speaks up since v0.7.5)
+<!-- md/nez_ware_digest.xml  (v0.7.4, speaks up since v0.7.5, says hello since v0.7.6)
      Commonwealth wares a Xenon has no use for get broken down into Ore and Silicon.
      Unrestricted start only (the experiment bed). Robert, 2026-12-09: "a script that runs every so
      often looking for commonwealth stuff gumming up my storage and converts it for me".
@@ -60,6 +60,9 @@
          mod list uses exactly these four attributes.
        - global.$name? and set_value on global.$name: UPB Player NPCs.
        - (money / 1Cr): Recycle mod and the vanilla trade scripts quoted in other mods.
+       - a cue with checkinterval and no instantiate (checked until it fires once), and
+         check_value on player.age: the base game's md/npc_management.xml (Docking_NPCsInPosition)
+         and md/finalisestations.xml ("player.age gt 10s"), read from Robert's unpacked game.
        - resources / products / supplyresources .{ware}.exists, research.list,
          ware.research.resources.table, player.headquarters: the base game's own
          scriptproperties.xml (8.00hf4, copied from Robert's unpacked game). The same ".exists" on
@@ -72,6 +75,13 @@
          with the list.
        - When there is nothing to eat it stays silent in game. The debug log gets one line per
          run either way ("NEZ digest tick: ...").
+       - v0.7.6, once per save (Robert, 2026-12-10: "there should probably be at least something
+         on initialization that says 'Digester running, no Reclaimers detected'"): cue
+         NEZ_Digest_Hello writes a logbook entry (Upkeep) and a ticker line "NEZ ware digest
+         running", with either "no NEZ Scrap Reclaimer found" or the number of stations that
+         have one. It waits until the game is 30 seconds old, so a new game's ticker is up, and
+         fires within 10 seconds of loading an older save. His v0.7.5 new game ran three ticks
+         with no Reclaimer built and said nothing in game (the debug log had the three lines).
      SEEN IN GAME, v0.7.4, Robert's save of 2026-12-09 4:51 PM (read from the save's script state):
        the cue runs on a save made before the mod had it, every 10 minutes; it finds the yard's
        Reclaimer and skips the HQ; cargo.list returned the yard's four wares (Energy Cells, Scrap
@@ -247,6 +257,37 @@
         <remove_value name="$nez_online"/>
         <remove_value name="$nez_hold"/>
         <remove_value name="$nez_stations"/>
+      </actions>
+    </cue>
+
+    <!-- v0.7.6: the sign of life. Runs once per save, see WHAT IT SAYS in the header.
+         It only looks and reports; it never touches a ware. The search is the tick's own
+         (find_station, find_object_component on the Reclaimer macro). -->
+    <cue name="NEZ_Digest_Hello" module="nez_rogue_xenon_unrestricted" checkinterval="10s">
+      <conditions>
+        <check_value value="player.age gt 30s"/>
+      </conditions>
+      <actions>
+        <set_value name="$nez_hello_seen" exact="0"/>
+        <find_station name="$nez_hello_stations" multiple="true" space="player.galaxy" owner="faction.player"/>
+        <do_for_each name="$nez_hello_st" in="$nez_hello_stations">
+          <set_value name="$nez_hello_mouth" exact="null"/>
+          <find_object_component name="$nez_hello_mouth" macro="macro.prod_nez_xen_scrap_recycler_01_macro" object="$nez_hello_st"/>
+          <do_if value="@$nez_hello_mouth">
+            <set_value name="$nez_hello_seen" exact="$nez_hello_seen + 1"/>
+          </do_if>
+        </do_for_each>
+        <do_if value="$nez_hello_seen == 0">
+          <write_to_logbook category="upkeep" title="{9905001,287}" text="{9905001,288}"/>
+          <show_notification text="{9905001,289}"/>
+        </do_if>
+        <do_else>
+          <write_to_logbook category="upkeep" title="{9905001,287}" text="{9905001,290}.[$nez_hello_seen]"/>
+          <show_notification text="{9905001,291}.[$nez_hello_seen]"/>
+        </do_else>
+        <debug_text chance="100" text="'NEZ digest hello: running, %s station(s) with a working Reclaimer'.[$nez_hello_seen]"/>
+        <remove_value name="$nez_hello_stations"/>
+        <remove_value name="$nez_hello_mouth"/>
       </actions>
     </cue>
 
